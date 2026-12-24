@@ -34,10 +34,28 @@ def _load_portfolio_config():
                 pass
     return {"accounts": [], "holdings": [], "custom_lines": {}}
 
+def _load_journal_config():
+    """로컬 journal_data.json이 있으면 우선 사용하고, 없으면 journal.sample.json을 불러옵니다."""
+    for candidate in (
+        os.path.join(DATA_DIR, "journal_data.json"),
+        os.path.join(APP_DIR, "journal_data.json"),
+        os.path.join(APP_DIR, "journal.sample.json"),
+    ):
+        if os.path.exists(candidate):
+            try:
+                with open(candidate, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                if isinstance(data, dict) and isinstance(data.get("trades"), list):
+                    return data
+            except Exception:
+                pass
+    return {"trades": []}
+
 _CFG = _load_portfolio_config()
 CUSTOM_LINES = _CFG.get("custom_lines", {})
 ACCOUNTS = _CFG.get("accounts", [])
 HOLDINGS = _CFG.get("holdings", [])
+JOURNAL = _load_journal_config()
 
 DEFAULT_FX = 1350.0
 
@@ -250,7 +268,13 @@ def load():
         accounts=ACCOUNTS,
         holdings=HOLDINGS,
         prices=prices,
+        journal=JOURNAL,
     )
+
+
+@app.get("/api/journal")
+def journal():
+    return jsonify(JOURNAL)
 
 
 @app.get("/api/prices")

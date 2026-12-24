@@ -98,7 +98,7 @@
     /* Top main tabs */
     .main-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       background: var(--card);
       border-radius: 14px;
       padding: 4px;
@@ -1505,6 +1505,108 @@
       font-weight: 600;
       cursor: pointer;
     }
+
+    /* ===== 매매일지 탭 ===== */
+    .j-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .j-nav { appearance: none; border: 0; background: var(--fill); color: var(--text); width: 44px; height: 44px; border-radius: 12px; font-family: inherit; font-size: 24px; font-weight: 600; line-height: 1; cursor: pointer; flex-shrink: 0; transition: transform 100ms ease-out, opacity 120ms ease-out; }
+    .j-nav:active { transform: scale(.95); }
+    .j-month-wrap { flex: 1; text-align: center; min-width: 0; }
+    .j-month { font-size: 20px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em; }
+    .j-summary { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .j-pill { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--fill); color: var(--quiet); white-space: nowrap; }
+    .j-pill.buy { background: var(--red-bg); color: var(--red); }
+    .j-pill.sell { background: var(--blue-bg); color: var(--blue); }
+
+    .j-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; color: var(--quiet); margin-bottom: 8px; }
+    .j-legend .legend-item { font-weight: 700; color: var(--text); }
+    .j-legend-hint { font-size: 11.5px; color: var(--faint); }
+
+    .j-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-bottom: 3px; }
+    .j-weekdays span { text-align: center; font-size: 11px; font-weight: 600; color: var(--quiet); padding: 4px 0; }
+    .j-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+    .j-cell { appearance: none; border: 1.5px solid transparent; background: var(--fill); color: var(--text); border-radius: 10px; min-height: 66px; padding: 5px 4px 4px; min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 3px; font-family: inherit; cursor: pointer; text-align: left; transition: transform 100ms ease-out, border-color 120ms ease-out; }
+    .j-cell:active { transform: scale(.96); }
+    .j-cell.out { background: transparent; opacity: .32; pointer-events: none; cursor: default; }
+    .j-cell.has-buy { background: var(--red-bg); }
+    .j-cell.has-sell { background: var(--blue-bg); }
+    .j-cell.has-buy.has-sell { background: linear-gradient(135deg, var(--red-bg) 0 49%, var(--blue-bg) 51% 100%); }
+    .j-cell.today { border-color: var(--amber); }
+    .j-cell.selected { border-color: var(--key); box-shadow: 0 0 0 1.5px var(--key); }
+    .j-daynum { font-size: 12px; font-weight: 700; line-height: 1.1; display: flex; align-items: center; justify-content: space-between; gap: 2px; }
+    .j-today-tag { font-size: 9px; font-weight: 700; color: var(--amber); flex-shrink: 0; }
+    .j-badges { display: flex; flex-direction: column; gap: 2px; margin-top: auto; min-width: 0; }
+    .j-badge { font-size: 10px; font-weight: 700; border-radius: 5px; padding: 1px 3px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+    .j-badge.buy { background: var(--red); color: var(--on-key); }
+    .j-badge.sell { background: var(--blue); color: var(--on-key); }
+    @media (min-width: 480px) {
+      .j-cell { min-height: 74px; padding: 6px 5px 5px; }
+      .j-daynum { font-size: 13px; }
+      .j-badge { font-size: 11px; padding: 2px 4px; }
+    }
+
+    .j-day-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .j-day-sub { font-size: 12px; color: var(--quiet); margin-top: 3px; }
+    .j-day-total { text-align: right; font-size: 11.5px; color: var(--quiet); flex-shrink: 0; line-height: 1.5; }
+    .j-day-total b { font-size: 13px; }
+    .j-total-lbl { font-size: 10.5px; color: var(--faint); }
+
+    .j-trades { display: flex; flex-direction: column; gap: 12px; }
+    .j-trade { background: var(--fill); border-radius: 14px; padding: 13px 14px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+    .j-trade-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .j-side { font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 7px; background: var(--red); color: var(--on-key); flex-shrink: 0; }
+    .j-side.sell { background: var(--blue); }
+    .j-trade-name { font-size: 15px; font-weight: 700; }
+    .j-trade-time { font-size: 11.5px; color: var(--quiet); margin-left: auto; font-weight: 600; }
+    .j-trade-main { font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+    .j-trade-main .muted { color: var(--quiet); font-weight: 500; }
+    .j-pnl { font-size: 12.5px; font-weight: 700; }
+    .j-user-tag { background: var(--amber-bg); color: var(--amber); }
+
+    .j-block { background: var(--card); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .j-block-title { font-size: 11.5px; font-weight: 700; color: var(--quiet); display: flex; align-items: center; gap: 6px; }
+    .j-quote { font-size: 13px; line-height: 1.55; font-weight: 500; }
+    .j-empty { font-size: 12.5px; color: var(--faint); }
+    .j-memo-input { width: 100%; min-height: 54px; resize: vertical; border: 0; border-radius: 8px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 13px; line-height: 1.5; padding: 8px 10px; }
+    .j-memo-input::placeholder { color: var(--faint); }
+    .j-memo-input:focus { outline: 2px solid var(--key); }
+
+    .j-eval-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 560px) { .j-eval-grid.two { grid-template-columns: 1fr 1fr; } }
+    .j-eval-col { background: var(--fill); border-radius: 10px; padding: 9px 11px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .j-eval-col-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; }
+    .j-eval-col.band .j-eval-col-head { color: var(--amber); }
+    .j-eval-col.trend .j-eval-col-head { color: var(--green); }
+    .j-eval-score { font-size: 15px; font-weight: 700; }
+    .j-eval-text { font-size: 12px; line-height: 1.55; color: var(--quiet); }
+    .j-eval-date { font-size: 10.5px; font-weight: 600; color: var(--faint); }
+    .j-empty-day { text-align: center; color: var(--faint); font-size: 13px; padding: 18px 0 8px; }
+
+    .j-trade-foot { display: flex; justify-content: flex-end; }
+    .j-del-btn { appearance: none; border: 0; background: transparent; color: var(--faint); padding: 6px 2px; min-height: 32px; font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+    .j-del-btn:active { color: var(--quiet); }
+    .j-del-confirm { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--quiet); background: var(--amber-bg); border-radius: 10px; padding: 8px 10px; }
+
+    .j-form { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .j-form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 10px; }
+    .j-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 11px; font-weight: 700; color: var(--quiet); }
+    .j-field-wide { grid-column: 1 / -1; }
+    .j-input, .j-textarea { appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; border: 1px solid var(--line); background: var(--fill); color: var(--text); border-radius: 10px; height: 42px; padding: 0 10px; font-family: inherit; font-size: 14px; font-weight: 600; outline: none; }
+    .j-select { width: 100%; min-width: 0; border: 1px solid var(--line); background: var(--fill); color: var(--text); border-radius: 10px; height: 42px; padding: 0 8px; font-family: inherit; font-size: 14px; font-weight: 600; outline: none; }
+    .j-textarea { height: auto; min-height: 66px; padding: 9px 10px; line-height: 1.5; resize: vertical; font-weight: 500; }
+    .j-input:focus, .j-select:focus, .j-textarea:focus { outline: 2px solid var(--key); outline-offset: -1px; background: var(--card); }
+    .j-input::placeholder, .j-textarea::placeholder { color: var(--faint); font-weight: 500; }
+    .j-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--fill); border-radius: 10px; padding: 3px; height: 42px; }
+    .j-seg-btn { appearance: none; border: 0; background: transparent; color: var(--quiet); border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .j-seg-btn.active[data-jside="BUY"] { background: var(--red); color: var(--on-key); }
+    .j-seg-btn.active[data-jside="SELL"] { background: var(--blue); color: var(--on-key); }
+    .j-form-err { font-size: 12px; font-weight: 600; color: var(--amber); background: var(--amber-bg); border-radius: 10px; padding: 8px 10px; line-height: 1.45; }
+    .j-form-actions { display: flex; gap: 8px; align-items: center; }
+    .j-save-btn { appearance: none; border: 0; background: var(--key); color: var(--on-key); border-radius: 12px; min-height: 44px; padding: 0 20px; flex: 1; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform 120ms ease-out; }
+    .j-save-btn:active { transform: scale(.98); }
+    .j-cancel-btn { appearance: none; border: 1px solid var(--line); background: transparent; color: var(--quiet); border-radius: 12px; min-height: 44px; padding: 0 16px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .j-cancel-btn:active { background: var(--fill); }
+    .j-foot { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .j-foot .add-reset-confirm { align-self: stretch; justify-content: center; }
   </style>
 </head>
 <body>
@@ -1512,6 +1614,7 @@
     <nav class="main-tabs" role="tablist" aria-label="화면 전환">
       <button class="main-tab active" data-tab="portfolio" type="button">포트폴리오</button>
       <button class="main-tab" data-tab="chart" type="button">차트</button>
+      <button class="main-tab" data-tab="journal" type="button">매매일지</button>
     </nav>
 
     <!-- ===== PORTFOLIO TAB ===== -->
@@ -1846,6 +1949,111 @@
         </section>
       </div>
     </div>
+
+    <!-- ===== JOURNAL TAB ===== -->
+    <div id="tabJournal" class="hidden">
+      <div class="wrap" style="padding:0;">
+        <section class="card" aria-label="월간 매매 캘린더">
+          <div class="j-head">
+            <button class="j-nav" id="jPrev" type="button" aria-label="이전 달">‹</button>
+            <div class="j-month-wrap">
+              <h1 class="j-month" id="jMonthLabel">-</h1>
+              <div class="j-summary" id="jSummary"></div>
+            </div>
+            <button class="j-nav" id="jNext" type="button" aria-label="다음 달">›</button>
+          </div>
+
+          <div class="j-legend">
+            <span class="legend-item"><span class="dot" style="background:var(--red)"></span>매수</span>
+            <span class="legend-item"><span class="dot" style="background:var(--blue)"></span>매도</span>
+            <span class="j-legend-hint">날짜를 탭하면 그날의 매매·이유·평가가 보여요</span>
+          </div>
+
+          <div class="j-weekdays" aria-hidden="true">
+            <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+          </div>
+          <div class="j-grid" id="jGrid" role="grid" aria-label="월간 매매 캘린더"></div>
+        </section>
+
+        <section class="card" id="jDayCard" aria-label="선택한 날의 매매 상세">
+          <div class="j-day-head">
+            <div>
+              <h2 class="card-title" id="jDayTitle">-</h2>
+              <div class="j-day-sub" id="jDaySub"></div>
+            </div>
+            <div class="j-day-total" id="jDayTotal"></div>
+          </div>
+          <div class="j-trades" id="jDayList"></div>
+        </section>
+
+        <section class="add-entry-card">
+          <button class="add-open-btn" id="jAddToggle" type="button" aria-expanded="false" aria-controls="jAddFormCard">
+            <span class="add-open-plus" aria-hidden="true">＋</span>
+            <span class="add-open-text">
+              <span class="add-open-title">기록 추가</span>
+              <span class="add-open-sub">내 매매를 직접 기록해 캘린더에 남겨 보세요</span>
+            </span>
+            <span class="add-open-arrow" aria-hidden="true">›</span>
+          </button>
+        </section>
+
+        <section class="card hidden" id="jAddFormCard" aria-label="매매 기록 추가">
+          <div class="add-panel-head">
+            <div>
+              <h2 class="card-title">새 매매 기록</h2>
+              <div class="add-panel-sub">이 브라우저(localStorage)에만 저장되고 외부 서버로 전송되지 않아요</div>
+            </div>
+            <button class="add-close-btn" id="jAddClose" type="button" aria-label="닫기">×</button>
+          </div>
+          <form class="j-form" id="jAddForm" novalidate>
+            <div class="j-form-grid">
+              <label class="j-field" for="jfDate">날짜
+                <input class="j-input" type="date" id="jfDate" required>
+              </label>
+              <div class="j-field">
+                <span>구분</span>
+                <div class="j-seg" id="jSideSeg" role="group" aria-label="매수 또는 매도">
+                  <button class="j-seg-btn active" type="button" data-jside="BUY" aria-pressed="true">매수</button>
+                  <button class="j-seg-btn" type="button" data-jside="SELL" aria-pressed="false">매도</button>
+                </div>
+              </div>
+              <label class="j-field" for="jfMarket">시장
+                <select class="j-select" id="jfMarket">
+                  <option value="KR">국내 주식</option>
+                  <option value="US">해외 주식</option>
+                </select>
+              </label>
+              <label class="j-field" for="jfName">종목명
+                <input class="j-input" type="text" id="jfName" maxlength="40" placeholder="예: 삼성전자" autocomplete="off">
+              </label>
+              <label class="j-field" for="jfQty">수량 (주)
+                <input class="j-input" type="number" id="jfQty" min="0" step="any" inputmode="decimal" placeholder="예: 5">
+              </label>
+              <label class="j-field" for="jfPrice">단가
+                <input class="j-input" type="number" id="jfPrice" min="0" step="any" inputmode="decimal" placeholder="예: 72000">
+              </label>
+              <label class="j-field j-field-wide" for="jfReason">매매 이유
+                <textarea class="j-textarea" id="jfReason" rows="2" placeholder="왜 이 매매를 했는지 적어 보세요"></textarea>
+              </label>
+            </div>
+            <div class="j-form-err hidden" id="jAddErr" role="alert"></div>
+            <div class="j-form-actions">
+              <button class="j-save-btn" id="jAddSave" type="submit">기록 저장</button>
+              <button class="j-cancel-btn" id="jAddCloseBtn" type="button">닫기</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="j-foot">
+          <button class="add-reset-btn" id="jResetSampleBtn" type="button">샘플로 되돌리기</button>
+          <div class="add-reset-confirm hidden" id="jResetConfirm" role="alert">
+            <span>내가 추가한 기록과 메모를 모두 지우고 샘플로 되돌릴까요?</span>
+            <button class="add-confirm-yes" id="jResetYesBtn" type="button">되돌리기</button>
+            <button class="add-confirm-no" id="jResetNoBtn" type="button">취소</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1853,6 +2061,19 @@
     let accounts = init.accounts || [];
     let holdings = init.holdings || [];
     let prices = init.prices || { kr: {}, us: {}, fx: 1340.9, updated_at: "" };
+
+    // 매매일지: 공개용 100% 합성 샘플 (journal.sample.json과 동일) + 방문자가 추가한 기록(localStorage)
+    const JOURNAL_SAMPLE = {"trades":[{"id":"s-20261208-1","date":"2026-12-08","time":"10:15","account":"kr_main","market":"KR","name":"삼성전자","code":"005930","side":"BUY","qty":5,"price":72000,"currency":"KRW","amount":360000,"user_reason":"20일 엔벨로프 하단 부근까지 눌려서 1차 분할로 담았어요","eval_band":"20일 엔벨로프 하단(-10%) 부근에서 지지가 확인된 자리입니다. 240분봉 RSI 34·MFI 18로 2차 매수 조건에 가깝습니다.","score_band":78,"eval_trend":"5일선이 10일선 아래에 있어 추세는 아직 혼조입니다. 20일선 돌파를 확인한 뒤 비중을 늘리는 편이 안전합니다.","score_trend":40},{"id":"s-20261215-1","date":"2026-12-15","time":"23:40","account":"us_main","market":"US","name":"Apple","code":"AAPL","side":"BUY","qty":2,"price":205.0,"currency":"USD","amount":410.0,"user_reason":"엔벨로프 하단 근처에서 반등 신호가 나와서 분할 매수 시작했어요","eval_band":"엔벨로프 하단 이탈 뒤 240분봉 RSI 27·MFI 8까지 내려온 자리로, 분할 매수의 2차 조건까지 충족한 구간입니다.","score_band":82,"eval_trend":"주가가 20일선 아래에 있어 정배열 추세추종 관점에서는 관망 구간입니다.","score_trend":35},{"id":"s-20261218-1","date":"2026-12-18","time":"23:45","account":"us_main","market":"US","name":"QQQ","code":"QQQ","side":"BUY","qty":1,"price":500.0,"currency":"USD","amount":500.0,"user_reason":"5·10·20일선이 정배열로 올라서고 있어서 추세를 따라가 보려고요","eval_band":"볼린저밴드 상단·엔벨로프 상단에 가까운 자리라 밴드매매 기준으로는 추격 매수 구간입니다.","score_band":45,"eval_trend":"5>10>20 정배열에 20일선 위에서 눌림 없이 올라서고 있습니다. 10일선을 손절 기준으로 추세를 따라갈 만합니다.","score_trend":80},{"id":"s-20261222-1","date":"2026-12-22","time":"10:30","account":"kr_main","market":"KR","name":"삼성전자","code":"005930","side":"SELL","qty":3,"price":76500,"currency":"KRW","amount":229500,"realized_pnl":13500,"realized_pnl_pct":6.25,"user_reason":"볼린저밴드 상단에 닿아서 일부만 차익 실현했어요","eval_band":"볼린저밴드 상단 부근에서 분할 익절한 무난한 매도입니다. 남은 물량은 20일선을 지켜보며 대응하세요.","score_band":68,"eval_trend":"정배열은 유지 중이지만 5일선 이격이 커져 일부 익절은 합리적입니다.","score_trend":62},{"id":"s-20261224-1","date":"2026-12-24","time":"09:25","account":"kr_main","market":"KR","name":"삼성전자","code":"005930","side":"BUY","qty":2,"price":74000,"currency":"KRW","amount":148000,"user_reason":"단기 조정으로 20일선 부근까지 내려와서 다시 매수했어요","eval_band":"20일선 부근 눌림에서 다시 진입한 자리입니다. 엔벨로프 하단과는 거리가 있어 1차 비중 정도가 적절합니다.","score_band":70,"eval_trend":"5일선이 10일선에 가까워져 추세가 다시 정렬되는지 확인이 필요합니다.","score_trend":60},{"id":"s-20261224-2","date":"2026-12-24","time":"14:05","account":"kr_main","market":"KR","name":"현대차","code":"005380","side":"SELL","qty":1,"price":224000,"currency":"KRW","amount":224000,"realized_pnl":4000,"realized_pnl_pct":1.82,"user_reason":"반등해서 20일선 저항에 닿아서 보유분 일부를 익절했어요","eval_band":"20일선 저항 부근에서의 부분 익절로 계획에 맞는 매도입니다. 남은 물량은 볼밴 상단에서 추가 익절을 노려보세요.","score_band":76,"eval_trend":"아직 20일선 위에서 추세가 유지되고 있어 전량 매도보다는 일부 익절이 맞습니다.","score_trend":58}]};
+    const JOURNAL_USER_KEY = "pf_journal_user_v1";
+    const JOURNAL_MEMO_PREFIX = "pf_jmemo_";
+    let journal = (init.journal && Array.isArray(init.journal.trades)) ? init.journal : JOURNAL_SAMPLE;
+    let journalUserTrades = [];
+    let journalByDate = null;
+    let jSelected = sessionStorage.getItem("pf_journal_sel") || "";
+    let jMonth = "";
+    let jFormOpen = false;
+    let jFormSide = "BUY";
+    let jDeleteConfirmId = null;
 
     let activeTab = sessionStorage.getItem("pf_tab") || "portfolio";
     let activeAccount = sessionStorage.getItem("pf_account") || "all";
@@ -2277,12 +2498,346 @@
       return Array.from(map.values());
     }
 
+    // ===== TRADE JOURNAL (매매일지) =====
+    const J_WD = ["일", "월", "화", "수", "목", "금", "토"];
+    function jPad2(n) { return String(n).padStart(2, "0"); }
+    function jTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${jPad2(d.getMonth() + 1)}-${jPad2(d.getDate())}`;
+    }
+    function jParseISO(s) {
+      const p = String(s).split("-").map(Number);
+      return new Date(p[0], p[1] - 1, p[2]);
+    }
+    function jEsc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function jFmtPrice(n, cur) {
+      return cur === "USD" ? "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 3 }) : fmtKRW(n) + "원";
+    }
+    function jFmtAmount(n, cur) { return cur === "USD" ? fmtUSD(n) : fmtKRW(n) + "원"; }
+    function jFmtQty(q) {
+      const n = Number(q);
+      return (Number.isInteger(n) ? n.toLocaleString("ko-KR") : String(Number(n.toFixed(4)))) + "주";
+    }
+    function jFmtPnl(n, cur) {
+      const sign = n > 0 ? "+" : (n < 0 ? "-" : "");
+      const abs = Math.abs(n);
+      return sign + (cur === "USD" ? fmtUSD(abs) : fmtKRW(abs) + "원");
+    }
+    function jLoadUserTrades() {
+      try {
+        const raw = localStorage.getItem(JOURNAL_USER_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        journalUserTrades = Array.isArray(arr)
+          ? arr.filter(t => t && /^\d{4}-\d{2}-\d{2}$/.test(String(t.date || "")) && t.name && (t.side === "BUY" || t.side === "SELL"))
+          : [];
+      } catch (_) { journalUserTrades = []; }
+      journalByDate = null;
+      return journalUserTrades;
+    }
+    function jSaveUserTrades() {
+      try { localStorage.setItem(JOURNAL_USER_KEY, JSON.stringify(journalUserTrades)); } catch (_) {}
+    }
+    function jAllTrades() { return (journal.trades || []).concat(journalUserTrades); }
+    function jIsUserTrade(t) { return String(t.id || "").indexOf("u-") === 0; }
+    function jAccountLabel(t) {
+      const a = (accounts || []).find(x => x.id === t.account);
+      if (a) return a.label;
+      return t.market === "US" ? "해외 주식" : "국내 주식";
+    }
+    function jLatestDate() {
+      return jAllTrades().reduce((m, t) => (String(t.date) > m ? String(t.date) : m), "");
+    }
+    function jInitState() {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(jSelected || "")) jSelected = jLatestDate() || jTodayISO();
+      if (!jMonth) jMonth = jSelected.slice(0, 7);
+    }
+    function buildJournalIndex() {
+      const map = new Map();
+      for (const t of jAllTrades()) {
+        const d = String(t.date || "").slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
+        if (!map.has(d)) map.set(d, []);
+        map.get(d).push(t);
+      }
+      for (const arr of map.values()) {
+        arr.sort((a, b) => String(a.time || "99:99").localeCompare(String(b.time || "99:99")) || String(a.id).localeCompare(String(b.id)));
+      }
+      journalByDate = map;
+      return map;
+    }
+    function jSetSelected(iso) {
+      jSelected = iso;
+      try { sessionStorage.setItem("pf_journal_sel", jSelected); } catch (_) {}
+    }
+    function jMoveMonth(delta) {
+      jInitState();
+      const p = jMonth.split("-").map(Number);
+      const d = new Date(p[0], p[1] - 1 + delta, 1);
+      jMonth = `${d.getFullYear()}-${jPad2(d.getMonth() + 1)}`;
+      if (jSelected.slice(0, 7) !== jMonth) {
+        const dates = jAllTrades().filter(t => String(t.date).slice(0, 7) === jMonth).map(t => String(t.date)).sort();
+        if (dates.length) {
+          jSetSelected(dates[dates.length - 1]);
+        } else {
+          const ny = d.getFullYear(), nm = d.getMonth() + 1;
+          const dim = new Date(ny, nm, 0).getDate();
+          const day = Math.min(Number(jSelected.slice(8, 10)) || 1, dim);
+          jSetSelected(`${ny}-${jPad2(nm)}-${jPad2(day)}`);
+        }
+      }
+      jDeleteConfirmId = null;
+      renderJournal();
+    }
+    function jSelectDate(iso) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return;
+      jSetSelected(iso);
+      jDeleteConfirmId = null;
+      renderJournal();
+    }
+    function renderJournal() {
+      jInitState();
+      if (!journalByDate) buildJournalIndex();
+      const p = jMonth.split("-").map(Number);
+      const y = p[0], m = p[1];
+      const monthTrades = jAllTrades().filter(t => String(t.date).slice(0, 7) === jMonth);
+      const buys = monthTrades.filter(t => t.side === "BUY").length;
+      const sells = monthTrades.filter(t => t.side === "SELL").length;
+      const tradeDays = new Set(monthTrades.map(t => String(t.date))).size;
+      document.getElementById("jMonthLabel").textContent = `${y}년 ${m}월`;
+      document.getElementById("jSummary").innerHTML =
+        `<span class="j-pill buy">매수 ${buys}건</span><span class="j-pill sell">매도 ${sells}건</span><span class="j-pill">거래일 ${tradeDays}일</span>`;
+
+      const firstDow = new Date(y, m - 1, 1).getDay();
+      const daysInMonth = new Date(y, m, 0).getDate();
+      const prevDays = new Date(y, m - 1, 0).getDate();
+      const totalCells = Math.ceil((firstDow + daysInMonth) / 7) * 7;
+      const today = jTodayISO();
+      let html = "";
+      for (let i = 0; i < totalCells; i++) {
+        const dayNum = i - firstDow + 1;
+        if (dayNum < 1) {
+          html += `<div class="j-cell out" aria-hidden="true">${prevDays + dayNum}</div>`;
+          continue;
+        }
+        if (dayNum > daysInMonth) {
+          html += `<div class="j-cell out" aria-hidden="true">${dayNum - daysInMonth}</div>`;
+          continue;
+        }
+        const iso = `${y}-${jPad2(m)}-${jPad2(dayNum)}`;
+        const list = journalByDate.get(iso) || [];
+        const b = list.filter(t => t.side === "BUY").length;
+        const s = list.filter(t => t.side === "SELL").length;
+        const cls = ["j-cell"];
+        if (b) cls.push("has-buy");
+        if (s) cls.push("has-sell");
+        if (iso === today) cls.push("today");
+        if (iso === jSelected) cls.push("selected");
+        const aria = `${m}월 ${dayNum}일${b ? ` 매수 ${b}건` : ""}${s ? ` 매도 ${s}건` : ""}`;
+        html += `<button class="${cls.join(" ")}" type="button" data-jdate="${iso}" aria-label="${aria}" aria-pressed="${iso === jSelected}">
+          <span class="j-daynum"><span>${dayNum}</span>${iso === today ? `<span class="j-today-tag">오늘</span>` : ""}</span>
+          <span class="j-badges">${b ? `<span class="j-badge buy">매수 ${b}</span>` : ""}${s ? `<span class="j-badge sell">매도 ${s}</span>` : ""}</span>
+        </button>`;
+      }
+      document.getElementById("jGrid").innerHTML = html;
+      renderJournalDay();
+    }
+    function renderJournalDay() {
+      jInitState();
+      if (!journalByDate) buildJournalIndex();
+      const dt = jParseISO(jSelected);
+      const list = journalByDate.get(jSelected) || [];
+      document.getElementById("jDayTitle").textContent = `${dt.getMonth() + 1}월 ${dt.getDate()}일 (${J_WD[dt.getDay()]})`;
+      const buys = list.filter(t => t.side === "BUY").length;
+      const sells = list.filter(t => t.side === "SELL").length;
+      document.getElementById("jDaySub").textContent = list.length ? `매수 ${buys}건 · 매도 ${sells}건` : "기록된 매매 없음";
+
+      const pnlEl = document.getElementById("jDayTotal");
+      let totalHtml = "";
+      const krwList = list.filter(t => t.realized_pnl != null && t.currency === "KRW");
+      const usdList = list.filter(t => t.realized_pnl != null && t.currency === "USD");
+      if (krwList.length) {
+        const sum = krwList.reduce((s, t) => s + Number(t.realized_pnl || 0), 0);
+        totalHtml += `<span class="${sum > 0 ? "up" : (sum < 0 ? "down" : "flat")}">${sum >= 0 ? "+" : "-"}${fmtKRW(Math.abs(sum))}원</span>`;
+      }
+      if (usdList.length) {
+        const sum = usdList.reduce((s, t) => s + Number(t.realized_pnl || 0), 0);
+        totalHtml += (totalHtml ? " · " : "") + `<span class="${sum > 0 ? "up" : (sum < 0 ? "down" : "flat")}">${sum >= 0 ? "+" : "-"}${fmtUSD(Math.abs(sum))}</span>`;
+      }
+      pnlEl.innerHTML = totalHtml ? `<span class="j-total-lbl">실현손익 합계</span><br><b>${totalHtml}</b>` : "";
+
+      const listEl = document.getElementById("jDayList");
+      if (!list.length) {
+        listEl.innerHTML = `<div class="j-empty-day">이 날은 기록된 매매가 없어요. 아래 <b>＋ 기록 추가</b>로 매매를 남겨 보세요.</div>`;
+        return;
+      }
+      listEl.innerHTML = list.map(t => {
+        const isBuy = t.side === "BUY";
+        const acc = jAccountLabel(t);
+        const mkt = t.market === "US" ? "해외" : "국내";
+        const isUser = jIsUserTrade(t);
+        const pnl = (t.realized_pnl != null && t.realized_pnl !== "")
+          ? `<div class="j-pnl ${t.realized_pnl > 0 ? "up" : (t.realized_pnl < 0 ? "down" : "flat")}">실현손익 ${jFmtPnl(Number(t.realized_pnl), t.currency)}${t.realized_pnl_pct != null ? ` (${t.realized_pnl_pct > 0 ? "+" : ""}${t.realized_pnl_pct}%)` : ""}</div>`
+          : "";
+        const reasonHtml = t.user_reason
+          ? `<div class="j-quote">“${jEsc(t.user_reason)}”</div>`
+          : `<div class="j-empty">기록된 매매 이유 없음</div>`;
+        const evalCols = [];
+        if (t.eval_band) evalCols.push(`<div class="j-eval-col band"><div class="j-eval-col-head"><span>밴드매매</span>${t.score_band != null ? `<span class="j-eval-score">${t.score_band}점</span>` : ""}</div><div class="j-eval-text">${jEsc(t.eval_band)}</div></div>`);
+        if (t.eval_trend) evalCols.push(`<div class="j-eval-col trend"><div class="j-eval-col-head"><span>정배열 추세추종</span>${t.score_trend != null ? `<span class="j-eval-score">${t.score_trend}점</span>` : ""}</div><div class="j-eval-text">${jEsc(t.eval_trend)}</div></div>`);
+        const evalHtml = evalCols.length
+          ? `<div class="j-block"><div class="j-block-title">매매 평가 <span class="j-eval-date">두 관점</span></div><div class="j-eval-grid ${evalCols.length > 1 ? "two" : ""}">${evalCols.join("")}</div></div>`
+          : "";
+        const memoKey = JOURNAL_MEMO_PREFIX + t.id;
+        const memoVal = localStorage.getItem(memoKey) || "";
+        const delHtml = isUser
+          ? (jDeleteConfirmId === t.id
+              ? `<div class="j-del-confirm"><span>이 기록을 삭제할까요?</span><button class="add-confirm-yes" type="button" data-jdel-yes="${jEsc(t.id)}">삭제</button><button class="add-confirm-no" type="button" data-jdel-no="${jEsc(t.id)}">취소</button></div>`
+              : `<div class="j-trade-foot"><button class="j-del-btn" type="button" data-jdel="${jEsc(t.id)}">이 기록 삭제</button></div>`)
+          : "";
+        return `
+          <article class="j-trade" data-trade-id="${jEsc(t.id)}">
+            <div class="j-trade-head">
+              <span class="j-side ${isBuy ? "buy" : "sell"}">${isBuy ? "매수" : "매도"}</span>
+              <span class="j-trade-name">${jEsc(t.name)}</span>
+              <span class="tag">${jEsc(acc)}</span>
+              <span class="tag">${mkt}</span>
+              ${isUser ? `<span class="tag j-user-tag">내 기록</span>` : ""}
+              ${t.time ? `<span class="j-trade-time">${jEsc(t.time)}</span>` : ""}
+            </div>
+            <div class="j-trade-main">${jFmtQty(t.qty)} × ${jFmtPrice(t.price, t.currency)} <span class="muted">· 총 ${jFmtAmount(t.amount, t.currency)}</span></div>
+            ${pnl}
+            <div class="j-block">
+              <div class="j-block-title">매매 이유</div>
+              ${reasonHtml}
+            </div>
+            ${evalHtml}
+            <div class="j-block">
+              <label class="j-block-title" for="${jEsc(memoKey)}">내 메모 <span class="j-eval-date">자동 저장</span></label>
+              <textarea class="j-memo-input" id="${jEsc(memoKey)}" data-jmemo="${jEsc(t.id)}" rows="2" placeholder="이 매매에 대한 메모를 남겨 보세요">${jEsc(memoVal)}</textarea>
+            </div>
+            ${delHtml}
+          </article>
+        `;
+      }).join("");
+    }
+    function jDeleteUserTrade(id) {
+      const idx = journalUserTrades.findIndex(t => t.id === id);
+      if (idx < 0) return;
+      journalUserTrades.splice(idx, 1);
+      jSaveUserTrades();
+      try { localStorage.removeItem(JOURNAL_MEMO_PREFIX + id); } catch (_) {}
+      jDeleteConfirmId = null;
+      journalByDate = null;
+      buildJournalIndex();
+      renderJournal();
+    }
+    function jSetFormSide(side) {
+      jFormSide = side === "SELL" ? "SELL" : "BUY";
+      document.querySelectorAll("#jSideSeg [data-jside]").forEach(b => {
+        const on = b.dataset.jside === jFormSide;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function jSetFormOpen(open) {
+      jFormOpen = !!open;
+      const form = document.getElementById("jAddFormCard");
+      const btn = document.getElementById("jAddToggle");
+      if (form) form.classList.toggle("hidden", !jFormOpen);
+      if (btn) btn.setAttribute("aria-expanded", jFormOpen ? "true" : "false");
+      if (jFormOpen) {
+        jInitState();
+        const dateEl = document.getElementById("jfDate");
+        if (dateEl && !dateEl.value) dateEl.value = jSelected || jTodayISO();
+        const errEl = document.getElementById("jAddErr");
+        if (errEl) errEl.classList.add("hidden");
+      }
+    }
+    function jUpdatePricePlaceholder() {
+      const marketEl = document.getElementById("jfMarket");
+      const priceEl = document.getElementById("jfPrice");
+      if (!marketEl || !priceEl) return;
+      priceEl.placeholder = marketEl.value === "US" ? "예: 205.00" : "예: 72000";
+    }
+    function jSubmitForm(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const errEl = document.getElementById("jAddErr");
+      const showErr = (msg) => { if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); } };
+      const date = String(document.getElementById("jfDate").value || "").trim();
+      const market = document.getElementById("jfMarket").value === "US" ? "US" : "KR";
+      const name = String(document.getElementById("jfName").value || "").trim();
+      const qtyRaw = document.getElementById("jfQty").value;
+      const priceRaw = document.getElementById("jfPrice").value;
+      const reason = String(document.getElementById("jfReason").value || "").trim();
+      const qty = Number(qtyRaw);
+      const price = Number(priceRaw);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return showErr("날짜를 입력해 주세요.");
+      if (!name) return showErr("종목명을 입력해 주세요.");
+      if (qtyRaw === "" || !isFinite(qty) || qty <= 0) return showErr("수량은 0보다 큰 숫자로 입력해 주세요.");
+      if (priceRaw === "" || !isFinite(price) || price <= 0) return showErr("단가는 0보다 큰 숫자로 입력해 주세요.");
+      const cur = market === "US" ? "USD" : "KRW";
+      const rawAmount = qty * price;
+      const amount = cur === "USD" ? Math.round(rawAmount * 100) / 100 : Math.round(rawAmount);
+      const acc = (accounts || []).find(a => a.market === market);
+      const t = {
+        id: "u-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
+        date,
+        time: "",
+        account: acc ? acc.id : (market === "US" ? "us_main" : "kr_main"),
+        market,
+        name,
+        code: "",
+        side: jFormSide,
+        qty,
+        price,
+        currency: cur,
+        amount,
+        user_reason: reason,
+      };
+      journalUserTrades.push(t);
+      jSaveUserTrades();
+      journalByDate = null;
+      buildJournalIndex();
+      jMonth = date.slice(0, 7);
+      jSetSelected(date);
+      jDeleteConfirmId = null;
+      if (errEl) errEl.classList.add("hidden");
+      ["jfName", "jfQty", "jfPrice", "jfReason"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+      jSetFormSide("BUY");
+      jSetFormOpen(false);
+      renderJournal();
+    }
+    function jResetSample() {
+      try {
+        localStorage.removeItem(JOURNAL_USER_KEY);
+        const memoKeys = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf(JOURNAL_MEMO_PREFIX) === 0) memoKeys.push(k);
+        }
+        memoKeys.forEach(k => localStorage.removeItem(k));
+      } catch (_) {}
+      journalUserTrades = [];
+      journalByDate = null;
+      jDeleteConfirmId = null;
+      try { sessionStorage.removeItem("pf_journal_sel"); } catch (_) {}
+      jSelected = "";
+      jMonth = "";
+      buildJournalIndex();
+      renderJournal();
+      const cf = document.getElementById("jResetConfirm");
+      if (cf) cf.classList.add("hidden");
+    }
+
     function switchTab(tab) {
       activeTab = tab;
       sessionStorage.setItem("pf_tab", tab);
       document.querySelectorAll(".main-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.getElementById("tabPortfolio").classList.toggle("hidden", tab !== "portfolio");
       document.getElementById("tabChart").classList.toggle("hidden", tab !== "chart");
+      document.getElementById("tabJournal").classList.toggle("hidden", tab !== "journal");
       if (tab === "chart") {
         renderQuickChips();
         if (!chartData || chartData.code !== chartTarget.code || chartData.market !== chartTarget.market || chartData.tf !== chartTf) {
@@ -2290,6 +2845,9 @@
         } else {
           requestAnimationFrame(drawChart);
         }
+      }
+      if (tab === "journal") {
+        renderJournal();
       }
     }
 
@@ -3723,6 +4281,45 @@
       if (btn) switchTab(btn.dataset.tab);
     });
 
+    // 매매일지: 달 이동 · 날짜 선택 · 메모 자동 저장 · 내 기록 추가/삭제 · 샘플로 되돌리기
+    document.getElementById("jPrev").addEventListener("click", () => jMoveMonth(-1));
+    document.getElementById("jNext").addEventListener("click", () => jMoveMonth(1));
+    document.getElementById("jGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-jdate]");
+      if (btn) jSelectDate(btn.dataset.jdate);
+    });
+    document.getElementById("jDayList").addEventListener("input", (e) => {
+      const ta = e.target.closest("[data-jmemo]");
+      if (!ta) return;
+      try { localStorage.setItem(JOURNAL_MEMO_PREFIX + ta.dataset.jmemo, ta.value); } catch (_) {}
+    });
+    document.getElementById("jDayList").addEventListener("click", (e) => {
+      const yes = e.target.closest("[data-jdel-yes]");
+      if (yes) { jDeleteUserTrade(yes.dataset.jdelYes); return; }
+      const no = e.target.closest("[data-jdel-no]");
+      if (no) { jDeleteConfirmId = null; renderJournalDay(); return; }
+      const del = e.target.closest("[data-jdel]");
+      if (del) { jDeleteConfirmId = del.dataset.jdel; renderJournalDay(); return; }
+    });
+    document.getElementById("jAddToggle").addEventListener("click", () => jSetFormOpen(!jFormOpen));
+    document.getElementById("jAddClose").addEventListener("click", () => jSetFormOpen(false));
+    document.getElementById("jAddCloseBtn").addEventListener("click", () => jSetFormOpen(false));
+    document.getElementById("jSideSeg").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-jside]");
+      if (btn) jSetFormSide(btn.dataset.jside);
+    });
+    document.getElementById("jfMarket").addEventListener("change", jUpdatePricePlaceholder);
+    document.getElementById("jAddForm").addEventListener("submit", jSubmitForm);
+    document.getElementById("jResetSampleBtn").addEventListener("click", () => {
+      const cf = document.getElementById("jResetConfirm");
+      if (cf) cf.classList.toggle("hidden");
+    });
+    document.getElementById("jResetYesBtn").addEventListener("click", jResetSample);
+    document.getElementById("jResetNoBtn").addEventListener("click", () => {
+      const cf = document.getElementById("jResetConfirm");
+      if (cf) cf.classList.add("hidden");
+    });
+
     document.getElementById("accountChips").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-acc]");
       if (!btn) return;
@@ -5140,6 +5737,7 @@
             accounts = d.accounts || [];
             holdings = d.holdings || [];
             prices = d.prices || prices;
+            if (d.journal && Array.isArray(d.journal.trades)) journal = d.journal;
           }
         } catch (_) {}
       }
@@ -5148,7 +5746,10 @@
       applyCustomOverrides();
       updateAddSavedBadge();
       render();
+      jLoadUserTrades();
+      buildJournalIndex();
       if (activeTab === "chart") switchTab("chart");
+      else if (activeTab === "journal") switchTab("journal");
       refreshPrices(false);
     }
     bootstrapLoad();
