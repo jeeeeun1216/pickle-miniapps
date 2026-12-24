@@ -1914,9 +1914,23 @@
     document.querySelectorAll("#tfGroup .tf-btn").forEach(b => b.classList.toggle("active", b.dataset.tf === chartTf));
     document.querySelectorAll("#indRow .ind-chip").forEach(b => b.classList.toggle("active", !!chartInd[b.dataset.ind]));
 
-    render();
-    if (activeTab === "chart") switchTab("chart");
-    refreshPrices(false);
+    async function bootstrapLoad() {
+      if (!window.initialData) {
+        try {
+          const res = await fetch("api/load");
+          if (res.ok) {
+            const d = await res.json();
+            accounts = d.accounts || [];
+            holdings = d.holdings || [];
+            prices = d.prices || prices;
+          }
+        } catch (_) {}
+      }
+      render();
+      if (activeTab === "chart") switchTab("chart");
+      refreshPrices(false);
+    }
+    bootstrapLoad();
   </script>
 </body>
 </html>

@@ -14,6 +14,22 @@
 - **종목 검색**: 국내(네이버 증권 자동완성) · 미국(Yahoo Finance 검색)
 - **데이터 소스**: 네이버 증권 API / fchart(국내), Yahoo Finance Chart API(미국·환율)
 
+## 로컬에서 직접 실행하기
+
+```bash
+cd my-portfolio
+pip install -r requirements.txt
+python app.py
+```
+
+브라우저에서 `http://localhost:5000`으로 접속하면 바로 사용할 수 있습니다.
+
+## 무료 클라우드 배포 (Render / Railway 등)
+
+- **Root Directory**: `my-portfolio`
+- **Build Command**: `pip install -r requirements.txt`
+- **Start Command**: `gunicorn app:app`
+
 ## 개인 데이터 분리 방법
 
 `my-portfolio/data.sample.json`을 `my-portfolio/portfolio_data.json`으로 복사해 실제 계좌·보유 종목을 입력하세요. `portfolio_data.json`은 `.gitignore`에 등록되어 있어 Git에 커밋되지 않습니다.
@@ -25,7 +41,8 @@ pickle-miniapps/
 ├── .gitignore
 ├── README.md
 └── my-portfolio/
-    ├── app.py              # Flask 백엔드 (시세·차트·검색 API)
+    ├── app.py              # Flask 백엔드 (정적 화면 + 시세·차트·검색 API)
     ├── index.html          # 프런트엔드 (포트폴리오 + 차트 탭)
-    └── data.sample.json    # 샘플 포트폴리오 데이터
+    ├── data.sample.json    # 샘플 포트폴리오 데이터
+    └── requirements.txt    # Python 의존성
 ```

@@ -7,7 +7,7 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 
 app = Flask(__name__)
 
@@ -728,3 +728,12 @@ def search():
         add_item("US", q.upper(), q.upper(), "US 직접")
 
     return jsonify(items=items[:15])
+
+@app.get("/")
+def index():
+    return send_from_directory(APP_DIR, "index.html")
+
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", "5000"))
+    app.run(host="0.0.0.0", port=port, debug=False)
