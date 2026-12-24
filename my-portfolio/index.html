@@ -1075,6 +1075,379 @@
     }
     .mini-pill:active { background: var(--fill); }
     .empty-hint { font-size: 11px; color: var(--faint); }
+
+    /* ===== ADD HOLDINGS (TEXT · CAPTURE) ===== */
+    .add-entry-card { min-width: 0; }
+    .add-open-btn {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 58px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 120ms ease-out;
+    }
+    .add-open-btn:active { transform: scale(.99); }
+    .add-open-plus {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--key);
+      color: var(--on-key);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .add-open-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .add-open-title { font-size: 14px; font-weight: 700; }
+    .add-open-sub { font-size: 11px; color: var(--quiet); }
+    .add-open-arrow { color: var(--faint); font-size: 20px; line-height: 1; flex-shrink: 0; }
+    .add-panel { display: flex; flex-direction: column; gap: 12px; }
+    .add-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .add-panel-sub { font-size: 11px; color: var(--quiet); margin-top: 3px; line-height: 1.45; }
+    .add-panel-sub #addSavedBadge { color: var(--green); font-weight: 600; }
+    .add-close-btn {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--quiet);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .add-close-btn:active { transform: scale(.95); }
+    .add-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .add-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--quiet);
+      border-radius: 9px;
+      min-height: 40px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-tab.active { background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / .06); }
+    .add-pane { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .add-textarea {
+      width: 100%;
+      min-height: 122px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      background: var(--fill);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 13px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.6;
+      outline: none;
+    }
+    .add-textarea:focus { border-color: var(--quiet); background: var(--card); }
+    .add-textarea::placeholder { color: var(--faint); }
+    .add-examples { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+    .add-examples::-webkit-scrollbar { display: none; }
+    .add-actions-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .add-primary-btn {
+      appearance: none;
+      border: 0;
+      background: var(--key);
+      color: var(--on-key);
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 0 18px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .add-primary-btn:active { transform: scale(.98); }
+    .add-primary-btn:disabled { opacity: .45; cursor: default; }
+    .add-ghost-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--quiet);
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .add-ghost-btn:active { background: var(--fill); }
+    .add-ghost-btn:disabled { opacity: .45; }
+    .add-link-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--blue);
+      padding: 4px 2px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      align-self: flex-start;
+    }
+    .add-msg { font-size: 12px; color: var(--quiet); min-height: 16px; line-height: 1.45; }
+    .add-msg.ok { color: var(--green); }
+    .add-msg.warn { color: var(--amber); }
+    .add-preview-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .add-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--quiet);
+    }
+    .add-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--text);
+      font-size: 11px;
+      margin-left: 3px;
+    }
+    .add-row-btn {
+      appearance: none;
+      border: 1px dashed var(--line);
+      background: transparent;
+      color: var(--quiet);
+      border-radius: 999px;
+      min-height: 32px;
+      padding: 0 11px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .add-row-btn:active { background: var(--fill); }
+    .pv-list { display: flex; flex-direction: column; gap: 8px; }
+    .pv-row { background: var(--fill); border-radius: 14px; padding: 10px 11px; display: flex; flex-direction: column; gap: 8px; }
+    .pv-row-head { display: flex; align-items: center; gap: 6px; }
+    .pv-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--card);
+      color: var(--quiet);
+    }
+    .pv-badge-kr { color: var(--c-kr); }
+    .pv-badge-us { color: var(--c-us); }
+    .pv-badge-cash, .pv-badge-cash_usd, .pv-badge-cma { color: var(--green); }
+    .pv-action-label { font-size: 10px; font-weight: 600; color: var(--quiet); }
+    .pv-del {
+      appearance: none;
+      border: 0;
+      background: var(--card);
+      color: var(--quiet);
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      margin-left: auto;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .pv-del:active { transform: scale(.94); }
+    .pv-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 8px; }
+    .pv-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .pv-field > span { font-size: 10px; color: var(--quiet); font-weight: 600; display: flex; align-items: center; gap: 4px; }
+    .pv-field > span em { font-style: normal; color: var(--amber); font-weight: 700; }
+    .pv-input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 0 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+    .pv-input:focus { border-color: var(--quiet); }
+    .pv-input:disabled { opacity: .5; }
+    .pv-input:read-only { background: var(--fill); color: var(--quiet); }
+    .pv-select { padding-right: 4px; }
+    .pv-hint { font-size: 11px; color: var(--quiet); line-height: 1.4; }
+    .pv-hint.warn { color: var(--amber); }
+    .add-apply-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding-top: 2px; }
+    .add-apply-row .add-primary-btn { flex: 1; min-width: 150px; }
+    .ocr-drop-zone {
+      appearance: none;
+      width: 100%;
+      min-height: 132px;
+      border: 1.5px dashed var(--line);
+      border-radius: 16px;
+      background: var(--fill);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: background 120ms ease-out, border-color 120ms ease-out;
+    }
+    .ocr-drop-zone:active, .ocr-drop-zone.dragover { border-color: var(--blue); background: var(--blue-bg); }
+    .ocr-drop-icon { width: 28px; height: 28px; color: var(--quiet); stroke-width: 1.7; }
+    .ocr-drop-title { font-size: 13px; font-weight: 700; }
+    .ocr-drop-sub { font-size: 11px; color: var(--quiet); }
+    .ocr-thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 1px 0; scrollbar-width: none; min-width: 0; }
+    .ocr-thumbs::-webkit-scrollbar { display: none; }
+    .ocr-thumb {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--fill);
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+    }
+    .ocr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ocr-thumb-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--quiet); font-weight: 700; }
+    .ocr-thumb-del {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 22px;
+      height: 22px;
+      border: 0;
+      border-radius: 999px;
+      background: rgb(0 0 0 / .62);
+      color: #fff;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .ocr-privacy-note {
+      font-size: 11px;
+      color: var(--green);
+      background: var(--green-bg);
+      border-radius: 10px;
+      padding: 8px 10px;
+      line-height: 1.45;
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+    .ocr-actions-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .ocr-progress { display: flex; flex-direction: column; gap: 5px; }
+    .ocr-progress-track { height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+    .ocr-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--blue); transition: width 160ms ease-out; }
+    .ocr-progress-label { font-size: 11px; color: var(--quiet); }
+    .add-panel-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      margin-top: 2px;
+      padding-top: 10px;
+    }
+    .add-foot-note { font-size: 11px; color: var(--faint); line-height: 1.45; }
+    .add-reset-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--faint);
+      padding: 6px 2px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      min-height: 32px;
+    }
+    .add-reset-btn:active { color: var(--quiet); }
+    .add-reset-confirm {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--quiet);
+      background: var(--amber-bg);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .add-confirm-yes {
+      appearance: none;
+      border: 0;
+      background: var(--red);
+      color: #fff;
+      border-radius: 9px;
+      min-height: 34px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-confirm-no {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 9px;
+      min-height: 34px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -1120,6 +1493,96 @@
             <button class="example-chip" type="button" data-example="RSI 25 이하, MFI 10 이하, 현금 30% 이상, 2차 매수는 분할로">RSI 25·MFI 10·현금 30%·메모 예시</button>
           </div>
           <div class="prompt-msg" id="rulePromptMsg" aria-live="polite"></div>
+        </section>
+
+        <section class="add-entry-card">
+          <button class="add-open-btn" id="openAddHoldingBtn" type="button" aria-expanded="false" aria-controls="addHoldingPanel">
+            <span class="add-open-plus" aria-hidden="true">＋</span>
+            <span class="add-open-text">
+              <span class="add-open-title">종목 추가 (텍스트 · 캡쳐)</span>
+              <span class="add-open-sub">평단·수량 붙여넣기 또는 잔고 캡쳐 이미지로 인식</span>
+            </span>
+            <span class="add-open-arrow" aria-hidden="true">›</span>
+          </button>
+        </section>
+
+        <section class="card add-panel hidden" id="addHoldingPanel" aria-label="내 보유 종목 추가·편집">
+          <div class="add-panel-head">
+            <div>
+              <h2 class="card-title">내 보유 종목 추가 · 편집</h2>
+              <div class="add-panel-sub"><span id="addSavedBadge">이 브라우저에만 저장돼요</span> · 외부 서버로 전송되지 않아요</div>
+            </div>
+            <button class="add-close-btn" id="closeAddHoldingBtn" type="button" aria-label="닫기">×</button>
+          </div>
+
+          <div class="add-tabs" role="tablist" aria-label="추가 방식">
+            <button class="add-tab active" data-add-tab="text" type="button" role="tab" aria-selected="true">텍스트로 추가</button>
+            <button class="add-tab" data-add-tab="capture" type="button" role="tab" aria-selected="false">캡쳐 이미지로 추가</button>
+          </div>
+
+          <div class="add-pane" id="addPaneText">
+            <textarea class="add-textarea" id="addTextInput" rows="5" spellcheck="false" placeholder="한 줄에 한 종목씩 입력하세요.&#10;예: 삼성전자 10주 평단 75000&#10;    AAPL 5주 200달러&#10;    현대차 3주 매수 210000&#10;    원화 예수금 150만원"></textarea>
+            <div class="add-examples" id="addExampleChips" aria-label="예시 입력">
+              <button class="example-chip" type="button" data-add-example="SK하이닉스 5주 평단 185000&#10;NAVER 3주 200000원&#10;MSFT 2주 $420&#10;원화 예수금 150만원">예시: 국내·미국 + 예수금</button>
+              <button class="example-chip" type="button" data-add-example="삼성전자 2주 매수 80000&#10;삼성전자 1주 매도&#10;달러 예수금 $500">예시: 매수·매도 + 달러</button>
+            </div>
+            <div class="add-actions-row">
+              <button class="add-primary-btn" id="addAnalyzeBtn" type="button">분석하기</button>
+              <button class="add-ghost-btn" id="addClearBtn" type="button">지우기</button>
+            </div>
+            <div class="add-msg" id="addParseMsg" aria-live="polite"></div>
+            <div class="add-preview-wrap hidden" id="addPreviewWrap">
+              <div class="add-preview-head">
+                <span>미리보기 편집 <span class="add-count" id="addPreviewCount">0</span></span>
+                <button class="add-row-btn" id="addRowBtn" type="button">＋ 직접 1줄 추가</button>
+              </div>
+              <div class="pv-list" id="addPreviewBody"></div>
+              <div class="add-apply-row">
+                <button class="add-primary-btn" id="addApplyBtn" type="button">포트폴리오에 반영</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="add-pane hidden" id="addPaneCapture">
+            <input class="hidden" id="ocrFileInput" type="file" accept="image/*" multiple />
+            <button class="ocr-drop-zone" id="ocrDropZone" type="button">
+              <svg class="glyph ocr-drop-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <circle cx="8.5" cy="10" r="1.5"></circle>
+                <path d="M21 15l-5-5L5 19"></path>
+              </svg>
+              <span class="ocr-drop-title">증권사 잔고·주문내역 캡쳐 선택</span>
+              <span class="ocr-drop-sub">여러 장 선택하거나 여기로 끌어다 놓으세요</span>
+            </button>
+            <div class="ocr-thumbs hidden" id="ocrThumbs"></div>
+            <div class="ocr-privacy-note">
+              <svg class="glyph" viewBox="0 0 24 24" style="width:14px;height:14px;flex-shrink:0;" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+                <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+              </svg>
+              <span>캡쳐는 외부 서버로 업로드되지 않고 브라우저 안에서만 인식됩니다. (인식 엔진·언어 데이터만 CDN에서 내려받아요)</span>
+            </div>
+            <div class="ocr-actions-row">
+              <button class="add-primary-btn" id="ocrRunBtn" type="button" disabled>이미지에서 텍스트 추출</button>
+              <button class="add-ghost-btn" id="ocrClearBtn" type="button" disabled>선택 해제</button>
+            </div>
+            <div class="ocr-progress hidden" id="ocrProgress">
+              <div class="ocr-progress-track"><div class="ocr-progress-fill" id="ocrProgressFill"></div></div>
+              <div class="ocr-progress-label" id="ocrProgressLabel">준비 중…</div>
+            </div>
+            <div class="add-msg" id="ocrMsg" aria-live="polite"></div>
+            <button class="add-link-btn" id="ocrGoTextBtn" type="button">텍스트로 직접 입력하기 →</button>
+          </div>
+
+          <div class="add-panel-foot">
+            <span class="add-foot-note">추가·수정한 내용은 이 브라우저(localStorage)에만 저장됩니다.</span>
+            <button class="add-reset-btn" id="addResetSampleBtn" type="button">초기 샘플로 되돌리기</button>
+          </div>
+          <div class="add-reset-confirm hidden" id="addResetConfirm" role="alert">
+            <span>추가·수정한 종목과 예수금을 모두 지우고 초기 샘플로 되돌릴까요?</span>
+            <button class="add-confirm-yes" id="addResetYesBtn" type="button">되돌리기</button>
+            <button class="add-confirm-no" id="addResetNoBtn" type="button">취소</button>
+          </div>
         </section>
 
         <div class="chips-scroll" id="accountChips" role="tablist" aria-label="계좌 필터"></div>
@@ -1907,8 +2370,10 @@
       try {
         const res = await fetch("api/prices" + (force ? "?force=1" : ""));
         if (res.ok) {
-          prices = await res.json();
+          const nextPrices = await res.json();
+          prices = mergeCustomPriceEntries(nextPrices);
           render();
+          refreshCustomPrices();
         }
       } catch (_) {}
       btn.classList.remove("spinning");
@@ -3064,6 +3529,1227 @@
     updateIndChipLabels();
     renderIndDrawer();
 
+    // ===== ADD HOLDINGS (TEXT / CAPTURE OCR) =====
+    const PF_CUSTOM_HOLDINGS_KEY = "pf_custom_holdings_v1";
+    const PF_CUSTOM_ACCOUNTS_KEY = "pf_custom_accounts_v1";
+    const OCR_CDN_URL = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    let baseAccounts = [];
+    let baseHoldings = [];
+    let customAccounts = loadCustomAccounts();
+    let customHoldings = loadCustomHoldings();
+    let addPreviewRows = [];
+    let addRowSeq = 0;
+    let addPanelOpen = false;
+    let addTab = "text";
+    let ocrFiles = [];
+    let ocrObjectUrls = [];
+    let ocrRunning = false;
+    let tesseractPromise = null;
+    const addSearchCache = {};
+
+    function loadCustomHoldings() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PF_CUSTOM_HOLDINGS_KEY) || "null");
+        if (raw && typeof raw === "object") {
+          return {
+            overrides: (raw.overrides && typeof raw.overrides === "object") ? raw.overrides : {},
+            removed: Array.isArray(raw.removed) ? raw.removed : [],
+          };
+        }
+      } catch (_) {}
+      return { overrides: {}, removed: [] };
+    }
+
+    function loadCustomAccounts() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(PF_CUSTOM_ACCOUNTS_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) { return []; }
+    }
+
+    function saveCustomHoldings() {
+      try { localStorage.setItem(PF_CUSTOM_HOLDINGS_KEY, JSON.stringify(customHoldings)); } catch (_) {}
+    }
+
+    function saveCustomAccounts() {
+      try { localStorage.setItem(PF_CUSTOM_ACCOUNTS_KEY, JSON.stringify(customAccounts)); } catch (_) {}
+    }
+
+    function applyCustomOverrides() {
+      const accMap = new Map();
+      (baseAccounts || []).forEach(a => accMap.set(a.id, { ...a }));
+      (customAccounts || []).forEach(a => accMap.set(a.id, { ...a }));
+      accounts = Array.from(accMap.values());
+
+      const removed = new Set((customHoldings && Array.isArray(customHoldings.removed)) ? customHoldings.removed : []);
+      const overrides = (customHoldings && customHoldings.overrides) ? customHoldings.overrides : {};
+      const out = [];
+      const used = new Set();
+      for (const b of baseHoldings || []) {
+        if (removed.has(b.id)) continue;
+        if (Object.prototype.hasOwnProperty.call(overrides, b.id)) {
+          out.push({ ...overrides[b.id] });
+        } else {
+          out.push({ ...b });
+        }
+        used.add(b.id);
+      }
+      for (const [id, h] of Object.entries(overrides)) {
+        if (used.has(id) || removed.has(id)) continue;
+        if (!h || typeof h !== "object") continue;
+        out.push({ ...h });
+      }
+      holdings = out;
+    }
+
+    function updateAddSavedBadge() {
+      const el = document.getElementById("addSavedBadge");
+      if (!el) return;
+      const n = Object.keys((customHoldings && customHoldings.overrides) || {}).length
+        + ((customHoldings && Array.isArray(customHoldings.removed)) ? customHoldings.removed.length : 0);
+      el.textContent = n > 0 ? `이 브라우저에 저장된 수정 ${n}건` : "이 브라우저에만 저장돼요";
+    }
+
+    function normalizeAddMarket(m) {
+      const v = String(m || "").trim().toUpperCase();
+      if (v === "KR" || v === "US" || v === "CASH" || v === "CASH_USD" || v === "CMA") return v;
+      if (v === "CASHUSD" || v === "USD") return "CASH_USD";
+      if (v === "현금") return "CASH";
+      return "KR";
+    }
+
+    function marketLabel(m) {
+      const k = normalizeAddMarket(m);
+      if (k === "KR") return "국내(KR)";
+      if (k === "US") return "미국(US)";
+      if (k === "CASH") return "원화현금";
+      if (k === "CASH_USD") return "달러현금";
+      return "CMA";
+    }
+
+    function actionLabel(a) {
+      if (a === "add") return "매수추가";
+      if (a === "sell") return "매도";
+      return "덮어쓰기";
+    }
+
+    function baseAccountForMarket(market) {
+      const m = normalizeAddMarket(market);
+      const wanted = (m === "KR" || m === "CASH" || m === "CMA") ? (m === "CMA" ? "CMA" : "KR") : "US";
+      const existing = accounts.find(a => a.market === wanted);
+      if (existing) return existing.id;
+      const id = "custom_" + wanted.toLowerCase();
+      let acc = customAccounts.find(a => a.id === id);
+      if (!acc) {
+        acc = {
+          id,
+          label: wanted === "KR" ? "국내 주식" : (wanted === "US" ? "해외 주식" : "CMA·현금"),
+          broker: "직접 추가",
+          market: wanted,
+        };
+        customAccounts.push(acc);
+        accounts.push(acc);
+        saveCustomAccounts();
+      }
+      return id;
+    }
+
+    function baselineIdFor(market, code) {
+      const m = normalizeAddMarket(market);
+      const c = String(code || "").toUpperCase();
+      const b = baseHoldings.find(h => h.market === m && String(h.code || "").toUpperCase() === c);
+      if (b) return b.id;
+      if (m === "CASH") return "kr_cash";
+      if (m === "CASH_USD") return "us_cash";
+      if (m === "CMA") return "cma_cash";
+      if (m === "US") return "us_" + c;
+      return "kr_" + c;
+    }
+
+    function maskSpans(src, spans) {
+      let out = src;
+      const sorted = [...spans].sort((a, b) => b[0] - a[0]);
+      for (const [s, e] of sorted) {
+        if (s < 0 || e <= s) continue;
+        out = out.slice(0, s) + " ".repeat(e - s) + out.slice(e);
+      }
+      return out;
+    }
+
+    function parseMoneyValue(raw) {
+      const s0 = String(raw == null ? "" : raw).trim();
+      if (!s0) return null;
+      let currency = null;
+      if (/\$|달러|usd/i.test(s0)) currency = "USD";
+      if (/원|₩/.test(s0)) currency = currency || "KRW";
+      let s = s0.replace(/[$₩]/g, "").replace(/원|달러|usd/gi, "").replace(/\s+/g, "");
+      if (!s) return null;
+      if (!/^[0-9.,억만천]+$/.test(s)) {
+        const fm = s.match(/[0-9.,억만천]+/);
+        if (!fm) return null;
+        s = fm[0];
+      }
+      const units = { "억": 1e8, "만": 1e4, "천": 1e3 };
+      const terms = [];
+      const re = /([0-9][0-9,.]*)?([억만천])/g;
+      let m;
+      while ((m = re.exec(s))) {
+        const n = m[1] != null ? parseFloat(m[1].replace(/,/g, "")) : null;
+        if (m[1] != null && !isFinite(n)) return null;
+        terms.push({ num: n, unit: units[m[2]], end: m.index + m[0].length });
+      }
+      let total = 0;
+      if (!terms.length) {
+        const n = parseFloat(s.replace(/,/g, ""));
+        if (!isFinite(n) || n <= 0) return null;
+        total = n;
+      } else {
+        let mult = 1;
+        for (let i = terms.length - 1; i >= 0; i--) {
+          const t = terms[i];
+          if (t.num == null) {
+            mult *= t.unit;
+          } else {
+            total += t.num * t.unit * mult;
+            mult = 1;
+          }
+        }
+        const tail = s.slice(terms[terms.length - 1].end).replace(/,/g, "");
+        if (tail) {
+          const tn = parseFloat(tail);
+          if (isFinite(tn)) total += tn;
+        }
+      }
+      if (!isFinite(total) || total <= 0) return null;
+      return { value: Math.round(total * 100) / 100, currency };
+    }
+
+    function addNum(v) {
+      if (typeof v === "number") return isFinite(v) ? v : NaN;
+      const s = String(v == null ? "" : v).trim().replace(/,/g, "");
+      if (!s) return NaN;
+      const pv = parseMoneyValue(s);
+      if (pv) return pv.value;
+      const n = Number(s);
+      return isFinite(n) ? n : NaN;
+    }
+
+    function parseAddTextLine(rawLine) {
+      let line = String(rawLine || "").trim();
+      if (!line) return null;
+      line = line.replace(/，/g, ",").replace(/＄/g, "$").replace(/：/g, ":").replace(/\u00a0/g, " ");
+      // 날짜·시간 문구는 숫자 해석에서 제외
+      line = line.replace(/\b\d{4}[.\/-]\d{1,2}[.\/-]\d{1,2}\b/g, " ").replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g, " ");
+      if (!/[0-9]/.test(line)) return null;
+
+      // 1) 현금·예수금·CMA 줄
+      if (/(예수금|현금|CMA)/i.test(line)) {
+        let market = "CASH";
+        if (/CMA/i.test(line)) market = "CMA";
+        else if (/달러|USD|\$/i.test(line)) market = "CASH_USD";
+        const action = /(매도|출금|차감|인출|sell)/i.test(line) ? "sell"
+          : /(매수|추가|입금|증액|add)/i.test(line) ? "add" : "set";
+        const moneyRe = /(?:\$\s*[0-9][0-9.,]*(?:\s*[억만천]\s*[0-9.,]*)*)|(?:[0-9][0-9.,]*(?:\s*[억만천]\s*[0-9.,]*)*\s*(?:원|달러))/g;
+        let money = null;
+        const matches = line.match(moneyRe);
+        if (matches && matches.length) {
+          for (const mm of matches) {
+            const pv = parseMoneyValue(mm);
+            if (pv) { money = pv; break; }
+          }
+        }
+        if (!money) {
+          const numRe = /[0-9][0-9.,]*(?:\s*[억만천]\s*[0-9.,]*)*/g;
+          let nm;
+          while ((nm = numRe.exec(line))) {
+            const pv = parseMoneyValue(nm[0]);
+            if (pv) { money = pv; break; }
+          }
+        }
+        if (!money) return { skip: true, reason: "금액을 찾지 못했어요", line };
+        const name = market === "CASH" ? "원화 예수금" : (market === "CASH_USD" ? "달러 예수금" : "CMA 잔고");
+        const code = market === "CASH" ? "CASH_KR" : (market === "CASH_USD" ? "CASH_USD" : "CMA");
+        return {
+          _key: "r" + (++addRowSeq),
+          name, code, market,
+          qty: money.value,
+          price: 1,
+          action,
+          source: line,
+        };
+      }
+
+      // 2) 주식 줄 — 구분(매수추가/덮어쓰기/매도)
+      let action = "set";
+      if (/(매도|전량\s*매도|\bsell\b)/i.test(line)) action = "sell";
+      else {
+        const actionLine = line.replace(/매수\s*(?:평균|평단|단가|가|금액)/g, " ").replace(/매입가/g, " ");
+        if (/매수|추가|\bbuy\b|\badd\b/i.test(actionLine)) action = "add";
+        else if (/(덮어쓰기|교체|전체\s*반영|overwrite|\bset\b)/i.test(line)) action = "set";
+      }
+
+      // 3) 수량(주) 추출 + 마스킹
+      const spans = [];
+      let qtyVal = null;
+      const qtyRe = /([0-9][0-9,]*(?:\.[0-9]+)?)\s*주/g;
+      let qm;
+      while ((qm = qtyRe.exec(line))) {
+        spans.push([qm.index, qm.index + qm[0].length]);
+        if (qtyVal == null) qtyVal = parseFloat(qm[1].replace(/,/g, ""));
+      }
+      if (qtyVal == null) {
+        const qOnly = line.match(/(?:수량|주수)\s*[:]?\s*([0-9][0-9,]*(?:\.[0-9]+)?)/);
+        if (qOnly) {
+          qtyVal = parseFloat(qOnly[1].replace(/,/g, ""));
+          spans.push([qOnly.index, qOnly.index + qOnly[0].length]);
+        }
+      }
+      const maskedQty = maskSpans(line, spans);
+
+      // 4) 명시적 가격 표기 추출 ($, 달러, 원, 평단·단가·@ 등)
+      const NUM_TOKEN = "[0-9][0-9.,]*(?:\\s*[억만천]\\s*[0-9.,]*)*";
+      let priceInfo = null;
+      const tryPrice = (re, curFromMatch) => {
+        if (priceInfo) return;
+        const m = re.exec(maskedQty);
+        if (!m) return;
+        const pv = parseMoneyValue(m[1]);
+        if (!pv) return;
+        const cur = typeof curFromMatch === "function" ? curFromMatch(m) : curFromMatch;
+        priceInfo = {
+          value: pv.value,
+          currency: cur || pv.currency || null,
+          span: [m.index, m.index + m[0].length],
+        };
+      };
+      tryPrice(new RegExp("\\$\\s*(" + NUM_TOKEN + ")"), "USD");
+      tryPrice(new RegExp("(" + NUM_TOKEN + ")\\s*달러"), "USD");
+      tryPrice(new RegExp("(" + NUM_TOKEN + ")\\s*원"), "KRW");
+      tryPrice(new RegExp("(?:평단가|평균가|평단|평균|단가|매입가|가격|@)\\s*[:]?\\s*\\$?\\s*(" + NUM_TOKEN + ")\\s*(원|달러)?"), (m) => (m[2] === "원" ? "KRW" : (m[2] === "달러" ? "USD" : null)));
+      const priceSpans = priceInfo ? [priceInfo.span] : [];
+      const maskedQtyPrice = maskSpans(maskedQty, priceSpans);
+
+      // 5) 6자리 국내 종목 코드 추출 (가격·수량 표기를 제외한 나머지에서)
+      let krCode = "";
+      const codeSpans = [];
+      const parenCode = maskedQtyPrice.match(/[(\[]\s*(\d{6})\s*[)\]]/);
+      if (parenCode) {
+        krCode = parenCode[1];
+        const at = maskedQtyPrice.indexOf(parenCode[0]);
+        codeSpans.push([at, at + parenCode[0].length]);
+      } else {
+        const numTokRe = /(?:^|[\s])(\d[\d,.]*)(?=$|[\s(\[,])/g;
+        const toks = [];
+        let tm;
+        while ((tm = numTokRe.exec(maskedQtyPrice))) {
+          const val = tm[1];
+          const at = tm.index + tm[0].indexOf(val);
+          toks.push({ raw: val, start: at, end: at + val.length });
+        }
+        const six = toks.filter(t => /^\d{6}$/.test(t.raw));
+        if (six.length) {
+          const leadingZero = six.find(t => t.raw[0] === "0");
+          let pick = leadingZero || null;
+          if (!pick && six.length === 1 && toks.length >= 3 && /[가-힣]/.test(line)) {
+            pick = six[0];
+          }
+          if (pick) {
+            krCode = pick.raw;
+            codeSpans.push([pick.start, pick.end]);
+          }
+        }
+      }
+      const maskedQtyPriceCode = maskSpans(maskedQtyPrice, codeSpans);
+
+      // 6) 남은 숫자에서 수량·가격 보완 (주 단위가 없는 입력: "AAPL 5 $200.5", "삼성전자 005930 10 75,000")
+      const restNumRe = new RegExp(NUM_TOKEN, "g");
+      const restNums = [];
+      let rm;
+      while ((rm = restNumRe.exec(maskedQtyPriceCode))) {
+        const pv = parseMoneyValue(rm[0]);
+        if (!pv) continue;
+        restNums.push({ raw: rm[0], value: pv.value, currency: pv.currency, span: [rm.index, rm.index + rm[0].length] });
+      }
+      let priceVal = priceInfo ? priceInfo.value : null;
+      let priceCurrency = priceInfo ? priceInfo.currency : null;
+      const usedSpans = [...spans, ...codeSpans, ...priceSpans];
+      if (qtyVal == null && priceInfo) {
+        if (restNums.length >= 1) {
+          qtyVal = restNums[0].value;
+          usedSpans.push(restNums[0].span);
+        }
+      } else if (qtyVal == null && !priceInfo) {
+        if (restNums.length >= 2) {
+          qtyVal = restNums[0].value;
+          priceVal = restNums[restNums.length - 1].value;
+          priceCurrency = restNums[restNums.length - 1].currency || null;
+          usedSpans.push(restNums[0].span, restNums[restNums.length - 1].span);
+        } else if (restNums.length === 1) {
+          qtyVal = restNums[0].value;
+          usedSpans.push(restNums[0].span);
+        }
+      } else if (qtyVal != null && !priceInfo) {
+        if (restNums.length >= 1) {
+          const pick = restNums[restNums.length - 1];
+          priceVal = pick.value;
+          priceCurrency = pick.currency || null;
+          usedSpans.push(pick.span);
+        }
+      }
+
+      // 7) 종목명 추출
+      let rest = maskSpans(line, usedSpans);
+      rest = rest.replace(/매수\s*(?:평균가?|평단가?|단가|금액)/g, " ");
+      rest = rest.replace(/매출|매도|매수|추가|덮어쓰기|교체|overwrite|sell|buy|add|set|평단가|평균가|평단|평균|단가|매입가|가격|수량|주수/gi, " ");
+      rest = rest.replace(/(^|\s)(?:원|달러|주|주식)(?=\s|$)/g, " ");
+      rest = rest.replace(/[$@:=()\[\],·]/g, " ");
+      rest = rest.replace(/\s+/g, " ").trim();
+      let name = rest;
+      let code = krCode || "";
+
+      if (!name && !code) return { skip: true, reason: "종목명을 찾지 못했어요", line };
+      if (!name && code) name = code;
+
+      const nameHasKorean = /[가-힣]/.test(name);
+      const upperTicker = /^[A-Z][A-Z0-9.\-]{0,7}$/.test(name);
+      const asciiName = !!name && !nameHasKorean && /^[A-Za-z0-9 .&\-]+$/.test(name);
+      let market = "KR";
+      if (code) {
+        market = "KR";
+      } else if (priceCurrency === "KRW") {
+        market = "KR";
+      } else if (priceCurrency === "USD" || asciiName) {
+        market = "US";
+        if (upperTicker) code = name;
+      } else if (nameHasKorean) {
+        market = "KR";
+      } else {
+        market = "US";
+      }
+      if (market === "US" && !code && upperTicker) code = name;
+
+      return {
+        _key: "r" + (++addRowSeq),
+        name,
+        code,
+        market,
+        qty: qtyVal,
+        price: priceVal,
+        action,
+        source: line,
+      };
+    }
+
+    function parseHoldingText(text) {
+      const lines = String(text || "").split(/\r?\n/);
+      const rows = [];
+      const skipped = [];
+      for (const ln of lines) {
+        if (!ln.trim()) continue;
+        const r = parseAddTextLine(ln);
+        if (!r) continue;
+        if (r.skip) {
+          skipped.push({ line: r.line || ln.trim(), reason: r.reason || "형식을 해석하지 못했어요" });
+          continue;
+        }
+        rows.push(r);
+      }
+      return { rows, skipped };
+    }
+
+    async function searchAddStock(q) {
+      const key = String(q || "").trim().toLowerCase();
+      if (!key) return [];
+      if (addSearchCache[key]) return addSearchCache[key];
+      let items = [];
+      try {
+        const res = await fetch("api/search?q=" + encodeURIComponent(q));
+        if (res.ok) {
+          const d = await res.json();
+          items = Array.isArray(d.items) ? d.items : [];
+        }
+      } catch (_) { items = []; }
+      addSearchCache[key] = items;
+      return items;
+    }
+
+    async function resolveAddRows(rows) {
+      let resolvedCount = 0;
+      let failedCount = 0;
+      for (const row of rows) {
+        if (isCashMarket(row.market)) { row.lookupFailed = false; continue; }
+        const codeStr = String(row.code || "").trim();
+        const nameStr = String(row.name || "").trim();
+        const needLookup = !codeStr || (row.market === "KR" && (!nameStr || nameStr === codeStr)) || (row.market === "US" && !codeStr);
+        if (!needLookup) { row.lookupFailed = false; continue; }
+        const query = (codeStr && (!nameStr || nameStr === codeStr)) ? codeStr : (nameStr || codeStr);
+        const items = await searchAddStock(query);
+        let pick = null;
+        if (row.market === "KR") {
+          pick = items.find(it => it.market === "KR" && (!codeStr || String(it.code).toUpperCase() === codeStr.toUpperCase()) && (!nameStr || nameStr === codeStr || it.name === nameStr))
+            || items.find(it => it.market === "KR" && (!codeStr || String(it.code).toUpperCase() === codeStr.toUpperCase()))
+            || items.find(it => it.market === "KR" && it.name === nameStr)
+            || items.find(it => it.market === "KR")
+            || items.find(it => it.market === "US")
+            || items[0];
+        } else {
+          const wantCode = (codeStr || nameStr).toUpperCase();
+          pick = items.find(it => it.market === "US" && String(it.code).toUpperCase() === wantCode)
+            || items.find(it => it.market === "US" && String(it.name).toLowerCase() === nameStr.toLowerCase())
+            || items.find(it => it.market === "US")
+            || items[0];
+        }
+        if (pick) {
+          if (pick.market === "US" || pick.market === "KR") row.market = pick.market;
+          if (pick.code) row.code = String(pick.code).trim();
+          if (pick.name) row.name = pick.name;
+          row.lookupFailed = false;
+          resolvedCount++;
+        } else {
+          row.lookupFailed = true;
+          failedCount++;
+        }
+      }
+      return { resolvedCount, failedCount };
+    }
+
+    function findExistingForRow(row) {
+      const m = normalizeAddMarket(row.market);
+      let code = String(row.code || "").trim().toUpperCase();
+      if (m === "CASH") code = "CASH_KR";
+      else if (m === "CASH_USD") code = "CASH_USD";
+      else if (m === "CMA") code = "CMA";
+      if (!code) return null;
+      return holdings.find(h => h.market === m && String(h.code || "").toUpperCase() === code) || null;
+    }
+
+    function rowHintText(row) {
+      const m = normalizeAddMarket(row.market);
+      const ex = findExistingForRow(row);
+      const action = row.action === "add" || row.action === "sell" ? row.action : "set";
+      if (isCashMarket(m)) {
+        const isUsd = m === "CASH_USD";
+        const cur = ex ? (isUsd ? (Number(ex.qty) || 0) : (Number(ex.init_price != null ? ex.init_price : ex.cost_krw) || 0)) : 0;
+        const amt = addNum(row.qty);
+        const fmtCash = (v) => isUsd ? fmtUSD(v) : fmtKRW(v) + "원";
+        if (!isFinite(amt) || amt <= 0) return "금액을 입력해 주세요.";
+        if (!ex) return action === "sell" ? "차감할 기존 현금 항목이 없어요." : "신규 현금 항목으로 추가";
+        if (action === "add") return `기존 ${fmtCash(cur)} → ${fmtCash(cur + amt)} 증액`;
+        if (action === "sell") return `기존 ${fmtCash(cur)} → ${fmtCash(Math.max(0, cur - amt))} 차감`;
+        return `기존 ${fmtCash(cur)} → ${fmtCash(amt)} 덮어쓰기`;
+      }
+      if (!ex) return action === "sell" ? "매도할 기존 보유 종목이 없어요." : "신규 종목으로 추가";
+      const curQty = Number(ex.qty) || 0;
+      const curAvg = m === "US" ? (Number(ex.avg_usd) || 0) : (Number(ex.avg_krw) || 0);
+      const q = addNum(row.qty);
+      const p = addNum(row.price);
+      const fmtP = (v) => m === "US" ? fmtUSD(v) : fmtKRW(v) + "원";
+      if (action === "sell") {
+        if (!isFinite(q) || q <= 0) return `기존 ${fmtQty(curQty)}주 보유 · 매도 수량을 입력해 주세요.`;
+        return q >= curQty ? `기존 ${fmtQty(curQty)}주 전량 매도 → 종목 삭제` : `기존 ${fmtQty(curQty)}주 → ${fmtQty(curQty - q)}주 남음`;
+      }
+      if (action === "add") {
+        if (!isFinite(q) || q <= 0) return `기존 ${fmtQty(curQty)}주 · 평단 ${fmtP(curAvg)} · 매수 수량을 입력해 주세요.`;
+        const np = isFinite(p) && p > 0 ? p : curAvg;
+        const nq = curQty + q;
+        const na = nq > 0 ? ((curQty * curAvg + q * np) / nq) : 0;
+        return `기존 ${fmtQty(curQty)}주 ${fmtP(curAvg)} → ${fmtQty(nq)}주 · 평단 ${fmtP(na)}`;
+      }
+      if (!isFinite(q) || q <= 0) return `기존 ${fmtQty(curQty)}주 · 수량을 입력해 주세요.`;
+      const np = isFinite(p) && p > 0 ? p : curAvg;
+      return `기존 ${fmtQty(curQty)}주 ${fmtP(curAvg)} → ${fmtQty(q)}주 · 평단 ${fmtP(np)}`;
+    }
+
+    function renderAddPreview() {
+      const wrap = document.getElementById("addPreviewWrap");
+      const body = document.getElementById("addPreviewBody");
+      const count = document.getElementById("addPreviewCount");
+      if (!wrap || !body) return;
+      if (!addPreviewRows.length) {
+        wrap.classList.add("hidden");
+        if (count) count.textContent = "0";
+        body.innerHTML = "";
+        return;
+      }
+      wrap.classList.remove("hidden");
+      if (count) count.textContent = String(addPreviewRows.length);
+      body.innerHTML = addPreviewRows.map((row, idx) => {
+        const m = normalizeAddMarket(row.market);
+        const isCash = isCashMarket(m);
+        const hint = rowHintText(row);
+        const hintCls = /없어요|입력해 주세요|찾지 못/.test(hint) ? " warn" : "";
+        const codeMissing = !isCash && !String(row.code || "").trim();
+        const priceDisabled = isCash ? " disabled" : "";
+        const qtyVal = row.qty == null ? "" : String(row.qty);
+        const priceVal = row.price == null ? "" : String(row.price);
+        return `
+          <div class="pv-row" data-idx="${idx}">
+            <div class="pv-row-head">
+              <span class="pv-badge pv-badge-${m.toLowerCase()}">${marketLabel(m)}</span>
+              <span class="pv-action-label">${actionLabel(row.action)}</span>
+              <button class="pv-del" data-del="${idx}" type="button" aria-label="${escapeHtml(row.name || "행")} 삭제">×</button>
+            </div>
+            <div class="pv-fields">
+              <label class="pv-field">
+                <span>종목명</span>
+                <input class="pv-input" data-field="name" data-idx="${idx}" type="text" value="${escapeHtml(row.name || "")}" placeholder="예: 삼성전자" />
+              </label>
+              <label class="pv-field">
+                <span>코드${codeMissing ? "<em>코드 미확인</em>" : ""}</span>
+                <input class="pv-input" data-field="code" data-idx="${idx}" type="text" value="${escapeHtml(row.code || "")}" placeholder="${isCash ? "자동" : "6자리 / 티커"}" ${isCash ? "readonly" : ""} />
+              </label>
+              <label class="pv-field">
+                <span>시장</span>
+                <select class="pv-input pv-select" data-field="market" data-idx="${idx}">
+                  ${["KR", "US", "CASH", "CASH_USD", "CMA"].map(opt => `<option value="${opt}" ${m === opt ? "selected" : ""}>${marketLabel(opt)}</option>`).join("")}
+                </select>
+              </label>
+              <label class="pv-field">
+                <span>${isCash ? "금액" : "수량"}</span>
+                <input class="pv-input" data-field="qty" data-idx="${idx}" type="number" inputmode="decimal" step="any" value="${escapeHtml(qtyVal)}" placeholder="${isCash ? (m === "CASH_USD" ? "$500" : "1500000") : "10"}" />
+              </label>
+              <label class="pv-field">
+                <span>${isCash ? "단가" : "평단가"}</span>
+                <input class="pv-input" data-field="price" data-idx="${idx}" type="number" inputmode="decimal" step="any" value="${escapeHtml(priceVal)}" placeholder="${m === "US" ? "200.5" : "75000"}" ${priceDisabled} />
+              </label>
+              <label class="pv-field">
+                <span>구분</span>
+                <select class="pv-input pv-select" data-field="action" data-idx="${idx}">
+                  <option value="set" ${row.action === "set" ? "selected" : ""}>덮어쓰기</option>
+                  <option value="add" ${row.action === "add" ? "selected" : ""}>매수추가</option>
+                  <option value="sell" ${row.action === "sell" ? "selected" : ""}>매도</option>
+                </select>
+              </label>
+            </div>
+            <div class="pv-hint${hintCls}">${escapeHtml(hint)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setAddMsg(text, cls) {
+      const el = document.getElementById("addParseMsg");
+      if (!el) return;
+      el.textContent = text || "";
+      el.classList.remove("ok", "warn");
+      if (cls === "ok" || cls === "warn") el.classList.add(cls);
+    }
+
+    function setOcrMsg(text, cls) {
+      const el = document.getElementById("ocrMsg");
+      if (!el) return;
+      el.textContent = text || "";
+      el.classList.remove("ok", "warn");
+      if (cls === "ok" || cls === "warn") el.classList.add(cls);
+    }
+
+    async function analyzeAddTextInput() {
+      const input = document.getElementById("addTextInput");
+      const text = input ? input.value : "";
+      if (!String(text || "").trim()) {
+        setAddMsg("텍스트를 붙여넣거나 예시를 눌러 보세요.", "warn");
+        addPreviewRows = [];
+        renderAddPreview();
+        return;
+      }
+      const parsed = parseHoldingText(text);
+      if (!parsed.rows.length) {
+        addPreviewRows = [];
+        renderAddPreview();
+        setAddMsg("종목 줄을 찾지 못했어요. 예: 삼성전자 10주 평단 75000 · AAPL 5주 $200 · 원화 예수금 150만원", "warn");
+        return;
+      }
+      setAddMsg("종목 코드를 확인하는 중…", "");
+      const r = await resolveAddRows(parsed.rows);
+      addPreviewRows = parsed.rows;
+      renderAddPreview();
+      let msg = `${addPreviewRows.length}줄을 분석했어요. 미리보기에서 수정한 뒤 [포트폴리오에 반영]을 눌러 주세요.`;
+      let cls = "ok";
+      if (r.failedCount > 0) {
+        msg = `${addPreviewRows.length}줄 중 ${r.failedCount}줄은 종목 코드를 찾지 못했어요. 코드를 직접 입력해 주세요.`;
+        cls = "warn";
+      }
+      if (parsed.skipped.length) {
+        msg += ` (해석 못한 줄 ${parsed.skipped.length}개)`;
+        if (cls !== "warn") cls = "warn";
+      }
+      setAddMsg(msg, cls);
+    }
+
+    function holdMatchesBaseline(a, b) {
+      const keys = ["id", "account", "market", "name", "code", "qty", "avg_krw", "avg_usd", "cost_krw", "cost_usd", "init_price"];
+      for (const k of keys) {
+        const av = a[k];
+        const bv = b[k];
+        if (typeof av === "number" || typeof bv === "number") {
+          if (Math.abs((Number(av) || 0) - (Number(bv) || 0)) > 1e-6) return false;
+        } else if (String(av == null ? "" : av) !== String(bv == null ? "" : bv)) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function persistWorkingHoldings(working) {
+      const baseMap = new Map(baseHoldings.map(h => [h.id, h]));
+      const overrides = {};
+      const removed = [];
+      const workingIds = new Set();
+      for (const h of working) {
+        workingIds.add(h.id);
+        const b = baseMap.get(h.id);
+        if (!b) {
+          overrides[h.id] = { ...h };
+        } else if (!holdMatchesBaseline(h, b)) {
+          overrides[h.id] = { ...h };
+        }
+      }
+      for (const b of baseHoldings) {
+        if (!workingIds.has(b.id)) removed.push(b.id);
+      }
+      customHoldings = { overrides, removed };
+      saveCustomHoldings();
+    }
+
+    function upsertWorking(working, h) {
+      const i = working.findIndex(x => x.id === h.id || (x.market === h.market && String(x.code || "").toUpperCase() === String(h.code || "").toUpperCase()));
+      if (i >= 0) working[i] = h;
+      else working.push(h);
+    }
+
+    function applyOneRow(working, row) {
+      const m = normalizeAddMarket(row.market);
+      const action = row.action === "add" || row.action === "sell" ? row.action : "set";
+      let name = String(row.name || "").trim();
+      let code = String(row.code || "").trim().toUpperCase();
+      if (m === "CASH") code = "CASH_KR";
+      else if (m === "CASH_USD") code = "CASH_USD";
+      else if (m === "CMA") code = "CMA";
+      if (!name && !code) return { error: "종목명 또는 코드를 입력해 주세요." };
+      if (!isCashMarket(m) && !code) return { error: "종목 코드를 확인해 주세요. (예: 005930, AAPL)" };
+      const qty = addNum(row.qty);
+      if (!isFinite(qty) || qty <= 0) return { error: isCashMarket(m) ? "금액을 0보다 크게 입력해 주세요." : "수량을 0보다 크게 입력해 주세요." };
+      const existing = working.find(h => h.market === m && String(h.code || "").toUpperCase() === code);
+
+      if (isCashMarket(m)) {
+        const isUsd = m === "CASH_USD";
+        const curAmount = existing
+          ? (isUsd ? (Number(existing.qty) || 0) : (Number(existing.init_price != null ? existing.init_price : existing.cost_krw) || 0))
+          : 0;
+        let nextAmount;
+        if (action === "add") nextAmount = curAmount + qty;
+        else if (action === "sell") {
+          if (!existing) return { error: "차감할 기존 현금 항목이 없어요." };
+          if (qty > curAmount + 1e-9) return { error: `보유 금액(${isUsd ? fmtUSD(curAmount) : fmtKRW(curAmount) + "원"})보다 많이 차감할 수 없어요.` };
+          nextAmount = curAmount - qty;
+        } else nextAmount = qty;
+        if (nextAmount <= 0) {
+          const i = working.indexOf(existing);
+          if (i >= 0) working.splice(i, 1);
+          return { ok: true, removed: true };
+        }
+        const id = existing ? existing.id : baselineIdFor(m, code);
+        const account = existing ? existing.account : baseAccountForMarket(m);
+        const amount = Math.round(nextAmount * 100) / 100;
+        const h = isUsd
+          ? { id, account, market: "CASH_USD", name: name || (existing ? existing.name : "달러 예수금"), code: "CASH_USD", qty: amount, avg_usd: 1, cost_usd: amount, init_price: 1 }
+          : { id, account, market: m, name: name || (existing ? existing.name : (m === "CMA" ? "CMA 잔고" : "원화 예수금")), code, qty: 1, avg_krw: amount, cost_krw: amount, init_price: amount };
+        upsertWorking(working, h);
+        return { ok: true };
+      }
+
+      const isUsd = m === "US";
+      const price = addNum(row.price);
+      const curQty = existing ? (Number(existing.qty) || 0) : 0;
+      const curAvg = existing ? (isUsd ? (Number(existing.avg_usd) || 0) : (Number(existing.avg_krw) || 0)) : 0;
+      let nextQty;
+      let nextAvg;
+      if (action === "sell") {
+        if (!existing) return { error: "매도할 기존 보유 종목이 없어요." };
+        if (qty > curQty + 1e-9) return { error: `보유 수량(${fmtQty(curQty)}주)보다 많이 매도할 수 없어요.` };
+        nextQty = Math.round((curQty - qty) * 10000) / 10000;
+        nextAvg = curAvg;
+        if (nextQty <= 0) {
+          const i = working.indexOf(existing);
+          if (i >= 0) working.splice(i, 1);
+          return { ok: true, removed: true };
+        }
+      } else {
+        if (!isFinite(price) || price <= 0) return { error: "평단가(가격)를 0보다 크게 입력해 주세요." };
+        if (action === "add") {
+          nextQty = curQty + qty;
+          nextAvg = nextQty > 0 ? ((curQty * curAvg + qty * price) / nextQty) : price;
+        } else {
+          nextQty = qty;
+          nextAvg = price;
+        }
+      }
+      const id = existing ? existing.id : baselineIdFor(m, code);
+      const account = existing ? existing.account : baseAccountForMarket(m);
+      const r4 = (v) => Math.round(v * 10000) / 10000;
+      const r2 = (v) => Math.round(v * 100) / 100;
+      const finalName = name || (existing ? existing.name : code);
+      let h;
+      if (isUsd) {
+        const avg = r4(nextAvg);
+        h = { id, account, market: "US", name: finalName, code, qty: nextQty, avg_usd: avg, cost_usd: r2(nextAvg * nextQty), init_price: avg };
+      } else {
+        const avg = r2(nextAvg);
+        h = { id, account, market: "KR", name: finalName, code, qty: nextQty, avg_krw: avg, cost_krw: r2(nextAvg * nextQty), init_price: avg };
+      }
+      upsertWorking(working, h);
+      return { ok: true };
+    }
+
+    async function applyAddRows() {
+      if (!addPreviewRows.length) {
+        setAddMsg("먼저 텍스트를 분석하거나 [＋ 직접 1줄 추가]로 종목을 입력해 주세요.", "warn");
+        return;
+      }
+      const working = holdings.map(h => ({ ...h }));
+      for (let i = 0; i < addPreviewRows.length; i++) {
+        const res = applyOneRow(working, addPreviewRows[i]);
+        if (res && res.error) {
+          setAddMsg(`${i + 1}번째 항목: ${res.error}`, "warn");
+          return;
+        }
+      }
+      persistWorkingHoldings(working);
+      applyCustomOverrides();
+      render();
+      const count = addPreviewRows.length;
+      addPreviewRows = [];
+      const input = document.getElementById("addTextInput");
+      if (input) input.value = "";
+      renderAddPreview();
+      updateAddSavedBadge();
+      setAddMsg(`${count}건을 포트폴리오에 반영했어요. 이 브라우저에만 저장됩니다.`, "ok");
+      refreshCustomPrices();
+    }
+
+    function resetCustomPortfolio() {
+      customHoldings = { overrides: {}, removed: [] };
+      customAccounts = [];
+      try {
+        localStorage.removeItem(PF_CUSTOM_HOLDINGS_KEY);
+        localStorage.removeItem(PF_CUSTOM_ACCOUNTS_KEY);
+      } catch (_) {}
+      applyCustomOverrides();
+      render();
+      addPreviewRows = [];
+      const input = document.getElementById("addTextInput");
+      if (input) input.value = "";
+      renderAddPreview();
+      const cf = document.getElementById("addResetConfirm");
+      if (cf) cf.classList.add("hidden");
+      updateAddSavedBadge();
+      setAddMsg("초기 샘플로 되돌렸어요.", "ok");
+    }
+
+    function mergeCustomPriceEntries(next) {
+      const base = next || {};
+      const out = { ...base, kr: { ...(base.kr || {}) }, us: { ...(base.us || {}) } };
+      const prev = prices || {};
+      for (const [code, v] of Object.entries(prev.kr || {})) {
+        if (v && v.customPrice && !out.kr[code]) out.kr[code] = v;
+      }
+      for (const [code, v] of Object.entries(prev.us || {})) {
+        if (v && v.customPrice && !out.us[code]) out.us[code] = v;
+      }
+      return out;
+    }
+
+    async function refreshCustomTickerPrice(market, code) {
+      if (market !== "KR" && market !== "US") return;
+      try {
+        const res = await fetch("api/chart?market=" + market + "&code=" + encodeURIComponent(code) + "&tf=1d");
+        if (!res.ok) return;
+        const d = await res.json();
+        if (!d || typeof d.price !== "number") return;
+        if (!prices.kr) prices.kr = {};
+        if (!prices.us) prices.us = {};
+        const entry = { price: d.price, pct: Number(d.pct) || 0, customPrice: true };
+        if (market === "KR") prices.kr[code] = entry;
+        else prices.us[code] = entry;
+      } catch (_) {}
+    }
+
+    async function refreshCustomPrices() {
+      if (!holdings || !holdings.length) return;
+      const baseKeys = new Set((baseHoldings || [])
+        .filter(h => h.market === "KR" || h.market === "US")
+        .map(h => h.market + ":" + String(h.code || "").toUpperCase()));
+      const targets = [];
+      const seen = new Set();
+      for (const h of holdings) {
+        if (h.market !== "KR" && h.market !== "US") continue;
+        const code = String(h.code || "").toUpperCase();
+        if (!code) continue;
+        const k = h.market + ":" + code;
+        if (seen.has(k)) continue;
+        const entry = h.market === "KR" ? (prices.kr && prices.kr[h.code]) : (prices.us && prices.us[h.code]);
+        const inBase = baseKeys.has(k);
+        if (!entry || (!inBase && !entry.customPrice)) {
+          seen.add(k);
+          targets.push({ market: h.market, code: h.code });
+        }
+      }
+      if (!targets.length) return;
+      await Promise.all(targets.map(t => refreshCustomTickerPrice(t.market, t.code)));
+      render();
+    }
+
+    function switchAddTab(tab) {
+      addTab = tab === "capture" ? "capture" : "text";
+      document.querySelectorAll(".add-tab").forEach(b => {
+        const active = b.dataset.addTab === addTab;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      const textPane = document.getElementById("addPaneText");
+      const capPane = document.getElementById("addPaneCapture");
+      if (textPane) textPane.classList.toggle("hidden", addTab !== "text");
+      if (capPane) capPane.classList.toggle("hidden", addTab !== "capture");
+    }
+
+    function openAddPanel(open) {
+      addPanelOpen = open == null ? !addPanelOpen : !!open;
+      const panel = document.getElementById("addHoldingPanel");
+      const btn = document.getElementById("openAddHoldingBtn");
+      if (panel) panel.classList.toggle("hidden", !addPanelOpen);
+      if (btn) btn.setAttribute("aria-expanded", addPanelOpen ? "true" : "false");
+      if (addPanelOpen) {
+        updateAddSavedBadge();
+        renderAddPreview();
+      }
+    }
+
+    function setOcrProgress(pct, label) {
+      const wrap = document.getElementById("ocrProgress");
+      const fill = document.getElementById("ocrProgressFill");
+      const lab = document.getElementById("ocrProgressLabel");
+      if (!wrap) return;
+      wrap.classList.remove("hidden");
+      const p = Math.max(0, Math.min(100, Math.round(pct)));
+      if (fill) fill.style.width = p + "%";
+      if (lab) lab.textContent = label || `인식 중… ${p}%`;
+    }
+
+    function renderOcrThumbs() {
+      const box = document.getElementById("ocrThumbs");
+      const runBtn = document.getElementById("ocrRunBtn");
+      const clearBtn = document.getElementById("ocrClearBtn");
+      if (!box) return;
+      if (!ocrFiles.length) {
+        box.innerHTML = "";
+        box.classList.add("hidden");
+        if (runBtn) runBtn.disabled = true;
+        if (clearBtn) clearBtn.disabled = true;
+        return;
+      }
+      box.classList.remove("hidden");
+      box.innerHTML = ocrFiles.map((f, i) => {
+        const url = ocrObjectUrls[i];
+        const safeName = escapeHtml(f.name || `캡쳐 ${i + 1}`);
+        return `<div class="ocr-thumb">
+          ${url ? `<img src="${url}" alt="${safeName}" />` : `<div class="ocr-thumb-fallback">IMG</div>`}
+          <button class="ocr-thumb-del" data-ocr-del="${i}" type="button" aria-label="${safeName} 삭제">×</button>
+        </div>`;
+      }).join("");
+      if (runBtn) runBtn.disabled = ocrRunning;
+      if (clearBtn) clearBtn.disabled = ocrRunning;
+    }
+
+    function addOcrFiles(fileList) {
+      const incoming = Array.from(fileList || []).filter(f => f && (/^image\//.test(f.type || "") || /\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name || "")));
+      if (!incoming.length) return;
+      for (const f of incoming) {
+        let url = "";
+        try {
+          if (typeof URL !== "undefined" && typeof URL.createObjectURL === "function") url = URL.createObjectURL(f);
+        } catch (_) {}
+        ocrFiles.push(f);
+        ocrObjectUrls.push(url);
+      }
+      setOcrMsg("");
+      renderOcrThumbs();
+    }
+
+    function clearOcrFiles() {
+      if (ocrRunning) return;
+      for (const u of ocrObjectUrls) {
+        try {
+          if (u && typeof URL.revokeObjectURL === "function") URL.revokeObjectURL(u);
+        } catch (_) {}
+      }
+      ocrFiles = [];
+      ocrObjectUrls = [];
+      renderOcrThumbs();
+      const prog = document.getElementById("ocrProgress");
+      if (prog) prog.classList.add("hidden");
+      setOcrMsg("");
+    }
+
+    function loadTesseractScript() {
+      if (window.Tesseract && typeof window.Tesseract.createWorker === "function") return Promise.resolve(window.Tesseract);
+      if (tesseractPromise) return tesseractPromise;
+      tesseractPromise = new Promise((resolve, reject) => {
+        let settled = false;
+        const done = (ok, val) => {
+          if (settled) return;
+          settled = true;
+          if (ok) resolve(val); else reject(val);
+        };
+        const script = document.createElement("script");
+        script.src = OCR_CDN_URL;
+        script.async = true;
+        script.crossOrigin = "anonymous";
+        script.onload = () => {
+          if (window.Tesseract && typeof window.Tesseract.createWorker === "function") done(true, window.Tesseract);
+          else done(false, new Error("Tesseract unavailable"));
+        };
+        script.onerror = () => done(false, new Error("OCR engine load failed"));
+        document.head.appendChild(script);
+        setTimeout(() => {
+          if (!settled && !(window.Tesseract && typeof window.Tesseract.createWorker === "function")) {
+            done(false, new Error("OCR engine load timeout"));
+          }
+        }, 20000);
+      }).catch(err => {
+        tesseractPromise = null;
+        throw err;
+      });
+      return tesseractPromise;
+    }
+
+    async function runOcrOnImages() {
+      if (ocrRunning) return;
+      if (!ocrFiles.length) {
+        setOcrMsg("먼저 캡쳐 이미지를 선택해 주세요.", "warn");
+        return;
+      }
+      ocrRunning = true;
+      renderOcrThumbs();
+      const runBtn = document.getElementById("ocrRunBtn");
+      if (runBtn) runBtn.textContent = "텍스트 추출 중…";
+      setOcrMsg("");
+      setOcrProgress(2, "OCR 엔진을 불러오는 중…");
+      let worker = null;
+      try {
+        await loadTesseractScript();
+        setOcrProgress(8, "언어 데이터(kor+eng) 준비 중…");
+        let lastP = 8;
+        const logger = (m) => {
+          if (!m) return;
+          const status = String(m.status || "");
+          const progress = typeof m.progress === "number" ? m.progress : 0;
+          let base = 8;
+          let span = 12;
+          let label = "언어 데이터(kor+eng) 준비 중…";
+          if (/recognizing/i.test(status)) {
+            base = 20;
+            span = 80;
+            label = "이미지에서 글자를 읽는 중…";
+          } else if (/loading language|initializing/i.test(status)) {
+            base = 8;
+            span = 12;
+            label = "언어 데이터(kor+eng) 준비 중…";
+          }
+          const pct = Math.min(99, base + span * progress);
+          if (pct >= lastP) {
+            lastP = pct;
+            setOcrProgress(pct, `${label} ${Math.round(pct)}%`);
+          }
+        };
+        if (!window.Tesseract || typeof window.Tesseract.createWorker !== "function") {
+          throw new Error("Tesseract unavailable");
+        }
+        worker = await window.Tesseract.createWorker(["kor", "eng"], 1, { logger });
+        const texts = [];
+        for (let i = 0; i < ocrFiles.length; i++) {
+          setOcrProgress(20 + (80 * i / ocrFiles.length), `캡쳐 ${i + 1}/${ocrFiles.length} 글자 읽는 중…`);
+          const res = await worker.recognize(ocrFiles[i]);
+          const text = (res && res.data && res.data.text) ? String(res.data.text) : "";
+          texts.push(text.trim());
+        }
+        const combined = texts.filter(Boolean).join("\n").trim();
+        setOcrProgress(100, "텍스트 추출 완료");
+        if (!combined) {
+          setOcrMsg("이미지에서 글자를 읽지 못했어요. 더 선명한 캡쳐로 다시 시도하거나 [텍스트로 추가]에서 직접 입력해 주세요.", "warn");
+        } else {
+          const input = document.getElementById("addTextInput");
+          if (input) input.value = combined;
+          switchAddTab("text");
+          setOcrMsg(`캡쳐 ${ocrFiles.length}장에서 텍스트를 추출했어요. 오타를 확인한 뒤 분석해 주세요.`, "ok");
+          await analyzeAddTextInput();
+        }
+      } catch (err) {
+        setOcrProgress(0, "이미지 인식 엔진을 불러오지 못했어요");
+        const prog = document.getElementById("ocrProgress");
+        if (prog) prog.classList.add("hidden");
+        setOcrMsg("OCR 엔진(CDN)을 불러오지 못했어요. 오프라인 환경에서는 [텍스트로 추가] 탭에 직접 붙여넣어 주세요.", "warn");
+      } finally {
+        if (worker) {
+          try { await worker.terminate(); } catch (_) {}
+        }
+        ocrRunning = false;
+        renderOcrThumbs();
+        if (runBtn) runBtn.textContent = "이미지에서 텍스트 추출";
+      }
+    }
+
+    // Add-holding event bindings
+    document.getElementById("openAddHoldingBtn").addEventListener("click", () => {
+      const willOpen = !addPanelOpen;
+      openAddPanel(willOpen);
+      if (willOpen) {
+        setTimeout(() => {
+          const panel = document.getElementById("addHoldingPanel");
+          if (panel && typeof panel.scrollIntoView === "function") {
+            panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 40);
+      }
+    });
+    document.getElementById("closeAddHoldingBtn").addEventListener("click", () => openAddPanel(false));
+    document.querySelectorAll(".add-tab").forEach(b => {
+      b.addEventListener("click", () => switchAddTab(b.dataset.addTab));
+    });
+    document.getElementById("addAnalyzeBtn").addEventListener("click", analyzeAddTextInput);
+    document.getElementById("addClearBtn").addEventListener("click", () => {
+      addPreviewRows = [];
+      const input = document.getElementById("addTextInput");
+      if (input) input.value = "";
+      renderAddPreview();
+      setAddMsg("");
+    });
+    const addTextInputEl = document.getElementById("addTextInput");
+    if (addTextInputEl) {
+      addTextInputEl.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          analyzeAddTextInput();
+        }
+      });
+    }
+    document.getElementById("addExampleChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add-example]");
+      if (!btn) return;
+      const input = document.getElementById("addTextInput");
+      if (input) input.value = btn.dataset.addExample || "";
+      analyzeAddTextInput();
+    });
+    document.getElementById("addPreviewBody").addEventListener("input", (e) => {
+      const el = e.target.closest("[data-field]");
+      if (!el) return;
+      const idx = Number(el.dataset.idx);
+      const row = addPreviewRows[idx];
+      if (!row) return;
+      row[el.dataset.field] = el.value;
+      const rowEl = el.closest(".pv-row");
+      const hintEl = rowEl ? rowEl.querySelector(".pv-hint") : null;
+      if (hintEl) {
+        const hint = rowHintText(row);
+        hintEl.textContent = hint;
+        hintEl.classList.toggle("warn", /없어요|입력해 주세요|찾지 못/.test(hint));
+      }
+    });
+    document.getElementById("addPreviewBody").addEventListener("change", (e) => {
+      const el = e.target.closest("[data-field]");
+      if (!el) return;
+      const idx = Number(el.dataset.idx);
+      const row = addPreviewRows[idx];
+      if (!row) return;
+      const field = el.dataset.field;
+      if (field === "market") {
+        const oldM = normalizeAddMarket(row.market);
+        const newM = normalizeAddMarket(el.value);
+        row.market = newM;
+        if (isCashMarket(newM)) {
+          row.code = newM === "CASH" ? "CASH_KR" : (newM === "CASH_USD" ? "CASH_USD" : "CMA");
+          row.price = 1;
+          row.name = newM === "CASH" ? "원화 예수금" : (newM === "CASH_USD" ? "달러 예수금" : "CMA 잔고");
+        } else if (isCashMarket(oldM)) {
+          row.code = "";
+          row.price = "";
+          row.name = "";
+        }
+        renderAddPreview();
+      } else if (field === "action") {
+        row.action = el.value;
+        renderAddPreview();
+      } else {
+        row[field] = el.value;
+      }
+    });
+    document.getElementById("addPreviewBody").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-del]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.del);
+      if (!isFinite(idx)) return;
+      addPreviewRows.splice(idx, 1);
+      renderAddPreview();
+    });
+    document.getElementById("addRowBtn").addEventListener("click", () => {
+      addPreviewRows.push({
+        _key: "r" + (++addRowSeq),
+        name: "", code: "", market: "KR", qty: "", price: "", action: "set",
+      });
+      renderAddPreview();
+      const rows = document.querySelectorAll("#addPreviewBody .pv-row");
+      const last = rows[rows.length - 1];
+      if (last) {
+        const inp = last.querySelector('[data-field="name"]');
+        if (inp) inp.focus();
+      }
+    });
+    document.getElementById("addApplyBtn").addEventListener("click", applyAddRows);
+    document.getElementById("addResetSampleBtn").addEventListener("click", () => {
+      const cf = document.getElementById("addResetConfirm");
+      if (cf) cf.classList.toggle("hidden");
+    });
+    document.getElementById("addResetYesBtn").addEventListener("click", resetCustomPortfolio);
+    document.getElementById("addResetNoBtn").addEventListener("click", () => {
+      const cf = document.getElementById("addResetConfirm");
+      if (cf) cf.classList.add("hidden");
+    });
+
+    // Capture OCR event bindings
+    const ocrFileInput = document.getElementById("ocrFileInput");
+    const ocrDropZone = document.getElementById("ocrDropZone");
+    ocrDropZone.addEventListener("click", () => { if (ocrFileInput) ocrFileInput.click(); });
+    ocrDropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      ocrDropZone.classList.add("dragover");
+    });
+    ocrDropZone.addEventListener("dragleave", () => ocrDropZone.classList.remove("dragover"));
+    ocrDropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      ocrDropZone.classList.remove("dragover");
+      if (e.dataTransfer && e.dataTransfer.files) addOcrFiles(e.dataTransfer.files);
+    });
+    if (ocrFileInput) {
+      ocrFileInput.addEventListener("change", () => {
+        addOcrFiles(ocrFileInput.files);
+        ocrFileInput.value = "";
+      });
+    }
+    document.getElementById("ocrThumbs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ocr-del]");
+      if (!btn || ocrRunning) return;
+      const idx = Number(btn.dataset.ocrDel);
+      if (!isFinite(idx)) return;
+      const u = ocrObjectUrls[idx];
+      try { if (u && typeof URL.revokeObjectURL === "function") URL.revokeObjectURL(u); } catch (_) {}
+      ocrFiles.splice(idx, 1);
+      ocrObjectUrls.splice(idx, 1);
+      renderOcrThumbs();
+    });
+    document.getElementById("ocrRunBtn").addEventListener("click", runOcrOnImages);
+    document.getElementById("ocrClearBtn").addEventListener("click", clearOcrFiles);
+    document.getElementById("ocrGoTextBtn").addEventListener("click", () => switchAddTab("text"));
+    renderOcrThumbs();
+
     async function bootstrapLoad() {
       if (!window.initialData) {
         try {
@@ -3076,6 +4762,10 @@
           }
         } catch (_) {}
       }
+      baseAccounts = (accounts || []).map(a => ({ ...a }));
+      baseHoldings = (holdings || []).map(h => ({ ...h }));
+      applyCustomOverrides();
+      updateAddSavedBadge();
       render();
       if (activeTab === "chart") switchTab("chart");
       refreshPrices(false);
