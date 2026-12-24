@@ -725,24 +725,25 @@ def search():
     except Exception:
         pass
 
-    # 3) Yahoo Finance 미국/해외 종목 검색
+    # 3) Yahoo Finance 미국/해외 종목 검색 (6자리 국내 코드는 해외 검색을 건너뜀)
     try:
-        url = f"https://query1.finance.yahoo.com/v1/finance/search?q={urllib.parse.quote(q)}&quotesCount=8&newsCount=0"
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=5) as r:
-            d = json.loads(r.read().decode("utf-8"))
-        for qt in d.get("quotes", []):
-            sym = qt.get("symbol", "")
-            qtype = qt.get("quoteType", "")
-            if qtype not in ("EQUITY", "ETF", "INDEX"):
-                continue
-            if sym.endswith(".KS") or sym.endswith(".KQ"):
-                continue
-            if "." in sym and not sym.endswith("-B"):
-                continue
-            name = qt.get("longname") or qt.get("shortname") or sym
-            exch = qt.get("exchDisp") or qt.get("exchange") or "US"
-            add_item("US", sym, name, exch)
+        if not re.fullmatch(r"\d{6}", q):
+            url = f"https://query1.finance.yahoo.com/v1/finance/search?q={urllib.parse.quote(q)}&quotesCount=8&newsCount=0"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=5) as r:
+                d = json.loads(r.read().decode("utf-8"))
+            for qt in d.get("quotes", []):
+                sym = qt.get("symbol", "")
+                qtype = qt.get("quoteType", "")
+                if qtype not in ("EQUITY", "ETF", "INDEX"):
+                    continue
+                if sym.endswith(".KS") or sym.endswith(".KQ"):
+                    continue
+                if "." in sym and not sym.endswith("-B"):
+                    continue
+                name = qt.get("longname") or qt.get("shortname") or sym
+                exch = qt.get("exchDisp") or qt.get("exchange") or "US"
+                add_item("US", sym, name, exch)
     except Exception:
         pass
 

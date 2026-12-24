@@ -1534,6 +1534,18 @@
     .ocr-drop-sub { font-size: 11px; color: var(--quiet); }
     .ocr-thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 1px 0; scrollbar-width: none; min-width: 0; }
     .ocr-thumbs::-webkit-scrollbar { display: none; }
+    .ocr-comment-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: var(--fill);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 10px 8px;
+    }
+    .ocr-comment-box .aj-field { font-size: 11.5px; }
+    .ocr-comment-box .aj-textarea { background: var(--card); min-height: 52px; }
+    .ocr-comment-hint { font-size: 11px; color: var(--quiet); line-height: 1.45; }
     .ocr-thumb {
       position: relative;
       width: 76px;
@@ -1879,6 +1891,13 @@
               <span class="ocr-drop-sub">여러 장 선택하거나 여기로 끌어다 놓으세요</span>
             </button>
             <div class="ocr-thumbs hidden" id="ocrThumbs"></div>
+            <div class="ocr-comment-box" id="ocrCommentBox">
+              <label class="aj-field ocr-comment-field" for="ocrComment">
+                <span>매매 이유 / 코멘트 <em>선택</em></span>
+                <textarea class="aj-textarea" id="ocrComment" rows="2" placeholder="예: 알림톡 체결 내역 반영 · 20일선 눌림목 1차 진입"></textarea>
+              </label>
+              <div class="ocr-comment-hint">추출 후 미리보기 → [포트폴리오에 반영]을 누르면 매매일지에 자동으로 함께 저장돼요.</div>
+            </div>
             <div class="ocr-privacy-note">
               <svg class="glyph" viewBox="0 0 24 24" style="width:14px;height:14px;flex-shrink:0;" aria-hidden="true">
                 <rect x="5" y="11" width="14" height="9" rx="2"></rect>
@@ -5098,20 +5117,284 @@
       };
     }
 
+    // ===== 알림톡·SMS 주문체결 다중줄 블록 파서 =====
+    // 증권사 알림톡/문자처럼 종목명·종목코드·체결종류·체결수량·체결단가가 줄마다 나뉜 블록을
+    // 주문 1건 = 미리보기 1행으로 합쳐요. 기존 한 줄 입력 파서는 그대로 유지됩니다.
+    const ALERT_OCR_CODE_CHARS = "0-9OoIlSsZzBb";
+    function normAlertLine(raw) {
+      return String(raw == null ? "" : raw)
+        .replace(/[\u00a0\u3000]/g, " ")
+        .replace(/：/g, ":")
+        .replace(/；/g, ";")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+    function isAlertTimeOrDateLine(line) {
+      return /^(?:오전|오후|AM|PM)(?:\s|\d|:|$)/i.test(line) || /^\d{4}[.\/-]\d{1,2}[.\/-]\d{1,2}(?:\s|$)/.test(line);
+    }
+    function isAlertNoiseLine(line) {
+      if (isAlertTimeOrDateLine(line)) return true;
+      return /주\s*문\s*번\s*호|계\s*좌\s*번\s*호|체\s*결\s*일\s*시|체\s*결\s*시\s*각|주\s*문\s*시\s*각|주\s*문\s*일\s*시|주\s*문\s*수\s*량|주\s*문\s*단\s*가|주\s*문\s*가\s*격|주\s*문\s*구\s*분|미\s*체\s*결|체\s*결\s*금\s*액|정\s*산\s*금\s*액|수\s*수\s*료|세\s*금|거\s*래\s*소|계\s*좌\s*명|예\s*수\s*금|알\s*림\s*톡|도\s*착|^\s*시\s*장(?:\s|[:;]|$)/.test(line);
+    }
+    function detectAlertHeader(line) {
+      const compact = line.replace(/\s+/g, "");
+      const hasOrderFill = /주문체결|체결알림|체결내역|체결완료알림/.test(compact);
+      const standaloneFill = /^(?:\[[^\]]*\])?(?:매수|매도)?(?:전량|부분)?체결(?:알림|완료|내역)?$/.test(compact);
+      if (!hasOrderFill && !standaloneFill) return null;
+      if (standaloneFill && (/[:;]/.test(compact) || /종류|구분|단가|수량/.test(compact))) return null;
+      const side = /매도/.test(compact) ? "sell" : (/매수/.test(compact) ? "add" : null);
+      return { side, standalone: standaloneFill };
+    }
+    function matchAlertNameLabel(line) {
+      let m = line.match(/종\s*목\s*명\s*[:;>\-]?\s*(.*)$/);
+      if (m) return m[1].replace(/^[\s:;>\-–—]+/, "").trim();
+      m = line.match(/(?:^|\s)(?:[I1l]\s*)?목\s*[명며면]\s*[:;>\-]?\s*(.*)$/);
+      if (m) return m[1].replace(/^[\s:;>\-–—]+/, "").trim();
+      return null;
+    }
+    const ALERT_CODE_KEY_RE = /종\s*목\s*코\s*드|종\s*목\s*코\s*[도드]|코\s*드\s*번\s*호/;
+    function extractAlertCode(line, withLabel) {
+      const src = String(line || "");
+      let scope = src;
+      if (withLabel) {
+        const km = src.match(ALERT_CODE_KEY_RE);
+        if (km) scope = src.slice(km.index + km[0].length);
+      }
+      let m = scope.match(/\d(?:[ \t]?\d){5}/);
+      if (m) return m[0].replace(/\s/g, "");
+      if (withLabel) {
+        const re = new RegExp("[" + ALERT_OCR_CODE_CHARS + "](?:[ \\t]?[" + ALERT_OCR_CODE_CHARS + "]){5}");
+        m = scope.match(re);
+        if (m) {
+          const conv = m[0].replace(/\s/g, "")
+            .replace(/[Oo]/g, "0").replace(/[Il]/g, "1").replace(/[Ss]/g, "5")
+            .replace(/[Zz]/g, "2").replace(/[Bb]/g, "8");
+          if (/^\d{6}$/.test(conv)) return conv;
+        }
+      }
+      return "";
+    }
+    function isStandaloneAlertCodeLine(line) {
+      return /^[(\[]?\s*\d(?:[ \t]?\d){5}\s*[)\]]?$/.test(line.trim());
+    }
+    const ALERT_TYPE_KEY_RE = /체\s*결\s*종\s*류|제\s*경\s*송\s*류|체\s*결\s*구\s*분|매\s*매\s*구\s*분/;
+    const ALERT_QTY_KEY_RE = /체\s*결\s*수\s*량|체\s*결\s*수\s*향|수\s*량\s*[:;>]/;
+    function extractAlertQty(line) {
+      const s = String(line || "");
+      let m = s.match(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*주/);
+      if (m) {
+        const n = parseFloat(m[1].replace(/,/g, ""));
+        if (isFinite(n) && n > 0) return n;
+      }
+      m = s.match(/수\s*량\s*[:;>\-]?\s*([0-9][0-9,]*(?:\.[0-9]+)?)/);
+      if (m) {
+        const n = parseFloat(m[1].replace(/,/g, ""));
+        if (isFinite(n) && n > 0) return n;
+      }
+      return null;
+    }
+    const ALERT_PRICE_KEY_RE = /체\s*결\s*단\s*가|체\s*결\s*가\s*격|평\s*균\s*단\s*가|매\s*매\s*단\s*가|단\s*가\s*[:;>]/;
+    function normalizeAlertNumberToken(raw) {
+      let s = String(raw || "").replace(/[^\d.,]/g, "");
+      if (!s) return null;
+      if (s.includes(",") && !/^\d{1,3}(?:,\d{3})+$/.test(s)) {
+        const prefix = s.match(/^(\d{1,3}(?:,\d{3})+)/);
+        if (prefix) {
+          const tail = s.slice(prefix[1].length);
+          if (/^\d{1,3}$/.test(tail)) s = prefix[1];
+        }
+      }
+      const pv = parseMoneyValue(s);
+      return pv ? pv.value : null;
+    }
+    function extractAlertPrice(line) {
+      const s = String(line || "");
+      const tryTok = (tok, currency) => {
+        const v = normalizeAlertNumberToken(tok);
+        return v != null ? { value: v, currency: currency || null } : null;
+      };
+      let m = s.match(/\$\s*([0-9][0-9,]*(?:\.[0-9]+)?)/);
+      if (m) { const p = tryTok(m[1], "USD"); if (p) return p; }
+      m = s.match(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*달러/);
+      if (m) { const p = tryTok(m[1], "USD"); if (p) return p; }
+      m = s.match(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*원/);
+      if (m) { const p = tryTok(m[1], "KRW"); if (p) return p; }
+      m = s.match(/[0-9][0-9,]*(?:\.[0-9]+)?/);
+      if (m) return tryTok(m[0], null);
+      return null;
+    }
+    function classifyAlertLine(line) {
+      if (isAlertNoiseLine(line)) return "noise";
+      if (matchAlertNameLabel(line) !== null) return "name";
+      if (ALERT_CODE_KEY_RE.test(line)) return "code";
+      if (ALERT_TYPE_KEY_RE.test(line)) return "type";
+      if (ALERT_QTY_KEY_RE.test(line)) return "qty";
+      if (ALERT_PRICE_KEY_RE.test(line)) return "price";
+      if (isStandaloneAlertCodeLine(line)) return "code";
+      if (extractAlertQty(line) != null) return "qty";
+      if (extractAlertPrice(line) != null) return "price";
+      if (/매도|매수/.test(line)) return "side";
+      return "unknown";
+    }
+    function isAlertStartLine(line) {
+      if (/(?:종\s*목\s*명|종\s*목\s*코\s*드|체\s*결\s*종\s*류|체\s*결\s*수\s*량|체\s*결\s*단\s*가)\s*[:;>]/.test(line)) return true;
+      if (/종\s*목\s*코\s*드|체\s*결\s*종\s*류|체\s*결\s*수\s*량|체\s*결\s*단\s*가/.test(line)) return true;
+      if (/(?:^|\s)[I1l]\s*목\s*[명며면]\s*[:;>]/.test(line)) return true;
+      return false;
+    }
+    function newAlertBlock(side) {
+      return { name: "", code: "", qty: null, price: null, currency: null, side: side || null, sideExplicit: !!side, pendingName: false, lines: [] };
+    }
+    function isAlertBlockComplete(b) {
+      return !!b && (!!b.code || !!b.name) && b.qty != null && b.price != null;
+    }
+    function applyAlertLineToBlock(block, line, kind) {
+      if (kind === "name") {
+        const v = matchAlertNameLabel(line);
+        if (v === null) return;
+        if (v) { if (!block.name) block.name = v.replace(/\s+/g, " ").trim(); }
+        else block.pendingName = true;
+        return;
+      }
+      if (kind === "code") {
+        if (block.code) return;
+        const c = ALERT_CODE_KEY_RE.test(line) ? extractAlertCode(line, true) : (isStandaloneAlertCodeLine(line) ? extractAlertCode(line, false) : "");
+        if (c) block.code = c;
+        return;
+      }
+      if (kind === "type") {
+        const side = /매도/.test(line) ? "sell" : (/매수/.test(line) ? "add" : null);
+        if (side) { block.side = side; block.sideExplicit = true; }
+        return;
+      }
+      if (kind === "qty") {
+        if (block.qty != null) return;
+        const q = extractAlertQty(line);
+        if (q != null) block.qty = q;
+        return;
+      }
+      if (kind === "price") {
+        if (block.price != null) return;
+        const p = extractAlertPrice(line);
+        if (p) { block.price = p.value; block.currency = p.currency || block.currency; }
+        return;
+      }
+      if (kind === "side") {
+        const side = /매도/.test(line) ? "sell" : (/매수/.test(line) ? "add" : null);
+        if (side && !block.side) { block.side = side; block.sideExplicit = true; }
+      }
+    }
+    function buildAlertRow(block) {
+      if (!block) return null;
+      const name = String(block.name || "").trim();
+      const code = String(block.code || "").trim();
+      if (!name && !code) return null;
+      if (block.qty == null && block.price == null) return null;
+      let market = "KR";
+      if (code && !/^\d{6}$/.test(code)) {
+        if (/^[A-Za-z][A-Za-z0-9.\-]{0,7}$/.test(code) || block.currency === "USD") market = "US";
+      } else if (!code && block.currency === "USD") {
+        market = "US";
+      }
+      const action = block.side === "sell" ? "sell" : (block.side === "add" ? "add" : "set");
+      return {
+        _key: "r" + (++addRowSeq),
+        name: name || code,
+        code,
+        market,
+        qty: block.qty,
+        price: block.price,
+        action,
+        source: block.lines.join(" "),
+        fromAlert: true,
+      };
+    }
+
     function parseHoldingText(text) {
       const lines = String(text || "").split(/\r?\n/);
       const rows = [];
       const skipped = [];
-      for (const ln of lines) {
-        if (!ln.trim()) continue;
-        const r = parseAddTextLine(ln);
-        if (!r) continue;
+      let block = null;
+
+      const pushLineRow = (rawLine) => {
+        const r = parseAddTextLine(rawLine);
+        if (!r) return;
         if (r.skip) {
-          skipped.push({ line: r.line || ln.trim(), reason: r.reason || "형식을 해석하지 못했어요" });
-          continue;
+          skipped.push({ line: r.line || String(rawLine).trim(), reason: r.reason || "형식을 해석하지 못했어요" });
+          return;
         }
         rows.push(r);
+      };
+      const flush = () => {
+        if (!block) return;
+        const row = buildAlertRow(block);
+        if (row) rows.push(row);
+        block = null;
+      };
+
+      for (const rawLn of lines) {
+        const raw = String(rawLn == null ? "" : rawLn);
+        const line = normAlertLine(raw);
+        if (!line) {
+          if (isAlertBlockComplete(block)) flush();
+          continue;
+        }
+        if (block && block.pendingName) {
+          block.pendingName = false;
+          const kindP = classifyAlertLine(line);
+          if (!block.name && (kindP === "unknown" || kindP === "name")) {
+            const nm = kindP === "name" ? matchAlertNameLabel(line) : line.replace(/^[\s:;>\-–—]+/, "").trim();
+            if (nm) { block.name = nm; block.lines.push(line); continue; }
+          }
+        }
+        const hdr = detectAlertHeader(line);
+        if (hdr) {
+          if (hdr.standalone && block && !block.sideExplicit && !isAlertBlockComplete(block)) {
+            if (hdr.side) { block.side = hdr.side; block.sideExplicit = true; }
+            block.lines.push(line);
+            continue;
+          }
+          flush();
+          block = newAlertBlock(hdr.side);
+          block.lines.push(line);
+          continue;
+        }
+        if (!block) {
+          if (isAlertStartLine(line)) {
+            block = newAlertBlock(null);
+          } else {
+            pushLineRow(raw);
+            continue;
+          }
+        }
+        const kind = classifyAlertLine(line);
+        if (kind === "unknown") {
+          if (isAlertBlockComplete(block)) {
+            flush();
+            pushLineRow(raw);
+          } else {
+            block.lines.push(line);
+          }
+          continue;
+        }
+        if (isAlertBlockComplete(block) && (kind === "name" || kind === "code" || kind === "qty" || kind === "price")) {
+          const already = (kind === "name" && block.name) || (kind === "code" && block.code) || (kind === "qty" && block.qty != null) || (kind === "price" && block.price != null);
+          if (already) {
+            flush();
+            if (isAlertStartLine(line)) {
+              block = newAlertBlock(null);
+              block.lines.push(line);
+              applyAlertLineToBlock(block, line, kind);
+            } else {
+              pushLineRow(raw);
+            }
+            continue;
+          }
+        }
+        block.lines.push(line);
+        applyAlertLineToBlock(block, line, kind);
       }
+      flush();
       return { rows, skipped };
     }
 
@@ -5131,6 +5414,91 @@
       return items;
     }
 
+    function isDirectSearchFallback(it) {
+      if (!it) return true;
+      const code = String(it.code || "").trim().toUpperCase();
+      const name = String(it.name || "").trim().toUpperCase();
+      const exch = String(it.exchange || "");
+      if (!code || !name) return true;
+      return name === code && /직접/.test(exch);
+    }
+    function pickRealSearchItem(items, market, code) {
+      const list = Array.isArray(items) ? items : [];
+      const c = String(code || "").trim().toUpperCase();
+      return list.find(it => it && it.market === market && (!c || String(it.code || "").toUpperCase() === c) && !isDirectSearchFallback(it)) || null;
+    }
+    function nameSimilarity(a, b) {
+      const s = String(a || "").replace(/\s+/g, "").toLowerCase();
+      const t = String(b || "").replace(/\s+/g, "").toLowerCase();
+      if (!s || !t) return 0;
+      if (s === t) return 1;
+      const dp = Array.from({ length: s.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= t.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= s.length; i++) {
+        for (let j = 1; j <= t.length; j++) {
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (s[i - 1] === t[j - 1] ? 0 : 1));
+        }
+      }
+      return 1 - dp[s.length][t.length] / Math.max(s.length, t.length);
+    }
+    const ALERT_CODE_OCR_CONFUSIONS = {
+      "0": ["8", "6"], "1": ["7", "4"], "2": ["7", "3"], "3": ["8", "2"], "4": ["9", "1"],
+      "5": ["6", "8"], "6": ["8", "5"], "7": ["1", "2"], "8": ["9", "3"], "9": ["8", "4"],
+    };
+    function alertCodeCandidates(code) {
+      const c = String(code || "");
+      if (!/^\d{6}$/.test(c)) return [];
+      const out = [];
+      for (let i = 0; i < 6; i++) {
+        const alts = ALERT_CODE_OCR_CONFUSIONS[c[i]] || [];
+        for (const ch of alts) out.push(c.slice(0, i) + ch + c.slice(i + 1));
+      }
+      return Array.from(new Set(out));
+    }
+    async function verifyAlertRow(row) {
+      const codeStr = String(row.code || "").trim();
+      const nameStr = String(row.name || "").trim();
+      if (codeStr && /^\d{6}$/.test(codeStr)) {
+        const items = await searchAddStock(codeStr);
+        const pick = pickRealSearchItem(items, "KR", codeStr);
+        if (pick) {
+          row.code = String(pick.code).trim();
+          row.name = pick.name || row.name;
+          row.lookupFailed = false;
+          return true;
+        }
+      }
+      if (nameStr && nameStr !== codeStr && !/^\d{6}$/.test(nameStr)) {
+        const items = await searchAddStock(nameStr);
+        const exact = (Array.isArray(items) ? items : []).find(it => it && it.market === "KR" && !isDirectSearchFallback(it) && String(it.name || "").trim() === nameStr);
+        if (exact) {
+          row.code = String(exact.code || "").trim();
+          row.name = exact.name || row.name;
+          row.lookupFailed = false;
+          return true;
+        }
+      }
+      if (codeStr && /^\d{6}$/.test(codeStr) && nameStr && nameStr !== codeStr) {
+        const cands = alertCodeCandidates(codeStr);
+        const results = await Promise.all(cands.map(c => searchAddStock(c)));
+        let best = null;
+        for (let i = 0; i < cands.length; i++) {
+          const it = pickRealSearchItem(results[i], "KR", cands[i]);
+          if (!it) continue;
+          const sim = nameSimilarity(nameStr, it.name);
+          if (!best || sim > best.sim) best = { sim, it };
+        }
+        if (best && best.sim >= 0.6) {
+          row.code = String(best.it.code || "").trim();
+          row.name = best.it.name || row.name;
+          row.lookupFailed = false;
+          return true;
+        }
+      }
+      row.lookupFailed = true;
+      return false;
+    }
+
     async function resolveAddRows(rows) {
       let resolvedCount = 0;
       let failedCount = 0;
@@ -5138,6 +5506,11 @@
         if (isCashMarket(row.market)) { row.lookupFailed = false; continue; }
         const codeStr = String(row.code || "").trim();
         const nameStr = String(row.name || "").trim();
+        if (row.fromAlert && row.market === "KR") {
+          if (await verifyAlertRow(row)) resolvedCount++;
+          else failedCount++;
+          continue;
+        }
         const needLookup = !codeStr || (row.market === "KR" && (!nameStr || nameStr === codeStr)) || (row.market === "US" && !codeStr);
         if (!needLookup) { row.lookupFailed = false; continue; }
         const query = (codeStr && (!nameStr || nameStr === codeStr)) ? codeStr : (nameStr || codeStr);
@@ -5611,6 +5984,19 @@
       renderJournal();
       return entries;
     }
+    function syncAddComments(value, sourceId) {
+      const v = value == null ? "" : String(value);
+      const a = document.getElementById("ajComment");
+      const b = document.getElementById("ocrComment");
+      if (a && sourceId !== "ajComment" && a.value !== v) a.value = v;
+      if (b && sourceId !== "ocrComment" && b.value !== v) b.value = v;
+    }
+    function clearAddComments() {
+      const a = document.getElementById("ajComment");
+      const b = document.getElementById("ocrComment");
+      if (a) a.value = "";
+      if (b) b.value = "";
+    }
     function showAjToast(text, withLink) {
       const toast = document.getElementById("ajToast");
       const txt = document.getElementById("ajToastText");
@@ -5666,8 +6052,7 @@
         }
         journalEntries = appendAutoJournal(rowsSnapshot, tradeDate);
         if (journalEntries.length) {
-          const c = document.getElementById("ajComment");
-          if (c) c.value = "";
+          clearAddComments();
         }
       }
 
@@ -6202,6 +6587,10 @@
     document.getElementById("addApplyBtn").addEventListener("click", applyAddRows);
     const ajEnabledEl = document.getElementById("ajEnabled");
     if (ajEnabledEl) ajEnabledEl.addEventListener("change", ajSyncEnabledUi);
+    const ajCommentEl = document.getElementById("ajComment");
+    if (ajCommentEl) ajCommentEl.addEventListener("input", () => syncAddComments(ajCommentEl.value, "ajComment"));
+    const ocrCommentEl = document.getElementById("ocrComment");
+    if (ocrCommentEl) ocrCommentEl.addEventListener("input", () => syncAddComments(ocrCommentEl.value, "ocrComment"));
     document.getElementById("ajSideSeg").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-ajside]");
       if (!btn || btn.disabled) return;
