@@ -790,6 +790,22 @@ def web_manifest():
     return send_from_directory(STATIC_ASSET_DIR, "manifest.json", mimetype="application/manifest+json")
 
 
+@app.after_request
+def cache_ocr_static_assets(resp):
+    # OCR 엔진·언어 데이터(수 MB)는 자주 바뀌지 않으므로 정적 캐시를 허용해 재다운로드를 줄입니다.
+    try:
+        if request.path.startswith("/static/ocr/"):
+            resp.headers["Cache-Control"] = "public, max-age=86400"
+            # .traineddata.gz는 tesseract.js가 브라우저에서 직접 gunzip 하므로
+            # HTTP Content-Encoding(gzip)을 떼어 gzip 바이트 그대로 내려보냅니다.
+            if request.path.endswith(".gz"):
+                resp.headers.pop("Content-Encoding", None)
+                resp.headers["Content-Type"] = "application/gzip"
+    except Exception:
+        pass
+    return resp
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "5000"))
     app.run(host="0.0.0.0", port=port, debug=False)

@@ -4679,7 +4679,17 @@
     // ===== ADD HOLDINGS (TEXT / CAPTURE OCR) =====
     const PF_CUSTOM_HOLDINGS_KEY = "pf_custom_holdings_v1";
     const PF_CUSTOM_ACCOUNTS_KEY = "pf_custom_accounts_v1";
-    const OCR_CDN_URL = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    // OCR 엔진 자산: 1순위는 이 페이지와 같은 출처(static/ocr)에 함께 배포되는 파일.
+    // Pickle 앱 화면처럼 외부 호스트 요청이 막힌 환경에서도 OCR이 돌아가게 하고,
+    // 파일이 없는 단독 HTML 실행 등에서는 CDN(jsDelivr → unpkg)으로 자동 폴백한다.
+    const OCR_ASSET_BASE = "static/ocr/";
+    const OCR_TESS_VERSION = "5.1.1";
+    const OCR_CORE_VERSION = "5.1.1";
+    const OCR_FALLBACK_LANG_PATH = "https://tessdata.projectnaptha.com/4.0.0";
+    const OCR_MAX_EDGE = 1800;   // 이보다 긴 변은 축소(모바일 메모리·속도)
+    const OCR_MIN_EDGE = 700;    // 이보다 작은 캡쳐는 최대 2배까지 키워서 한글 획을 살림
+    const OCR_UPSCALE_TARGET = 900;
+    const OCR_SCRIPT_TIMEOUT_MS = 15000;
     let baseAccounts = [];
     let baseHoldings = [];
     let customAccounts = loadCustomAccounts();
@@ -4693,7 +4703,6 @@
     let ocrFiles = [];
     let ocrObjectUrls = [];
     let ocrRunning = false;
-    let tesseractPromise = null;
     const addSearchCache = {};
 
     function loadCustomHoldings() {
@@ -5849,36 +5858,124 @@
       setOcrMsg("");
     }
 
-    function loadTesseractScript() {
-      if (window.Tesseract && typeof window.Tesseract.createWorker === "function") return Promise.resolve(window.Tesseract);
-      if (tesseractPromise) return tesseractPromise;
-      tesseractPromise = new Promise((resolve, reject) => {
+    function buildOcrSources() {
+      let localBase = OCR_ASSET_BASE;
+      try { localBase = new URL(OCR_ASSET_BASE, document.baseURI).href; } catch (_) {}
+      if (localBase.charAt(localBase.length - 1) !== "/") localBase += "/";
+      const jsd = "https://cdn.jsdelivr.net/npm/";
+      const unpkg = "https://unpkg.com/";
+      return [
+        {
+          id: "local",
+          label: "내장 엔진",
+          script: localBase + "tesseract.min.js",
+          workerPath: localBase + "worker.min.js",
+          corePath: localBase,
+          langPath: localBase,
+          workerBlobURL: false, // 같은 출처라 blob URL 없이 직접 Worker 로드 (CSP·WebView에 안전)
+        },
+        {
+          id: "jsdelivr",
+          label: "CDN jsDelivr",
+          script: jsd + "tesseract.js@" + OCR_TESS_VERSION + "/dist/tesseract.min.js",
+          workerPath: jsd + "tesseract.js@" + OCR_TESS_VERSION + "/dist/worker.min.js",
+          corePath: jsd + "tesseract.js-core@" + OCR_CORE_VERSION,
+          langPath: "", // 비우면 tesseract.js 기본값(jsDelivr @tesseract.js-data, 언어별 경로)
+          workerBlobURL: true, // 교차 출처 워커는 blob importScripts로만 로드 가능
+        },
+        {
+          id: "unpkg",
+          label: "CDN unpkg",
+          script: unpkg + "tesseract.js@" + OCR_TESS_VERSION + "/dist/tesseract.min.js",
+          workerPath: unpkg + "tesseract.js@" + OCR_TESS_VERSION + "/dist/worker.min.js",
+          corePath: unpkg + "tesseract.js-core@" + OCR_CORE_VERSION,
+          langPath: OCR_FALLBACK_LANG_PATH,
+          workerBlobURL: true,
+        },
+      ];
+    }
+
+    function loadTesseractScript(src, timeoutMs) {
+      return new Promise((resolve, reject) => {
         let settled = false;
-        const done = (ok, val) => {
+        let timer = null;
+        const finish = (ok, val) => {
           if (settled) return;
           settled = true;
+          if (timer) clearTimeout(timer);
           if (ok) resolve(val); else reject(val);
         };
         const script = document.createElement("script");
-        script.src = OCR_CDN_URL;
+        script.src = src;
         script.async = true;
-        script.crossOrigin = "anonymous";
+        let crossOrigin = false;
+        try { crossOrigin = new URL(src, document.baseURI).origin !== window.location.origin; } catch (_) {}
+        if (crossOrigin) script.crossOrigin = "anonymous";
         script.onload = () => {
-          if (window.Tesseract && typeof window.Tesseract.createWorker === "function") done(true, window.Tesseract);
-          else done(false, new Error("Tesseract unavailable"));
+          if (window.Tesseract && typeof window.Tesseract.createWorker === "function") finish(true, window.Tesseract);
+          else finish(false, new Error(`스크립트는 받았지만 Tesseract 객체가 없어요 (${src})`));
         };
-        script.onerror = () => done(false, new Error("OCR engine load failed"));
+        script.onerror = () => {
+          try { script.remove(); } catch (_) {}
+          finish(false, new Error(`엔진 스크립트를 내려받지 못했어요 (${src})`));
+        };
+        timer = setTimeout(() => {
+          try { script.remove(); } catch (_) {}
+          finish(false, new Error(`엔진 스크립트 응답 시간 초과 (${src})`));
+        }, timeoutMs || OCR_SCRIPT_TIMEOUT_MS);
         document.head.appendChild(script);
-        setTimeout(() => {
-          if (!settled && !(window.Tesseract && typeof window.Tesseract.createWorker === "function")) {
-            done(false, new Error("OCR engine load timeout"));
-          }
-        }, 20000);
-      }).catch(err => {
-        tesseractPromise = null;
-        throw err;
       });
-      return tesseractPromise;
+    }
+
+    async function ensureTesseractEngine(src) {
+      if (window.Tesseract && typeof window.Tesseract.createWorker === "function") return window.Tesseract;
+      return loadTesseractScript(src.script, OCR_SCRIPT_TIMEOUT_MS);
+    }
+
+    function ocrErrMessage(err) {
+      let msg = "";
+      if (err && typeof err === "object") msg = err.message || err.reason || String(err);
+      else msg = String(err || "알 수 없는 오류");
+      msg = msg.replace(/\s+/g, " ").trim() || "알 수 없는 오류";
+      return msg.length > 160 ? msg.slice(0, 157) + "…" : msg;
+    }
+
+    async function prepareOcrInput(file) {
+      // 큰 캡쳐는 축소해 모바일 메모리·시간을 줄이고, 작은 캡쳐는 키워 한글 획을 살린다.
+      // 색·명암은 건드리지 않는다 — 실측에서 원본 색이 한글 종목명 인식에 가장 안정적이었음.
+      // createImageBitmap이 없는 환경(구형 브라우저·jsdom)에서는 원본 파일을 그대로 사용.
+      if (typeof createImageBitmap !== "function" || typeof document === "undefined") return file;
+      let bmp = null;
+      try {
+        bmp = await createImageBitmap(file);
+        const w = bmp.width, h = bmp.height;
+        if (!w || !h) return file;
+        const longEdge = Math.max(w, h);
+        let scale = 1;
+        if (longEdge > OCR_MAX_EDGE) scale = OCR_MAX_EDGE / longEdge;
+        else if (longEdge < OCR_MIN_EDGE) scale = Math.min(2, OCR_UPSCALE_TARGET / longEdge);
+        if (Math.abs(scale - 1) < 0.02) return file;
+        const cw = Math.max(1, Math.round(w * scale));
+        const ch = Math.max(1, Math.round(h * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = cw;
+        canvas.height = ch;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return file;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(bmp, 0, 0, cw, ch);
+        const blob = await new Promise((resolve) => {
+          try { canvas.toBlob((b) => resolve(b), "image/png"); } catch (_) { resolve(null); }
+        });
+        return blob || file;
+      } catch (_) {
+        return file;
+      } finally {
+        try { if (bmp && typeof bmp.close === "function") bmp.close(); } catch (_) {}
+      }
     }
 
     async function runOcrOnImages() {
@@ -5893,60 +5990,100 @@
       if (runBtn) runBtn.textContent = "텍스트 추출 중…";
       setOcrMsg("");
       setOcrProgress(2, "OCR 엔진을 불러오는 중…");
+
+      const sources = buildOcrSources();
+      const attempts = [];
       let worker = null;
+      let combined = "";
+      let succeeded = false;
+      let stepLabel = "이미지 준비";
+
       try {
-        await loadTesseractScript();
-        setOcrProgress(8, "언어 데이터(kor+eng) 준비 중…");
-        let lastP = 8;
-        const logger = (m) => {
-          if (!m) return;
-          const status = String(m.status || "");
-          const progress = typeof m.progress === "number" ? m.progress : 0;
-          let base = 8;
-          let span = 12;
-          let label = "언어 데이터(kor+eng) 준비 중…";
-          if (/recognizing/i.test(status)) {
-            base = 20;
-            span = 80;
-            label = "이미지에서 글자를 읽는 중…";
-          } else if (/loading language|initializing/i.test(status)) {
-            base = 8;
-            span = 12;
-            label = "언어 데이터(kor+eng) 준비 중…";
+        const inputs = [];
+        for (const f of ocrFiles) inputs.push(await prepareOcrInput(f));
+
+        // 1) 내장 엔진(같은 출처) → 2) jsDelivr → 3) unpkg 순서로 실제로 시도하고,
+        //    모두 실패하면 마지막 시도의 실제 오류 메시지를 그대로 보여 준다.
+        for (const src of sources) {
+          stepLabel = "엔진 스크립트 로드";
+          let lastP = 8;
+          const logger = (m) => {
+            if (!m) return;
+            const status = String(m.status || "");
+            const progress = typeof m.progress === "number" ? m.progress : 0;
+            let base = 8;
+            let span = 12;
+            let label = "언어 데이터(kor+eng) 준비 중…";
+            if (/recognizing/i.test(status)) {
+              base = 20;
+              span = 80;
+              label = "이미지에서 글자를 읽는 중…";
+            } else if (/loading language|initializing/i.test(status)) {
+              base = 8;
+              span = 12;
+              label = "언어 데이터(kor+eng) 준비 중…";
+            }
+            const pct = Math.min(99, base + span * progress);
+            if (pct >= lastP) {
+              lastP = pct;
+              setOcrProgress(pct, `${label} ${Math.round(pct)}%`);
+            }
+          };
+          try {
+            await ensureTesseractEngine(src);
+            stepLabel = "엔진 초기화(kor+eng)";
+            setOcrProgress(8, `언어 데이터(kor+eng) 준비 중… (${src.label})`);
+            const opts = {
+              logger,
+              workerBlobURL: !!src.workerBlobURL,
+              workerPath: src.workerPath,
+              corePath: src.corePath,
+            };
+            if (src.langPath) opts.langPath = src.langPath;
+            worker = await window.Tesseract.createWorker("kor+eng", 1, opts);
+            stepLabel = "글자 인식";
+            const texts = [];
+            for (let i = 0; i < inputs.length; i++) {
+              setOcrProgress(20 + (80 * i / inputs.length), `캡쳐 ${i + 1}/${inputs.length} 글자 읽는 중…`);
+              const res = await worker.recognize(inputs[i]);
+              const text = (res && res.data && res.data.text) ? String(res.data.text) : "";
+              texts.push(text.trim());
+            }
+            combined = texts.filter(Boolean).join("\n").trim();
+            succeeded = true;
+            break;
+          } catch (err) {
+            attempts.push({ label: src.label, step: stepLabel, message: ocrErrMessage(err) });
+          } finally {
+            if (worker) {
+              try { await worker.terminate(); } catch (_) {}
+              worker = null;
+            }
           }
-          const pct = Math.min(99, base + span * progress);
-          if (pct >= lastP) {
-            lastP = pct;
-            setOcrProgress(pct, `${label} ${Math.round(pct)}%`);
+        }
+
+        if (succeeded) {
+          setOcrProgress(100, "텍스트 추출 완료");
+          if (!combined) {
+            setOcrMsg("이미지에서 글자를 읽지 못했어요. 더 선명한 캡쳐로 다시 시도하거나 [텍스트로 추가]에서 직접 입력해 주세요.", "warn");
+          } else {
+            const input = document.getElementById("addTextInput");
+            if (input) input.value = combined;
+            switchAddTab("text");
+            setOcrMsg(`캡쳐 ${ocrFiles.length}장에서 텍스트를 추출했어요. 오타를 확인한 뒤 분석해 주세요.`, "ok");
+            await analyzeAddTextInput();
           }
-        };
-        if (!window.Tesseract || typeof window.Tesseract.createWorker !== "function") {
-          throw new Error("Tesseract unavailable");
-        }
-        worker = await window.Tesseract.createWorker(["kor", "eng"], 1, { logger });
-        const texts = [];
-        for (let i = 0; i < ocrFiles.length; i++) {
-          setOcrProgress(20 + (80 * i / ocrFiles.length), `캡쳐 ${i + 1}/${ocrFiles.length} 글자 읽는 중…`);
-          const res = await worker.recognize(ocrFiles[i]);
-          const text = (res && res.data && res.data.text) ? String(res.data.text) : "";
-          texts.push(text.trim());
-        }
-        const combined = texts.filter(Boolean).join("\n").trim();
-        setOcrProgress(100, "텍스트 추출 완료");
-        if (!combined) {
-          setOcrMsg("이미지에서 글자를 읽지 못했어요. 더 선명한 캡쳐로 다시 시도하거나 [텍스트로 추가]에서 직접 입력해 주세요.", "warn");
         } else {
-          const input = document.getElementById("addTextInput");
-          if (input) input.value = combined;
-          switchAddTab("text");
-          setOcrMsg(`캡쳐 ${ocrFiles.length}장에서 텍스트를 추출했어요. 오타를 확인한 뒤 분석해 주세요.`, "ok");
-          await analyzeAddTextInput();
+          const prog = document.getElementById("ocrProgress");
+          if (prog) prog.classList.add("hidden");
+          const last = attempts[attempts.length - 1] || { step: "엔진 로드", message: "원인을 알 수 없어요" };
+          const tried = attempts.map(a => a.label).join("·") || "내장 엔진";
+          setOcrMsg(`OCR 오류: ${last.step} — ${last.message} (시도: ${tried}) · [텍스트로 추가] 탭에 직접 붙여넣어도 돼요.`, "warn");
         }
       } catch (err) {
-        setOcrProgress(0, "이미지 인식 엔진을 불러오지 못했어요");
         const prog = document.getElementById("ocrProgress");
         if (prog) prog.classList.add("hidden");
-        setOcrMsg("OCR 엔진(CDN)을 불러오지 못했어요. 오프라인 환경에서는 [텍스트로 추가] 탭에 직접 붙여넣어 주세요.", "warn");
+        setOcrMsg(`OCR 오류: 이미지 준비 — ${ocrErrMessage(err)} · [텍스트로 추가] 탭에 직접 붙여넣어도 돼요.`, "warn");
       } finally {
         if (worker) {
           try { await worker.terminate(); } catch (_) {}
