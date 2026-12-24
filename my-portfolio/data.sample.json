@@ -1,0 +1,107 @@
+{
+  "accounts": [
+    {
+      "id": "kr_main",
+      "label": "국내 주식",
+      "broker": "증권사 A",
+      "market": "KR"
+    },
+    {
+      "id": "us_main",
+      "label": "해외 주식",
+      "broker": "증권사 B",
+      "market": "US"
+    },
+    {
+      "id": "cma_main",
+      "label": "CMA·현금",
+      "broker": "증권사 C",
+      "market": "CMA"
+    }
+  ],
+  "holdings": [
+    {
+      "id": "kr_005930",
+      "account": "kr_main",
+      "market": "KR",
+      "name": "삼성전자",
+      "code": "005930",
+      "qty": 10,
+      "avg_krw": 75000,
+      "cost_krw": 750000,
+      "init_price": 75000
+    },
+    {
+      "id": "kr_005380",
+      "account": "kr_main",
+      "market": "KR",
+      "name": "현대차",
+      "code": "005380",
+      "qty": 3,
+      "avg_krw": 220000,
+      "cost_krw": 660000,
+      "init_price": 220000
+    },
+    {
+      "id": "us_AAPL",
+      "account": "us_main",
+      "market": "US",
+      "name": "Apple",
+      "code": "AAPL",
+      "qty": 5,
+      "avg_usd": 200.0,
+      "cost_usd": 1000.0,
+      "init_price": 200.0
+    },
+    {
+      "id": "us_QQQ",
+      "account": "us_main",
+      "market": "US",
+      "name": "QQQ",
+      "code": "QQQ",
+      "qty": 2,
+      "avg_usd": 500.0,
+      "cost_usd": 1000.0,
+      "init_price": 500.0
+    },
+    {
+      "id": "cma_cash",
+      "account": "cma_main",
+      "market": "CMA",
+      "name": "CMA 샘플 잔고",
+      "code": "CMA",
+      "qty": 1,
+      "avg_krw": 3000000,
+      "cost_krw": 3000000,
+      "init_price": 3000000
+    },
+    {
+      "id": "kr_cash",
+      "account": "kr_main",
+      "market": "CASH",
+      "name": "원화 예수금 (샘플)",
+      "code": "CASH_KR",
+      "qty": 1,
+      "avg_krw": 1000000,
+      "cost_krw": 1000000,
+      "init_price": 1000000
+    },
+    {
+      "id": "us_cash",
+      "account": "us_main",
+      "market": "CASH_USD",
+      "name": "달러 예수금 (샘플)",
+      "code": "CASH_USD",
+      "qty": 500.0,
+      "avg_usd": 1.0,
+      "cost_usd": 500.0,
+      "init_price": 1.0
+    }
+  ],
+  "custom_lines": {
+    "KR:005930": {
+      "label": "관심 가격선",
+      "price": 72000
+    }
+  }
+}
