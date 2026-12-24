@@ -17,6 +17,7 @@ CHART_CACHE_DIR = os.path.join(DATA_DIR, "chart_cache")
 KST = timezone(timedelta(hours=9))
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
+STATIC_ASSET_DIR = os.path.join(APP_DIR, "static")
 
 def _load_portfolio_config():
     """로컬 portfolio_data.json이 있으면 우선 사용하고, 없으면 data.sample.json을 불러옵니다."""
@@ -732,6 +733,37 @@ def search():
 @app.get("/")
 def index():
     return send_from_directory(APP_DIR, "index.html")
+
+
+# ===== PWA / 파비콘 정적 자산 =====
+@app.get("/favicon.ico")
+def favicon_ico():
+    return send_from_directory(STATIC_ASSET_DIR, "favicon.ico", mimetype="image/x-icon")
+
+
+@app.get("/favicon.svg")
+def favicon_svg():
+    return send_from_directory(STATIC_ASSET_DIR, "favicon.svg", mimetype="image/svg+xml")
+
+
+@app.get("/apple-touch-icon.png")
+def apple_touch_icon():
+    return send_from_directory(STATIC_ASSET_DIR, "apple-touch-icon.png", mimetype="image/png")
+
+
+@app.get("/icon-192.png")
+def icon_192():
+    return send_from_directory(STATIC_ASSET_DIR, "icon-192.png", mimetype="image/png")
+
+
+@app.get("/icon-512.png")
+def icon_512():
+    return send_from_directory(STATIC_ASSET_DIR, "icon-512.png", mimetype="image/png")
+
+
+@app.get("/manifest.json")
+def web_manifest():
+    return send_from_directory(STATIC_ASSET_DIR, "manifest.json", mimetype="application/manifest+json")
 
 
 if __name__ == "__main__":
