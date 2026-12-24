@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111318" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="내 포트폴리오" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
   <title>내 포트폴리오</title>
   <style>
     :root {
@@ -639,6 +648,7 @@
       cursor: pointer;
     }
     .zoom-btn:active { transform: scale(.94); }
+    .zoom-btn.zoom-y-auto { color: var(--key); background: var(--card); border: 1px solid var(--line); }
 
     .ind-row {
       display: flex;
@@ -694,7 +704,7 @@
       border-radius: 12px;
       overflow: hidden;
       background: var(--card);
-      touch-action: pan-y;
+      touch-action: none;
     }
     #chartCanvas {
       display: block;
@@ -703,7 +713,54 @@
       cursor: crosshair;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: none;
     }
+    .chart-zoom-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 4px 3px 8px;
+      border-radius: 999px;
+      background: rgb(17 18 20 / .74);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .chart-zoom-reset {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: rgb(255 255 255 / .18);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 4px 7px;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .chart-zoom-reset:active { transform: scale(.94); }
+    .chart-hint {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px 5px;
+      padding: 1px 3px 0;
+      font-size: 10px;
+      line-height: 1.4;
+      color: var(--faint);
+      letter-spacing: -0.01em;
+    }
+    .chart-hint b { color: var(--quiet); font-weight: 700; }
     .chart-status-overlay {
       position: absolute;
       inset: 0;
@@ -1689,7 +1746,9 @@
             <div class="zoom-group">
               <button class="zoom-btn" id="zoomInBtn" type="button" title="확대">＋</button>
               <button class="zoom-btn" id="zoomOutBtn" type="button" title="축소">－</button>
-              <button class="zoom-btn" id="zoomResetBtn" type="button">최신</button>
+              <button class="zoom-btn" id="zoomAllBtn" type="button" title="전체 봉 보기">전체</button>
+              <button class="zoom-btn" id="zoomResetBtn" type="button" title="최신 봉으로 이동">최신</button>
+              <button class="zoom-btn zoom-y-auto hidden" id="zoomYAutoBtn" type="button" title="세로 가격 자동 맞춤">↕ 자동</button>
             </div>
           </div>
 
@@ -1773,7 +1832,14 @@
 
           <div class="canvas-wrap">
             <canvas id="chartCanvas"></canvas>
+            <div class="chart-zoom-badge hidden" id="chartZoomBadge">
+              <span id="chartZoomBadgeText">-</span>
+              <button class="chart-zoom-reset" id="chartBadgeResetBtn" type="button" title="확대/축소 초기화">초기화</button>
+            </div>
             <div class="chart-status-overlay hidden" id="chartOverlay">차트를 불러오는 중...</div>
+          </div>
+          <div class="chart-hint" id="chartHint">
+            <b>핀치·휠</b> 확대/축소 <span>·</span> <b>오른쪽 가격축 드래그</b> 세로 조절 <span>·</span> <b>더블탭</b> 자동
           </div>
 
           <div class="band-grid" id="bandGrid"></div>
@@ -1822,9 +1888,16 @@
     let chartTf = sessionStorage.getItem("chart_tf") || "1d";
     let chartData = null;
     let chartLoading = false;
-    let chartViewCount = 70;
+    const CHART_MIN_BARS = 15;      // 최소 표시 봉 수(최대 확대)
+    const CHART_DEFAULT_BARS = 70;  // 기본 표시 봉 수
+    const CHART_Y_MAX_ZOOM = 25;    // 세로 최대 확대 배율(자동 범위 대비)
+    const CHART_Y_MIN_ZOOM = 0.4;   // 세로 최대 축소 배율(자동 범위 대비)
+    let chartViewCount = CHART_DEFAULT_BARS;
     let chartOffset = 0; // 0 = latest right edge
     let chartCrossIdx = null;
+    let chartYManual = false; // true = 세로 가격축 수동 조절 상태
+    let chartYMin = null;
+    let chartYMax = null;
     let chartInd = {
       bb: localStorage.getItem("ind_bb") !== "0",
       env: localStorage.getItem("ind_env") !== "0",
@@ -2444,6 +2517,11 @@
           sessionStorage.setItem("chart_name", chartTarget.name);
           chartOffset = 0;
           chartCrossIdx = null;
+          const totalBars = Array.isArray(d.bars) ? d.bars.length : 0;
+          chartViewCount = Math.max(Math.min(CHART_MIN_BARS, totalBars), Math.min(totalBars || CHART_DEFAULT_BARS, Math.round(chartViewCount)));
+          chartYManual = false;
+          chartYMin = null;
+          chartYMax = null;
           overlay.classList.add("hidden");
           recomputeChart();
           updateChartHeader();
@@ -2898,7 +2976,10 @@
 
       const bars = chartData.bars;
       const total = bars.length;
-      const count = Math.max(20, Math.min(total, chartViewCount));
+      const minCount = Math.min(CHART_MIN_BARS, total);
+      const count = Math.max(minCount, Math.min(total, Math.round(chartViewCount)));
+      if (chartViewCount > total) chartViewCount = total;
+      if (chartViewCount < minCount) chartViewCount = minCount;
       const maxOffset = Math.max(0, total - count);
       if (chartOffset > maxOffset) chartOffset = maxOffset;
       if (chartOffset < 0) chartOffset = 0;
@@ -2986,6 +3067,16 @@
       const pPad = (maxP - minP) * 0.08 || (maxP * 0.05) || 1;
       minP -= pPad;
       maxP += pPad;
+
+      // Auto-fit bounds (before manual vertical zoom)
+      const autoMinP = minP;
+      const autoMaxP = maxP;
+      let yZoomRatio = 1;
+      if (chartYManual && isFinite(chartYMin) && isFinite(chartYMax) && chartYMax > chartYMin) {
+        minP = chartYMin;
+        maxP = chartYMax;
+        yZoomRatio = (autoMaxP - autoMinP) / (maxP - minP);
+      }
 
       const xFor = (localI) => padL + ((localI + 0.5) / visLen) * plotW;
       const yPrice = (p) => mainTop + (1 - (p - minP) / (maxP - minP)) * mainH;
@@ -3226,12 +3317,38 @@
       }
 
       // Save layout info for pointer handlers
-      canvas._geom = { padL, plotW, startIdx, visLen, cssW, padR };
+      canvas._geom = {
+        padL, plotW, startIdx, visLen, cssW, padR,
+        mainTop, mainH, mainBot, total, count,
+        autoMinP, autoMaxP, minP, maxP, yZoomRatio,
+      };
+      syncChartZoomUi();
+    }
+
+    function syncChartZoomUi() {
+      const badge = document.getElementById("chartZoomBadge");
+      const badgeText = document.getElementById("chartZoomBadgeText");
+      const yAutoBtn = document.getElementById("zoomYAutoBtn");
+      const g = chartCanvas._geom;
+      if (yAutoBtn) yAutoBtn.classList.toggle("hidden", !chartYManual);
+      if (!badge || !g) return;
+      const defaultCount = Math.max(Math.min(CHART_MIN_BARS, g.total), Math.min(g.total, CHART_DEFAULT_BARS));
+      const zoomedX = g.count !== defaultCount || chartOffset > 0;
+      const zoomed = zoomedX || chartYManual;
+      badge.classList.toggle("hidden", !zoomed);
+      if (!zoomed) return;
+      const parts = [`${g.count}봉`];
+      if (chartYManual) parts.push(`세로 ${g.yZoomRatio >= 10 ? g.yZoomRatio.toFixed(0) : g.yZoomRatio.toFixed(1)}×`);
+      if (chartOffset > 0) parts.push("과거");
+      if (badgeText) badgeText.textContent = parts.join(" · ");
     }
 
     // Touch / Mouse interactions on canvas
     const chartCanvas = document.getElementById("chartCanvas");
     let dragState = null;
+    let axisDragState = null;
+    let pinchState = null;
+    let lastTapInfo = null;
 
     function pickIdxFromX(clientX) {
       const g = chartCanvas._geom;
@@ -3243,41 +3360,303 @@
       return g.startIdx + localI;
     }
 
+    function chartRoundedCount() {
+      const total = chartData && chartData.bars ? chartData.bars.length : 0;
+      if (!total) return CHART_DEFAULT_BARS;
+      const minC = Math.min(CHART_MIN_BARS, total);
+      return Math.max(minC, Math.min(total, Math.round(chartViewCount)));
+    }
+
+    // 가로 확대/축소: anchorIdx(연속 봉 좌표)가 화면의 anchorRel(0~1) 위치에 그대로 머물도록 뷰를 맞춤
+    function applyChartZoom(targetCount, anchorIdx, anchorRel) {
+      const bars = chartData && chartData.bars ? chartData.bars : null;
+      if (!bars || !bars.length) return;
+      const total = bars.length;
+      const minC = Math.min(CHART_MIN_BARS, total);
+      const target = Math.max(minC, Math.min(total, targetCount));
+      const count = Math.max(minC, Math.min(total, Math.round(target)));
+      const rel = Math.max(0, Math.min(1, anchorRel));
+      const aIdx = Math.max(0, Math.min(total, anchorIdx));
+      let newStart = aIdx - rel * count;
+      newStart = Math.max(0, Math.min(total - count, newStart));
+      const newOffset = Math.round(total - count - newStart);
+      chartViewCount = target;
+      chartOffset = Math.max(0, Math.min(total - count, newOffset));
+      chartCrossIdx = null;
+      drawChart();
+    }
+
+    function zoomChartAtRel(factor, rel) {
+      const g = chartCanvas._geom;
+      if (!g || !chartData || !chartData.bars || !chartData.bars.length) return;
+      const r = Math.max(0, Math.min(1, rel));
+      const anchorIdx = g.startIdx + r * g.visLen;
+      applyChartZoom(chartViewCount * factor, anchorIdx, r);
+    }
+
+    function zoomChartAtX(factor, clientX) {
+      const g = chartCanvas._geom;
+      if (!g) return;
+      const rect = chartCanvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const rel = Math.max(0, Math.min(1, (x - g.padL) / g.plotW));
+      const anchorIdx = g.startIdx + rel * g.visLen;
+      applyChartZoom(chartViewCount * factor, anchorIdx, rel);
+    }
+
+    // 세로(가격축) 확대/축소: 현재 보이는 가격 범위의 가운데 가격을 중심으로 배율 조절
+    function zoomChartVerticalBy(factor) {
+      const g = chartCanvas._geom;
+      if (!g || !chartData) return;
+      const autoRange = g.autoMaxP - g.autoMinP;
+      if (!(autoRange > 0)) return;
+      const curMin = (chartYManual && isFinite(chartYMin)) ? chartYMin : g.autoMinP;
+      const curMax = (chartYManual && isFinite(chartYMax)) ? chartYMax : g.autoMaxP;
+      const curRange = curMax - curMin;
+      if (!(curRange > 0)) return;
+      const center = (curMin + curMax) / 2;
+      let newRange = curRange / factor;
+      newRange = Math.max(autoRange / CHART_Y_MAX_ZOOM, Math.min(autoRange / CHART_Y_MIN_ZOOM, newRange));
+      if (Math.abs(newRange - autoRange) / autoRange < 0.015) {
+        resetChartYAxis();
+        return;
+      }
+      chartYManual = true;
+      chartYMin = center - newRange / 2;
+      chartYMax = center + newRange / 2;
+      chartCrossIdx = null;
+      drawChart();
+    }
+
+    function resetChartYAxis() {
+      chartYManual = false;
+      chartYMin = null;
+      chartYMax = null;
+      chartCrossIdx = null;
+      if (chartData && chartData.bars && chartData.bars.length) drawChart();
+    }
+
+    function resetChartZoom() {
+      chartViewCount = CHART_DEFAULT_BARS;
+      chartOffset = 0;
+      chartYManual = false;
+      chartYMin = null;
+      chartYMax = null;
+      chartCrossIdx = null;
+      if (chartData && chartData.bars && chartData.bars.length) drawChart();
+    }
+
+    function isTapDouble(pointerType, x, y, zone) {
+      const now = Date.now();
+      const prev = lastTapInfo;
+      const isDouble = !!(prev && prev.zone === zone && prev.pointerType === pointerType && (now - prev.t) < 340 && Math.hypot(x - prev.x, y - prev.y) < 30);
+      lastTapInfo = isDouble ? null : { t: now, x, y, zone, pointerType };
+      return isDouble;
+    }
+
+    function pointerInAxis(e) {
+      const g = chartCanvas._geom;
+      if (!g) return false;
+      const rect = chartCanvas.getBoundingClientRect();
+      return (e.clientX - rect.left) >= g.padL + g.plotW;
+    }
+
     chartCanvas.addEventListener("pointerdown", (e) => {
-      if (!chartData) return;
-      dragState = { x: e.clientX, startOffset: chartOffset, moved: false };
-      chartCanvas.setPointerCapture(e.pointerId);
+      if (!chartData || !chartData.bars || !chartData.bars.length) return;
+      if (pinchState) return;
+      const g = chartCanvas._geom;
+      if (!g) return;
+      try { chartCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+      const pointerType = e.pointerType || "mouse";
+      if (pointerInAxis(e)) {
+        const curMin = (chartYManual && isFinite(chartYMin)) ? chartYMin : g.autoMinP;
+        const curMax = (chartYManual && isFinite(chartYMax)) ? chartYMax : g.autoMaxP;
+        axisDragState = {
+          pointerId: e.pointerId, pointerType,
+          x: e.clientX, y: e.clientY,
+          startMin: curMin, startMax: curMax,
+          moved: false, t: Date.now(),
+        };
+        dragState = null;
+        return;
+      }
+      dragState = {
+        pointerId: e.pointerId, pointerType,
+        x: e.clientX, y: e.clientY,
+        startOffset: chartOffset, moved: false, t: Date.now(),
+      };
+      axisDragState = null;
     });
+
     chartCanvas.addEventListener("pointermove", (e) => {
       if (!chartData) return;
-      if (dragState) {
+      if (pinchState) return;
+      if (axisDragState && e.pointerId === axisDragState.pointerId) {
+        const dy = e.clientY - axisDragState.y;
+        if (Math.abs(dy) > 3) axisDragState.moved = true;
+        if (axisDragState.moved) {
+          const g = chartCanvas._geom;
+          if (!g) return;
+          const autoRange = g.autoMaxP - g.autoMinP;
+          if (!(autoRange > 0)) return;
+          const startRange = axisDragState.startMax - axisDragState.startMin;
+          if (!(startRange > 0)) return;
+          const center = (axisDragState.startMin + axisDragState.startMax) / 2;
+          const factor = Math.exp(-dy * 0.006);
+          let newRange = startRange / factor;
+          newRange = Math.max(autoRange / CHART_Y_MAX_ZOOM, Math.min(autoRange / CHART_Y_MIN_ZOOM, newRange));
+          chartYManual = true;
+          chartYMin = center - newRange / 2;
+          chartYMax = center + newRange / 2;
+          chartCrossIdx = null;
+          drawChart();
+        }
+        return;
+      }
+      if (dragState && e.pointerId === dragState.pointerId) {
         const dx = e.clientX - dragState.x;
         if (Math.abs(dx) > 5) dragState.moved = true;
         if (dragState.moved && chartCanvas._geom) {
-          const barsPerPx = chartCanvas._geom.visLen / chartCanvas._geom.plotW;
+          const g = chartCanvas._geom;
+          const barsPerPx = g.visLen / g.plotW;
           const next = Math.round(dragState.startOffset + dx * barsPerPx);
-          chartOffset = Math.max(0, Math.min(chartData.bars.length - 20, next));
+          const total = chartData.bars.length;
+          const count = chartRoundedCount();
+          const maxOff = Math.max(0, total - count);
+          chartOffset = Math.max(0, Math.min(maxOff, next));
           chartCrossIdx = null;
           drawChart();
-          return;
         }
+        return;
       }
       if (e.pointerType === "mouse") {
         chartCrossIdx = pickIdxFromX(e.clientX);
         drawChart();
       }
     });
+
     chartCanvas.addEventListener("pointerup", (e) => {
-      if (dragState && !dragState.moved) {
-        chartCrossIdx = pickIdxFromX(e.clientX);
-        drawChart();
+      if (axisDragState && e.pointerId === axisDragState.pointerId) {
+        const st = axisDragState;
+        axisDragState = null;
+        if (!st.moved) {
+          if (st.pointerType !== "mouse" && (Date.now() - st.t) < 400) {
+            if (isTapDouble(st.pointerType, e.clientX, e.clientY, "axis")) resetChartYAxis();
+          }
+        } else {
+          lastTapInfo = null;
+        }
+        return;
       }
+      if (dragState && e.pointerId === dragState.pointerId) {
+        const st = dragState;
+        dragState = null;
+        if (!st.moved) {
+          chartCrossIdx = pickIdxFromX(e.clientX);
+          drawChart();
+          if (st.pointerType !== "mouse" && (Date.now() - st.t) < 400) {
+            if (isTapDouble(st.pointerType, e.clientX, e.clientY, "plot")) resetChartZoom();
+          }
+        } else {
+          lastTapInfo = null;
+        }
+      }
+    });
+    chartCanvas.addEventListener("pointercancel", () => {
       dragState = null;
+      axisDragState = null;
     });
     chartCanvas.addEventListener("pointerleave", () => {
-      if (!dragState) {
+      if (!dragState && !axisDragState && !pinchState) {
         chartCrossIdx = null;
         drawChart();
+      }
+    });
+
+    // Desktop double-click → 자동 초기화 (가격축이면 세로만)
+    chartCanvas.addEventListener("dblclick", (e) => {
+      if (!chartData || !chartData.bars || !chartData.bars.length) return;
+      e.preventDefault();
+      if (pointerInAxis(e)) resetChartYAxis();
+      else resetChartZoom();
+    });
+
+    // Wheel / trackpad pinch → 확대/축소 (오른쪽 가격축 위에서는 세로 조절)
+    chartCanvas.addEventListener("wheel", (e) => {
+      if (!chartData || !chartData.bars || !chartData.bars.length) return;
+      const g = chartCanvas._geom;
+      if (!g) return;
+      let dy = Number(e.deltaY);
+      if (!isFinite(dy) || dy === 0) return;
+      if (e.deltaMode === 1) dy *= 16;
+      else if (e.deltaMode === 2) dy *= 120;
+      dy = Math.max(-160, Math.min(160, dy));
+      e.preventDefault();
+      const rect = chartCanvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      if (x >= g.padL + g.plotW) {
+        zoomChartVerticalBy(Math.exp(-dy * 0.0018));
+      } else {
+        zoomChartAtX(Math.exp(dy * 0.0018), e.clientX);
+      }
+    }, { passive: false });
+
+    // Mobile 2-finger pinch → 가로 확대/축소 (+ 두 손가락 이동으로 팬)
+    function touchMid(t1, t2) {
+      return {
+        x: (t1.clientX + t2.clientX) / 2,
+        dist: Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY),
+      };
+    }
+    function touchRelFromClientX(clientX) {
+      const g = chartCanvas._geom;
+      if (!g) return 0.5;
+      const rect = chartCanvas.getBoundingClientRect();
+      return Math.max(0, Math.min(1, (clientX - rect.left - g.padL) / g.plotW));
+    }
+
+    chartCanvas.addEventListener("touchstart", (e) => {
+      if (!chartData || !chartData.bars || !chartData.bars.length) return;
+      if (!e.touches || e.touches.length !== 2) return;
+      const g = chartCanvas._geom;
+      if (!g) return;
+      const mid = touchMid(e.touches[0], e.touches[1]);
+      const rel = touchRelFromClientX(mid.x);
+      pinchState = {
+        startDist: Math.max(1, mid.dist),
+        startCount: chartRoundedCount(),
+        anchorIdx: g.startIdx + rel * g.visLen,
+      };
+      dragState = null;
+      axisDragState = null;
+      lastTapInfo = null;
+      chartCrossIdx = null;
+      e.preventDefault();
+    }, { passive: false });
+
+    chartCanvas.addEventListener("touchmove", (e) => {
+      if (!pinchState) return;
+      if (!e.touches || e.touches.length !== 2) return;
+      e.preventDefault();
+      const mid = touchMid(e.touches[0], e.touches[1]);
+      const rel = touchRelFromClientX(mid.x);
+      const scale = mid.dist / pinchState.startDist;
+      const target = pinchState.startCount / Math.max(0.05, scale);
+      applyChartZoom(target, pinchState.anchorIdx, rel);
+    }, { passive: false });
+
+    chartCanvas.addEventListener("touchend", (e) => {
+      if (!pinchState) return;
+      if (!e.touches || e.touches.length < 2) {
+        pinchState = null;
+        chartViewCount = chartRoundedCount();
+        if (e.cancelable) e.preventDefault();
+      }
+    }, { passive: false });
+    chartCanvas.addEventListener("touchcancel", () => {
+      if (pinchState) {
+        pinchState = null;
+        chartViewCount = chartRoundedCount();
       }
     });
 
@@ -3409,20 +3788,22 @@
       drawChart();
     });
 
-    document.getElementById("zoomInBtn").addEventListener("click", () => {
-      chartViewCount = Math.max(20, chartViewCount - 20);
-      drawChart();
-    });
-    document.getElementById("zoomOutBtn").addEventListener("click", () => {
-      chartViewCount = Math.min(150, chartViewCount + 25);
+    document.getElementById("zoomInBtn").addEventListener("click", () => zoomChartAtRel(1 / 1.25, 0.5));
+    document.getElementById("zoomOutBtn").addEventListener("click", () => zoomChartAtRel(1.25, 0.5));
+    document.getElementById("zoomAllBtn").addEventListener("click", () => {
+      if (!chartData || !chartData.bars || !chartData.bars.length) return;
+      chartViewCount = chartData.bars.length;
+      chartOffset = 0;
+      chartCrossIdx = null;
       drawChart();
     });
     document.getElementById("zoomResetBtn").addEventListener("click", () => {
       chartOffset = 0;
-      chartViewCount = 70;
       chartCrossIdx = null;
       drawChart();
     });
+    document.getElementById("zoomYAutoBtn").addEventListener("click", resetChartYAxis);
+    document.getElementById("chartBadgeResetBtn").addEventListener("click", resetChartZoom);
     document.getElementById("chartRefreshBtn").addEventListener("click", () => loadChart(true));
 
     const maxInput = document.getElementById("ruleMaxWeight");

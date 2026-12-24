@@ -51,7 +51,16 @@ Render에 배포된 `my-portfolio` 앱을 브라우저에서 바로 사용해 �
     - 모든 지표는 `chartData.bars`로부터 브라우저에서 즉시 다시 계산되므로, 값을 바꾸면 백엔드 요청 없이 바로 차트에 반영됩니다.
     - 설정은 `localStorage`(`chart_cfg_v1`), 종목별 가격선은 `localStorage`(`chart_lines_v1`, `시장:코드` 키)에 저장됩니다.
   - 조작: 좌우 드래그(과거 이동), 확대/축소, 최신 이동, 탭/호버 십자선 수치 조회
+  - **차트 직접 확대·축소 (모바일·데스크톱)**
+    - 가로: 모바일 **두 손가락 핀치**(두 손가락의 가운데 지점 아래 캔들이 고정된 채 확대/축소, 두 손가락을 함께 밀면 팬), 데스크톱 **마우스 휠·트랙패드 핀치**(커서 위치 기준 앵커, 차트 위에서 페이지 스크롤 차단)
+    - 세로(가격축): 캔버스 **오른쪽 가격 라벨 영역을 위/아래로 드래그**하거나 그 위에서 휠을 굴려 가운데 가격을 중심으로 배율 조절(최대 25× 확대·0.4× 축소)
+    - 버튼: `＋`(확대) · `−`(축소) · `전체`(모든 봉 보기) · `최신`(최신 봉으로 이동) · `↕ 자동`(세로 가격 자동 맞춤 — 세로 조절 중일 때 표시)
+    - **더블클릭/더블탭**으로 확대 초기화(가격축에서 하면 세로만 초기화), 확대 중에는 캔버스 왼쪽 위에 `N봉 · 세로 ××` 배지와 `초기화` 버튼 표시
+    - 표시 범위: 최소 15봉 ~ 전체 봉(`bars.length`)까지 연속 조절, 캔버스에 `touch-action: none` 적용으로 모바일 제스처와 페이지 스크롤 충돌 없음
   - 기준선: 보유 종목 평균 단가(`내 평단`), 사용자 지정 가격선(`custom_lines`), 차트 탭에서 추가한 커스텀 가격선
+- **앱 아이콘 · 파비콘 · 웹 매니페스트(manifest)**: 다크 테마(`#111318`)의 둥근 사각형 위에 상승 캔들스틱(파랑→초록)을 올린 아이콘
+  - `static/favicon.svg`(벡터), `static/favicon.ico`(16/32/48), `static/icon-192.png`, `static/icon-512.png`, `static/apple-touch-icon.png`(180×180), `static/manifest.json`
+  - `app.py`가 `/favicon.ico`, `/favicon.svg`, `/apple-touch-icon.png`, `/icon-192.png`, `/icon-512.png`, `/manifest.json`을 적절한 MIME 타입으로 제공하며 `index.html` `<head>`에 아이콘·매니페스트·`theme-color`·`apple-mobile-web-app-*` 메타를 연결합니다. 홈 화면에 추가하면 독립 앱(standalone)으로 열립니다.
 - **종목 검색**: 국내(네이버 증권 자동완성) · 미국(Yahoo Finance 검색)
 - **데이터 소스**: 네이버 증권 API / fchart(국내), Yahoo Finance Chart API(미국·환율)
 
@@ -83,8 +92,9 @@ pickle-miniapps/
 ├── .gitignore
 ├── README.md
 └── my-portfolio/
-    ├── app.py              # Flask 백엔드 (정적 화면 + 시세·차트·검색 API)
+    ├── app.py              # Flask 백엔드 (정적 화면 + 시세·차트·검색 API + 아이콘·매니페스트 라우트)
     ├── index.html          # 프런트엔드 (포트폴리오 + 차트 탭, 프롬프트 규칙·커스텀 지표·텍스트/캡쳐 종목 추가 포함)
+    ├── static/             # 파비콘·앱 아이콘·manifest.json
     ├── data.sample.json    # 샘플 포트폴리오 데이터
     └── requirements.txt    # Python 의존성
 ```
