@@ -737,6 +737,344 @@
     }
     .band-lbl { font-size: 11px; color: var(--quiet); margin-bottom: 3px; }
     .band-val { font-size: 13px; font-weight: 700; }
+
+    /* ===== PROMPT RULES CARD ===== */
+    .prompt-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .prompt-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .prompt-title { font-size: 14px; font-weight: 700; }
+    .prompt-sub { font-size: 11px; color: var(--quiet); }
+    .prompt-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 4px 4px 4px 12px;
+      min-height: 50px;
+    }
+    .prompt-input {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      outline: none;
+    }
+    .prompt-input::placeholder { color: var(--faint); font-weight: 500; }
+    .prompt-apply {
+      appearance: none;
+      border: 0;
+      background: var(--key);
+      color: var(--on-key);
+      border-radius: 11px;
+      min-height: 42px;
+      min-width: 58px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 120ms ease-out;
+    }
+    .prompt-apply:active { transform: scale(.96); }
+    .prompt-examples {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 1px 0;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .prompt-examples::-webkit-scrollbar { display: none; }
+    .example-chip {
+      appearance: none;
+      border: 1px dashed var(--line);
+      background: transparent;
+      color: var(--quiet);
+      border-radius: 999px;
+      min-height: 30px;
+      padding: 0 11px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .example-chip:active { background: var(--fill); }
+    .prompt-msg { font-size: 11px; color: var(--green); min-height: 14px; }
+    .prompt-msg.warn { color: var(--amber); }
+
+    /* ===== ACTIVE RULE CHIPS + STATUS ===== */
+    .rules-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rule-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 6px 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      max-width: 100%;
+      min-height: 30px;
+    }
+    .rule-chip.memo { background: var(--amber-bg); border-color: transparent; color: var(--amber); }
+    .rule-chip-txt {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 220px;
+    }
+    .rule-chip-x {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--quiet);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .rule-chip.memo .rule-chip-x { background: rgb(255 255 255 / .35); color: inherit; }
+    .rules-status { display: flex; flex-direction: column; gap: 5px; }
+    .rules-status-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--quiet);
+    }
+    .rules-status-item b { color: var(--text); font-weight: 700; }
+    .status-sub { color: var(--faint); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+    .status-dot.ok { background: var(--green); }
+    .status-dot.warn { background: var(--amber); }
+    .status-dot.info { background: var(--blue); }
+    .status-dot.na { background: var(--faint); }
+
+    /* ===== CUSTOM INDICATOR DRAWER ===== */
+    .ind-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .ind-wrap .ind-row { flex: 1; min-width: 0; }
+    .ind-gear-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      min-height: 32px;
+      padding: 0 11px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 120ms ease-out;
+    }
+    .ind-gear-btn:active { transform: scale(.96); }
+    .ind-gear-btn[aria-expanded="true"] {
+      background: var(--key);
+      color: var(--on-key);
+      border-color: var(--key);
+    }
+    .ind-drawer {
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .drawer-title { font-size: 13px; font-weight: 700; }
+    .drawer-reset {
+      appearance: none;
+      border: 0;
+      background: var(--card);
+      color: var(--quiet);
+      border-radius: 999px;
+      min-height: 30px;
+      padding: 0 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .drawer-reset:active { transform: scale(.96); }
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .drawer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .cfg-group {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .cfg-wide { grid-column: 1 / -1; }
+    .cfg-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cfg-sub { font-size: 11px; font-weight: 500; color: var(--quiet); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cfg-fields { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+    .cfg-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--quiet);
+      font-weight: 600;
+    }
+    .cfg-input {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--fill);
+      color: var(--text);
+      border-radius: 8px;
+      width: 56px;
+      height: 32px;
+      padding: 0 7px;
+      text-align: right;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cfg-input:focus { outline: 2px solid var(--key); }
+    .cfg-input-wide { width: auto; flex: 1; min-width: 92px; text-align: left; }
+    .cfg-select {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--fill);
+      color: var(--text);
+      border-radius: 8px;
+      height: 32px;
+      padding: 0 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cfg-btn {
+      appearance: none;
+      border: 0;
+      background: var(--key);
+      color: var(--on-key);
+      border-radius: 8px;
+      min-height: 32px;
+      padding: 0 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cfg-btn:active { transform: scale(.97); }
+    .ma-chips, .line-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ma-chip, .line-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--line);
+      background: var(--fill);
+      border-radius: 999px;
+      padding: 3px 5px 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      max-width: 100%;
+      min-height: 28px;
+      white-space: nowrap;
+    }
+    .ma-chip .x-btn, .line-chip .x-btn {
+      appearance: none;
+      border: 0;
+      background: var(--card);
+      color: var(--quiet);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      padding: 0;
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ma-add-row, .line-add-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ma-quick-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-pill {
+      appearance: none;
+      border: 1px dashed var(--line);
+      background: transparent;
+      color: var(--quiet);
+      border-radius: 999px;
+      min-height: 28px;
+      padding: 0 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-pill:active { background: var(--fill); }
+    .empty-hint { font-size: 11px; color: var(--faint); }
   </style>
 </head>
 <body>
@@ -766,6 +1104,24 @@
           <div class="alloc-legend" id="allocLegend"></div>
         </section>
 
+        <section class="prompt-card" aria-label="매매 원칙 프롬프트">
+          <div class="prompt-head">
+            <span class="prompt-title">매매 원칙 한 줄 입력</span>
+            <span class="prompt-sub">한국어·영어로 입력하면 규칙으로 바꿔 점검해요</span>
+          </div>
+          <div class="prompt-bar">
+            <input class="prompt-input" id="rulePromptInput" type="text" autocomplete="off" enterkeyhint="done" placeholder="예: 종목당 비중 20% 이하, 손절 -10%, 현금 비중 30% 이상, RSI 30 이하 관심" />
+            <button class="prompt-apply" id="rulePromptApply" type="button">적용</button>
+          </div>
+          <div class="prompt-examples" id="rulePromptExamples" aria-label="예시 규칙">
+            <button class="example-chip" type="button" data-example="종목당 비중 20% 이하, 손절 -10%, 현금 비중 30% 이상, RSI 30 이하 관심">비중 20%·손절 -10%·현금 30%·RSI 30</button>
+            <button class="example-chip" type="button" data-example="종목당 15% 이하, 손절선 7%, 익절 +20%, MFI 15 이하">비중 15%·손절 7%·익절 +20%·MFI 15</button>
+            <button class="example-chip" type="button" data-example="max weight 20%, stop loss 8%, cash 25%, take profit 25%">max weight 20%·stop loss 8%·cash 25%·take profit 25%</button>
+            <button class="example-chip" type="button" data-example="RSI 25 이하, MFI 10 이하, 현금 30% 이상, 2차 매수는 분할로">RSI 25·MFI 10·현금 30%·메모 예시</button>
+          </div>
+          <div class="prompt-msg" id="rulePromptMsg" aria-live="polite"></div>
+        </section>
+
         <div class="chips-scroll" id="accountChips" role="tablist" aria-label="계좌 필터"></div>
 
         <div class="grid-two">
@@ -793,6 +1149,8 @@
                   <span>% 하락</span>
                 </label>
               </div>
+              <div class="rules-chips hidden" id="ruleChips"></div>
+              <div class="rules-status" id="rulesStatus"></div>
             </div>
           </section>
 
@@ -872,12 +1230,80 @@
             </div>
           </div>
 
-          <div class="ind-row" id="indRow">
-            <button class="ind-chip active" data-ind="bb" type="button"><span class="ind-dot" style="background:var(--bb-line)"></span>볼밴(20,2)</button>
-            <button class="ind-chip active" data-ind="env" type="button"><span class="ind-dot" style="background:var(--env-line)"></span>엔벨(±10%)</button>
-            <button class="ind-chip active" data-ind="sma" type="button"><span class="ind-dot" style="background:var(--sma-line)"></span>20선</button>
-            <button class="ind-chip active" data-ind="vol" type="button"><span class="ind-dot" style="background:#9AA0A8"></span>거래량</button>
-            <button class="ind-chip active" data-ind="osc" type="button"><span class="ind-dot" style="background:var(--rsi-line)"></span>RSI·MFI</button>
+          <div class="ind-wrap">
+            <div class="ind-row" id="indRow">
+              <button class="ind-chip active" data-ind="bb" type="button"><span class="ind-dot" style="background:var(--bb-line)"></span><span class="ind-lbl" data-lbl="bb">볼밴(20,2)</span></button>
+              <button class="ind-chip active" data-ind="env" type="button"><span class="ind-dot" style="background:var(--env-line)"></span><span class="ind-lbl" data-lbl="env">엔벨(±10%)</span></button>
+              <button class="ind-chip active" data-ind="sma" type="button"><span class="ind-dot" style="background:var(--sma-line)"></span><span class="ind-lbl" data-lbl="sma">SMA 20</span></button>
+              <button class="ind-chip active" data-ind="vol" type="button"><span class="ind-dot" style="background:#9AA0A8"></span><span class="ind-lbl" data-lbl="vol">거래량</span></button>
+              <button class="ind-chip active" data-ind="osc" type="button"><span class="ind-dot" style="background:var(--rsi-line)"></span><span class="ind-lbl" data-lbl="osc">RSI(14)·MFI(14)</span></button>
+            </div>
+            <button class="ind-gear-btn" id="indGearBtn" type="button" aria-expanded="false" aria-controls="indDrawer">⚙ 커스텀</button>
+          </div>
+
+          <div class="ind-drawer hidden" id="indDrawer" aria-label="커스텀 지표 설정">
+            <div class="drawer-head">
+              <span class="drawer-title">커스텀 지표 설정</span>
+              <button class="drawer-reset" id="indResetBtn" type="button">기본값 복원</button>
+            </div>
+            <div class="drawer-grid">
+              <div class="cfg-group">
+                <div class="cfg-title"><span class="ind-dot" style="background:var(--bb-line)"></span>볼린저밴드</div>
+                <div class="cfg-fields">
+                  <label class="cfg-field">기간 <input class="cfg-input" id="cfgBbPeriod" type="number" min="2" max="200" step="1" inputmode="numeric" /></label>
+                  <label class="cfg-field">승수 <input class="cfg-input" id="cfgBbMult" type="number" min="0.5" max="5" step="0.1" inputmode="decimal" /></label>
+                </div>
+              </div>
+              <div class="cfg-group">
+                <div class="cfg-title"><span class="ind-dot" style="background:var(--env-line)"></span>엔벨로프</div>
+                <div class="cfg-fields">
+                  <label class="cfg-field">기간 <input class="cfg-input" id="cfgEnvPeriod" type="number" min="2" max="200" step="1" inputmode="numeric" /></label>
+                  <label class="cfg-field">폭 ± <input class="cfg-input" id="cfgEnvPct" type="number" min="0.5" max="50" step="0.5" inputmode="decimal" />%</label>
+                </div>
+              </div>
+              <div class="cfg-group cfg-wide">
+                <div class="cfg-title">이동평균선 <span class="cfg-sub">(SMA·EMA 자유롭게 추가·삭제)</span></div>
+                <div class="ma-chips" id="maChips"></div>
+                <div class="ma-add-row">
+                  <select class="cfg-select" id="maAddType" aria-label="이동평균 종류">
+                    <option value="SMA">SMA</option>
+                    <option value="EMA">EMA</option>
+                  </select>
+                  <input class="cfg-input" id="maAddPeriod" type="number" min="2" max="250" step="1" placeholder="기간" inputmode="numeric" aria-label="이동평균 기간" />
+                  <button class="cfg-btn" id="maAddBtn" type="button">+ 추가</button>
+                </div>
+                <div class="ma-quick-row" id="maQuickRow">
+                  <button class="mini-pill" type="button" data-ma-quick="SMA:5">SMA 5</button>
+                  <button class="mini-pill" type="button" data-ma-quick="SMA:60">SMA 60</button>
+                  <button class="mini-pill" type="button" data-ma-quick="EMA:12">EMA 12</button>
+                  <button class="mini-pill" type="button" data-ma-quick="EMA:26">EMA 26</button>
+                </div>
+              </div>
+              <div class="cfg-group">
+                <div class="cfg-title"><span class="ind-dot" style="background:var(--rsi-line)"></span>RSI</div>
+                <div class="cfg-fields">
+                  <label class="cfg-field">기간 <input class="cfg-input" id="cfgRsiPeriod" type="number" min="2" max="100" step="1" inputmode="numeric" /></label>
+                  <label class="cfg-field">과매도 <input class="cfg-input" id="cfgRsiOversold" type="number" min="1" max="50" step="1" inputmode="numeric" /></label>
+                  <label class="cfg-field">과매수 <input class="cfg-input" id="cfgRsiOverbought" type="number" min="50" max="99" step="1" inputmode="numeric" /></label>
+                </div>
+              </div>
+              <div class="cfg-group">
+                <div class="cfg-title"><span class="ind-dot" style="background:var(--mfi-line)"></span>MFI</div>
+                <div class="cfg-fields">
+                  <label class="cfg-field">기간 <input class="cfg-input" id="cfgMfiPeriod" type="number" min="2" max="100" step="1" inputmode="numeric" /></label>
+                  <label class="cfg-field">하단선 <input class="cfg-input" id="cfgMfiLower" type="number" min="1" max="50" step="1" inputmode="numeric" /></label>
+                </div>
+              </div>
+              <div class="cfg-group cfg-wide">
+                <div class="cfg-title"><span class="ind-dot" style="background:var(--purple)"></span>이 종목 가격선 <span class="cfg-sub" id="cfgLineStock"></span></div>
+                <div class="line-chips" id="customLineChips"></div>
+                <div class="line-add-row">
+                  <input class="cfg-input cfg-input-wide" id="lineLabelInput" type="text" maxlength="14" placeholder="라벨 (예: 목표가)" aria-label="가격선 라벨" />
+                  <input class="cfg-input" id="linePriceInput" type="number" step="any" placeholder="가격" inputmode="decimal" aria-label="가격선 가격" />
+                  <button class="cfg-btn" id="lineAddBtn" type="button">+ 추가</button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="ohlc-bar" id="ohlcBar">차트를 탭하거나 드래그하면 날짜별 시가·고가·저가·종가와 지표가 표시돼요.</div>
@@ -905,8 +1331,24 @@
     let sortMode = sessionStorage.getItem("pf_sort") || "val";
     let openId = null;
 
-    let maxWeightRule = Number(localStorage.getItem("rule_max_weight") || 15);
-    let stopLossRule = Number(localStorage.getItem("rule_stop_loss") || 7);
+    const RULE_DEFAULT_MAX_WEIGHT = 15;
+    const RULE_DEFAULT_STOP_LOSS = 7;
+    const RULE_KINDS = ["max_weight", "stop_loss", "min_cash", "take_profit", "rsi_buy", "mfi_buy", "memo"];
+    const readOptNum = (key) => {
+      const raw = localStorage.getItem(key);
+      if (raw == null || raw === "") return null;
+      const n = Number(raw);
+      return isFinite(n) ? n : null;
+    };
+    let maxWeightRule = Number(localStorage.getItem("rule_max_weight") || RULE_DEFAULT_MAX_WEIGHT);
+    if (!isFinite(maxWeightRule)) maxWeightRule = RULE_DEFAULT_MAX_WEIGHT;
+    let stopLossRule = Number(localStorage.getItem("rule_stop_loss") || RULE_DEFAULT_STOP_LOSS);
+    if (!isFinite(stopLossRule)) stopLossRule = RULE_DEFAULT_STOP_LOSS;
+    let minCashRule = readOptNum("rule_min_cash");
+    let takeProfitRule = readOptNum("rule_take_profit");
+    let rsiBuyRule = readOptNum("rule_rsi_buy");
+    let mfiBuyRule = readOptNum("rule_mfi_buy");
+    let customRules = loadCustomRules();
 
     // Chart state
     let chartTarget = {
@@ -928,12 +1370,301 @@
       osc: localStorage.getItem("ind_osc") !== "0",
     };
 
+    // Custom chart indicator config (recomputed client-side from chartData.bars)
+    const CHART_CFG_KEY = "chart_cfg_v1";
+    const CHART_LINES_KEY = "chart_lines_v1";
+    const MA_COLORS = ["var(--sma-line)", "#2E90FA", "#F04438", "#12B76A", "#7A5AF8", "#F79009", "#0E9384"];
+    const CHART_CFG_DEFAULTS = {
+      bbPeriod: 20, bbMult: 2,
+      envPeriod: 20, envPct: 10,
+      mas: [{ type: "SMA", period: 20 }],
+      rsiPeriod: 14, rsiOversold: 30, rsiOverbought: 70,
+      mfiPeriod: 14, mfiLower: 10,
+    };
+    let chartCfg = loadChartCfg();
+    let chartMyLines = loadChartMyLines();
+    let chartCalc = null;
+    let indDrawerOpen = false;
+
     const fmtKRW = (n) => Math.round(n).toLocaleString("ko-KR");
     const fmtUSD = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const fmtPrice = (n, market) => market === "US" ? fmtUSD(n) : fmtKRW(n) + "원";
     const fmtPriceShort = (n, market) => market === "US" ? Number(n).toFixed(n >= 100 ? 1 : 2) : Math.round(n).toLocaleString("ko-KR");
     const fmtPct = (n) => (n > 0 ? "+" : "") + Number(n).toFixed(2) + "%";
     const fmtQty = (q) => Number.isInteger(q) ? q.toLocaleString("ko-KR") : Number(q.toFixed(4)).toString();
+
+    // ===== PROMPT RULES ENGINE =====
+    function escapeHtml(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function clampNum(v, lo, hi, fallback) {
+      const n = Number(v);
+      if (!isFinite(n)) return fallback;
+      return Math.max(lo, Math.min(hi, n));
+    }
+    function newRuleId() {
+      return "r" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+    }
+    function loadCustomRules() {
+      let arr;
+      try { arr = JSON.parse(localStorage.getItem("custom_rules_v1") || "[]"); } catch (_) { arr = []; }
+      if (!Array.isArray(arr)) return [];
+      const out = [];
+      for (const r of arr) {
+        if (!r || !RULE_KINDS.includes(r.kind)) continue;
+        if (r.kind === "memo") {
+          const raw = String(r.raw || "").trim();
+          if (raw) out.push({ id: r.id || newRuleId(), kind: "memo", value: null, raw });
+        } else {
+          const v = Number(r.value);
+          if (isFinite(v)) out.push({ id: r.id || newRuleId(), kind: r.kind, value: v, raw: String(r.raw || "") });
+        }
+      }
+      return out;
+    }
+    function saveCustomRules() {
+      localStorage.setItem("custom_rules_v1", JSON.stringify(customRules));
+    }
+    function writeRuleStorage() {
+      localStorage.setItem("rule_max_weight", String(maxWeightRule));
+      localStorage.setItem("rule_stop_loss", String(stopLossRule));
+      localStorage.setItem("rule_min_cash", minCashRule == null ? "" : String(minCashRule));
+      localStorage.setItem("rule_take_profit", takeProfitRule == null ? "" : String(takeProfitRule));
+      localStorage.setItem("rule_rsi_buy", rsiBuyRule == null ? "" : String(rsiBuyRule));
+      localStorage.setItem("rule_mfi_buy", mfiBuyRule == null ? "" : String(mfiBuyRule));
+    }
+    function limitForKind(kind) {
+      switch (kind) {
+        case "max_weight": return [1, 100, true];
+        case "stop_loss": return [1, 90, true];
+        case "min_cash": return [0, 100, false];
+        case "take_profit": return [1, 1000, false];
+        case "rsi_buy": return [1, 100, false];
+        case "mfi_buy": return [1, 100, false];
+        default: return null;
+      }
+    }
+    function setRuleState(kind, value) {
+      const lim = limitForKind(kind);
+      if (!lim) return;
+      if (value == null || !isFinite(Number(value))) {
+        if (kind === "max_weight") maxWeightRule = RULE_DEFAULT_MAX_WEIGHT;
+        else if (kind === "stop_loss") stopLossRule = RULE_DEFAULT_STOP_LOSS;
+        else if (kind === "min_cash") minCashRule = null;
+        else if (kind === "take_profit") takeProfitRule = null;
+        else if (kind === "rsi_buy") rsiBuyRule = null;
+        else if (kind === "mfi_buy") mfiBuyRule = null;
+      } else {
+        const n = clampNum(value, lim[0], lim[1], lim[0]);
+        const v = lim[2] ? Math.round(n) : Math.round(n * 100) / 100;
+        if (kind === "max_weight") maxWeightRule = v;
+        else if (kind === "stop_loss") stopLossRule = v;
+        else if (kind === "min_cash") minCashRule = v;
+        else if (kind === "take_profit") takeProfitRule = v;
+        else if (kind === "rsi_buy") rsiBuyRule = v;
+        else if (kind === "mfi_buy") mfiBuyRule = v;
+      }
+      writeRuleStorage();
+      const mwEl = document.getElementById("ruleMaxWeight");
+      const slEl = document.getElementById("ruleStopLoss");
+      if (mwEl) mwEl.value = maxWeightRule;
+      if (slEl) slEl.value = stopLossRule;
+    }
+    function syncRuleStateFromCustomRules() {
+      for (const r of customRules) {
+        if (r.kind === "memo") continue;
+        if (!limitForKind(r.kind)) continue;
+        setRuleState(r.kind, r.value);
+      }
+      // custom_rules_v1에 없는 항목은 rule_* 키값을 그대로 반영
+      const has = (kind) => customRules.some(x => x.kind === kind);
+      if (!has("max_weight")) maxWeightRule = clampNum(maxWeightRule, 1, 100, RULE_DEFAULT_MAX_WEIGHT);
+      if (!has("stop_loss")) stopLossRule = clampNum(stopLossRule, 1, 90, RULE_DEFAULT_STOP_LOSS);
+      if (!has("min_cash")) minCashRule = readOptNum("rule_min_cash");
+      if (!has("take_profit")) takeProfitRule = readOptNum("rule_take_profit");
+      if (!has("rsi_buy")) rsiBuyRule = readOptNum("rule_rsi_buy");
+      if (!has("mfi_buy")) mfiBuyRule = readOptNum("rule_mfi_buy");
+      writeRuleStorage();
+    }
+    function parseRulePrompt(text) {
+      const rules = [];
+      const clauses = String(text || "")
+        .replace(/[\n\r]+/g, ",")
+        .split(/[,，;；·•]+|\s+\/\s+|\s+(?:그리고|및)\s+/)
+        .map(s => s.replace(/\s+/g, " ").trim())
+        .filter(Boolean);
+      const fillerOnly = /^(?:이상|이하|미만|초과|관심|목표|기준|유지|정도|내외|이내|선|일때|일 때|때|은|는|이|가|을|를|로|으로|%|퍼센트|프로|\s)+$/;
+      const numRe = "([+-]?\\d+(?:\\.\\d+)?)\\s*(?:%|퍼센트|프로)?";
+      const gap = "(?:(?:은|는|이|가|을|를|도|만|반드시|꼭|절대|기준|[:=])\\s*){0,4}";
+      const patterns = [
+        { kind: "take_profit", re: new RegExp("(?:익절|목표\\s*수익률|목표\\s*수익|수익\\s*실현|프로핏\\s*테이크|take\\s*-?\\s*profit)\\s*(?:선|가|률|율|기준)?\\s*" + gap + numRe, "i") },
+        { kind: "stop_loss", re: new RegExp("(?:손절(?:선|가|폭|률|율|기준|라인)?|stop\\s*-?\\s*loss)\\s*[:=]?\\s*" + gap + numRe, "i") },
+        { kind: "min_cash", re: new RegExp("(?:현금|CMA|예수금|cash)\\s*(?:비중|비율|잔고|자산|보유)?\\s*" + gap + numRe, "i") },
+        { kind: "max_weight", re: new RegExp("(?:종목당|종목\\s*비중|최대\\s*비중|비중|max(?:imum)?\\s*weight|weight)\\s*(?:비중|최대|상한|한도|cap|limit)?\\s*" + gap + numRe, "i") },
+      ];
+      const rsiRe = new RegExp("RSI\\s*(?:[≤<]=?|이하|미만|아래)?\\s*[:=]?\\s*" + gap + numRe, "i");
+      const mfiRe = new RegExp("MFI\\s*(?:[≤<]=?|이하|미만|아래)?\\s*[:=]?\\s*" + gap + numRe, "i");
+      const highSideRe = /(이상|최소|>=|≥|\bmin\b|\bat least\b)/i;
+
+      const push = (kind, value, raw) => rules.push({ id: newRuleId(), kind, value, raw });
+      for (const clause of clauses) {
+        if (fillerOnly.test(clause)) continue;
+        let rest = clause;
+        let numeric = false;
+
+        const rsiM = rest.match(rsiRe);
+        if (rsiM) {
+          const v = clampNum(Math.abs(Number(rsiM[1])), 1, 100, null);
+          if (v != null) { push("rsi_buy", v, clause); numeric = true; rest = rest.replace(rsiM[0], " "); }
+        }
+        const mfiM = rest.match(mfiRe);
+        if (mfiM) {
+          const v = clampNum(Math.abs(Number(mfiM[1])), 1, 100, null);
+          if (v != null) { push("mfi_buy", v, clause); numeric = true; rest = rest.replace(mfiM[0], " "); }
+        }
+        for (const p of patterns) {
+          const m = rest.match(p.re);
+          if (!m) continue;
+          const rawVal = Number(m[1]);
+          if (!isFinite(rawVal)) continue;
+          const lim = limitForKind(p.kind);
+          if (!lim) continue;
+          if (p.kind === "max_weight" && highSideRe.test(rest)) continue; // 최소 비중 표현은 상한이 아니므로 메모로
+          const v = clampNum(Math.abs(rawVal), lim[0], lim[1], null);
+          if (v == null) continue;
+          push(p.kind, lim[2] ? Math.round(v) : Math.round(v * 100) / 100, clause);
+          numeric = true;
+          rest = rest.replace(m[0], " ");
+        }
+        if (!numeric) push("memo", null, clause);
+      }
+      return rules;
+    }
+    function ruleChipLabel(r) {
+      switch (r.kind) {
+        case "max_weight": return `종목당 비중 ≤ ${r.value}%`;
+        case "stop_loss": return `손절 -${r.value}%`;
+        case "min_cash": return `현금·CMA ≥ ${r.value}%`;
+        case "take_profit": return `익절 +${r.value}%`;
+        case "rsi_buy": return `RSI ≤ ${r.value}`;
+        case "mfi_buy": return `MFI < ${r.value}`;
+        default: return `메모 · ${r.raw}`;
+      }
+    }
+    function renderRuleChips() {
+      const el = document.getElementById("ruleChips");
+      if (!el) return;
+      if (!customRules.length) {
+        el.innerHTML = "";
+        el.classList.add("hidden");
+        return;
+      }
+      el.classList.remove("hidden");
+      el.innerHTML = customRules.map(r => {
+        const lbl = ruleChipLabel(r);
+        return `<span class="rule-chip ${r.kind === "memo" ? "memo" : ""}"><span class="rule-chip-txt">${escapeHtml(lbl)}</span><button class="rule-chip-x" type="button" data-rule-remove="${escapeHtml(r.id)}" aria-label="${escapeHtml(lbl)} 규칙 삭제">×</button></span>`;
+      }).join("");
+    }
+    function upsertRuleFromInput(kind, value) {
+      const idx = customRules.findIndex(x => x.kind === kind);
+      if (idx >= 0) customRules[idx].value = value;
+      else customRules.push({ id: newRuleId(), kind, value, raw: "" });
+      saveCustomRules();
+      writeRuleStorage();
+      renderRuleChips();
+    }
+    function removeRuleById(id) {
+      const idx = customRules.findIndex(r => r.id === id);
+      if (idx < 0) return;
+      const r = customRules[idx];
+      customRules.splice(idx, 1);
+      if (r.kind !== "memo") setRuleState(r.kind, null);
+      saveCustomRules();
+      render();
+      renderRuleChips();
+    }
+    function applyRulePrompt(text) {
+      const msgEl = document.getElementById("rulePromptMsg");
+      const input = document.getElementById("rulePromptInput");
+      const src = String(text == null ? input.value : text).trim();
+      if (!src) {
+        msgEl.textContent = "예시처럼 규칙을 입력해 주세요. (예: 손절 -10%, 현금 30% 이상)";
+        msgEl.className = "prompt-msg warn";
+        return;
+      }
+      const parsed = parseRulePrompt(src);
+      if (!parsed.length) {
+        msgEl.textContent = "규칙을 해석하지 못했어요. 예: 비중 20%, 손절 -10%";
+        msgEl.className = "prompt-msg warn";
+        return;
+      }
+      let memos = 0;
+      const numCount = parsed.filter(r => r.kind !== "memo").length;
+      for (const r of parsed) {
+        if (r.kind === "memo") {
+          memos++;
+          if (!customRules.some(x => x.kind === "memo" && x.raw === r.raw)) customRules.push(r);
+          continue;
+        }
+        const idx = customRules.findIndex(x => x.kind === r.kind);
+        if (idx >= 0) { customRules[idx].value = r.value; customRules[idx].raw = r.raw; }
+        else customRules.push(r);
+        setRuleState(r.kind, r.value);
+      }
+      saveCustomRules();
+      input.value = "";
+      msgEl.className = "prompt-msg";
+      msgEl.textContent = "적용됨 · " + `숫자 규칙 ${numCount}개` + (memos ? ` + 메모 ${memos}개` : "");
+      render();
+      renderRuleChips();
+    }
+    function renderRulesStatus(totalVal, cmaSum, nonCash) {
+      const el = document.getElementById("rulesStatus");
+      if (!el) return;
+      const items = [];
+      const overCount = nonCash.filter(it => totalVal > 0 && (it.val_krw / totalVal * 100) > maxWeightRule).length;
+      const stopCount = nonCash.filter(it => it.pct <= -stopLossRule).length;
+      items.push({ cls: overCount > 0 ? "warn" : "ok", html: `비중 초과 <b>${overCount}건</b> <span class="status-sub">· 기준 ${maxWeightRule}%</span>` });
+      items.push({ cls: stopCount > 0 ? "warn" : "ok", html: `손절 점검 <b>${stopCount}건</b> <span class="status-sub">· 기준 -${stopLossRule}%</span>` });
+      if (minCashRule != null) {
+        const cashW = totalVal > 0 ? (cmaSum / totalVal * 100) : 0;
+        if (cashW >= minCashRule) items.push({ cls: "ok", html: `현금 비중 <b>${cashW.toFixed(1)}%</b> (목표 ${minCashRule}% 이상 충족)` });
+        else items.push({ cls: "warn", html: `현금 비중 <b>${cashW.toFixed(1)}%</b> (목표 ${minCashRule}% 이상 · ${(minCashRule - cashW).toFixed(1)}%p 부족)` });
+      }
+      if (takeProfitRule != null) {
+        const hit = nonCash.filter(it => it.pct >= takeProfitRule).length;
+        items.push({ cls: hit > 0 ? "info" : "ok", html: `익절 점검 <b>${hit}건</b> <span class="status-sub">· 기준 +${takeProfitRule}%</span>` });
+      }
+      const bandOf = (code) => (prices.us && prices.us[code] && prices.us[code].band) ? prices.us[code].band : null;
+      if (rsiBuyRule != null) {
+        let withData = 0, hit = 0;
+        for (const it of nonCash) {
+          if (it.market !== "US") continue;
+          const band = bandOf(it.code);
+          if (!band || band.rsi240 == null) continue;
+          withData++;
+          if (band.rsi240 <= rsiBuyRule) hit++;
+        }
+        items.push({ cls: hit > 0 ? "info" : (withData ? "ok" : "na"), html: withData ? `미국 RSI ≤ ${rsiBuyRule} · 해당 <b>${hit}종목</b>` : `미국 RSI ≤ ${rsiBuyRule} · <span class="status-sub">240분봉 데이터 없음</span>` });
+      }
+      if (mfiBuyRule != null) {
+        let withData = 0, hit = 0;
+        for (const it of nonCash) {
+          if (it.market !== "US") continue;
+          const band = bandOf(it.code);
+          if (!band || band.mfi240 == null) continue;
+          withData++;
+          if (band.mfi240 < mfiBuyRule) hit++;
+        }
+        items.push({ cls: hit > 0 ? "info" : (withData ? "ok" : "na"), html: withData ? `미국 MFI < ${mfiBuyRule} · 해당 <b>${hit}종목</b>` : `미국 MFI < ${mfiBuyRule} · <span class="status-sub">240분봉 데이터 없음</span>` });
+      }
+      el.innerHTML = items.map(it => `<div class="rules-status-item"><span class="status-dot ${it.cls}"></span><span>${it.html}</span></div>`).join("");
+    }
 
     function getAccountLabel(id) {
       const a = accounts.find(x => x.id === id);
@@ -1073,6 +1804,8 @@
         if (sortMode === "pct_asc") return a.pct - b.pct;
         return b.val_krw - a.val_krw;
       });
+
+      renderRulesStatus(totalVal, cmaSum, displayItems.filter(it => !isCashMarket(it.market)));
 
       const byWeight = [...displayItems].sort((a, b) => b.val_krw - a.val_krw).slice(0, 8);
       document.getElementById("weightList").innerHTML = byWeight.map(it => {
@@ -1235,6 +1968,7 @@
         const d = await res.json();
         if (!res.ok || d.error) {
           chartData = null;
+          chartCalc = null;
           overlay.textContent = d.error || "차트를 불러오지 못했어요.";
           document.getElementById("cPrice").textContent = "-";
           document.getElementById("cPct").textContent = "-";
@@ -1246,12 +1980,15 @@
           chartOffset = 0;
           chartCrossIdx = null;
           overlay.classList.add("hidden");
+          recomputeChart();
           updateChartHeader();
           renderQuickChips();
+          renderIndDrawer();
           drawChart();
         }
       } catch (e) {
         chartData = null;
+        chartCalc = null;
         overlay.textContent = "네트워크 오류가 났어요. 다시 시도해 주세요.";
       }
       chartLoading = false;
@@ -1269,24 +2006,25 @@
       pEl.className = "chart-pct " + (d.pct > 0 ? "up" : (d.pct < 0 ? "down" : "flat"));
       document.getElementById("cMeta").textContent = `${d.source} · ${d.updated_at} 기준 · 총 ${d.bars.length}봉`;
 
+      if (!chartCalc) recomputeChart();
+      const c = chartCalc;
       const last = d.bars.length - 1;
       const b = d.bars[last];
-      const sma = d.ind.sma20[last];
-      const bbL = d.ind.bb_low[last];
-      const bbU = d.ind.bb_up[last];
-      const envL = d.ind.env_low[last];
-      const envU = d.ind.env_up[last];
-      const rsi = d.ind.rsi14[last];
-      const mfi = d.ind.mfi14[last];
+      const bbL = c ? c.bbLow[last] : null;
+      const bbU = c ? c.bbUp[last] : null;
+      const envL = c ? c.envLow[last] : null;
+      const envU = c ? c.envUp[last] : null;
+      const rsi = c ? c.rsi[last] : null;
+      const mfi = c ? c.mfi[last] : null;
 
       let sig = "";
       let sigCls = "tag";
       if (bbL != null && envL != null) {
         const touchLow = b.c <= bbL || b.l <= bbL || b.c <= envL || b.l <= envL;
         const touchUp = b.c >= bbU || b.h >= bbU || b.c >= envU || b.h >= envU;
-        if (touchLow && rsi != null && rsi <= 30 && mfi != null && mfi < 10) {
+        if (touchLow && rsi != null && rsi <= chartCfg.rsiOversold && mfi != null && mfi < chartCfg.mfiLower) {
           sig = "2차 강력 매수권"; sigCls = "tag good";
-        } else if (touchLow && rsi != null && rsi <= 30) {
+        } else if (touchLow && rsi != null && rsi <= chartCfg.rsiOversold) {
           sig = "1차 하단 관심"; sigCls = "tag stop";
         } else if (touchLow) {
           sig = "하단 터치 · RSI 확인"; sigCls = "tag warn";
@@ -1303,21 +2041,25 @@
         sigEl.classList.add("hidden");
       }
 
+      const maCells = (c ? c.mas : []).map(m => {
+        const v = m.values[last];
+        return v != null ? `${m.type}${m.period} ${fmtPriceShort(v, d.market)}` : null;
+      }).filter(Boolean);
       document.getElementById("bandGrid").innerHTML = `
         <div class="band-cell">
-          <div class="band-lbl">볼밴(20,2) 하단 · 상단</div>
+          <div class="band-lbl">볼밴(${chartCfg.bbPeriod},${chartCfg.bbMult}) 하단 · 상단</div>
           <div class="band-val">${bbL != null ? fmtPriceShort(bbL, d.market) + " ~ " + fmtPriceShort(bbU, d.market) : "-"}</div>
         </div>
         <div class="band-cell">
-          <div class="band-lbl">엔벨(±10%) 하단 · 상단</div>
+          <div class="band-lbl">엔벨(±${chartCfg.envPct}%) 하단 · 상단</div>
           <div class="band-val">${envL != null ? fmtPriceShort(envL, d.market) + " ~ " + fmtPriceShort(envU, d.market) : "-"}</div>
         </div>
         <div class="band-cell">
-          <div class="band-lbl">20선 (중심선)</div>
-          <div class="band-val">${sma != null ? fmtPrice(sma, d.market) : "-"}</div>
+          <div class="band-lbl">이동평균</div>
+          <div class="band-val">${maCells.length ? maCells.join(" · ") : "-"}</div>
         </div>
         <div class="band-cell">
-          <div class="band-lbl">RSI(14) · MFI(14)</div>
+          <div class="band-lbl">RSI(${chartCfg.rsiPeriod}) · MFI(${chartCfg.mfiPeriod})</div>
           <div class="band-val">${rsi != null ? rsi.toFixed(1) : "-"} · ${mfi != null ? mfi.toFixed(1) : "-"}</div>
         </div>
       `;
@@ -1327,22 +2069,27 @@
 
     function updateOhlcBar(idx) {
       if (!chartData || idx == null || idx < 0 || idx >= chartData.bars.length) return;
+      if (!chartCalc) recomputeChart();
+      const c = chartCalc;
       const b = chartData.bars[idx];
       const m = chartData.market;
-      const sma = chartData.ind.sma20[idx];
-      const bbL = chartData.ind.bb_low[idx];
-      const bbU = chartData.ind.bb_up[idx];
-      const rsi = chartData.ind.rsi14[idx];
-      const mfi = chartData.ind.mfi14[idx];
+      const bbL = c ? c.bbLow[idx] : null;
+      const bbU = c ? c.bbUp[idx] : null;
+      const rsi = c ? c.rsi[idx] : null;
+      const mfi = c ? c.mfi[idx] : null;
       const isUp = b.c >= b.o;
       const cls = isUp ? "up" : "down";
+      const maSpans = (c ? c.mas : []).map(ma => {
+        const v = ma.values[idx];
+        return v != null ? `<span>${ma.type}${ma.period} <b>${fmtPriceShort(v, m)}</b></span>` : "";
+      }).join("");
       document.getElementById("ohlcBar").innerHTML = `
         <span><b>${b.t}</b></span>
         <span>시 <b>${fmtPriceShort(b.o, m)}</b></span>
         <span>고 <b class="up">${fmtPriceShort(b.h, m)}</b></span>
         <span>저 <b class="down">${fmtPriceShort(b.l, m)}</b></span>
         <span>종 <b class="${cls}">${fmtPriceShort(b.c, m)}</b></span>
-        ${sma != null ? `<span>20선 <b>${fmtPriceShort(sma, m)}</b></span>` : ""}
+        ${maSpans}
         ${bbL != null ? `<span>BB <b>${fmtPriceShort(bbL, m)}~${fmtPriceShort(bbU, m)}</b></span>` : ""}
         ${rsi != null ? `<span>RSI <b>${rsi.toFixed(1)}</b></span>` : ""}
         ${mfi != null ? `<span>MFI <b>${mfi.toFixed(1)}</b></span>` : ""}
@@ -1353,9 +2100,324 @@
       return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     }
 
+    // ===== CUSTOM INDICATOR ENGINE (client-side, no backend needed) =====
+    function loadChartCfg() {
+      let raw = null;
+      try { raw = JSON.parse(localStorage.getItem(CHART_CFG_KEY) || "null"); } catch (_) { raw = null; }
+      return normalizeChartCfg(raw);
+    }
+    function saveChartCfg() {
+      localStorage.setItem(CHART_CFG_KEY, JSON.stringify(chartCfg));
+    }
+    function normalizeChartCfg(raw) {
+      const d = CHART_CFG_DEFAULTS;
+      const c = (raw && typeof raw === "object") ? raw : {};
+      let mas;
+      if (Array.isArray(c.mas)) {
+        mas = [];
+        const seen = new Set();
+        for (const m of c.mas) {
+          if (!m || mas.length >= 8) continue;
+          const type = String(m.type || "SMA").toUpperCase() === "EMA" ? "EMA" : "SMA";
+          const period = Math.round(clampNum(m.period, 2, 250, 20));
+          const k = type + period;
+          if (seen.has(k)) continue;
+          seen.add(k);
+          const color = (typeof m.color === "string" && m.color) ? m.color : MA_COLORS[mas.length % MA_COLORS.length];
+          mas.push({ type, period, color });
+        }
+      } else {
+        mas = d.mas.map((m, i) => ({ type: m.type, period: m.period, color: MA_COLORS[i % MA_COLORS.length] }));
+      }
+      return {
+        bbPeriod: Math.round(clampNum(c.bbPeriod, 2, 200, d.bbPeriod)),
+        bbMult: Math.round(clampNum(c.bbMult, 0.5, 5, d.bbMult) * 100) / 100,
+        envPeriod: Math.round(clampNum(c.envPeriod, 2, 200, d.envPeriod)),
+        envPct: Math.round(clampNum(c.envPct, 0.5, 50, d.envPct) * 100) / 100,
+        mas,
+        rsiPeriod: Math.round(clampNum(c.rsiPeriod, 2, 100, d.rsiPeriod)),
+        rsiOversold: Math.round(clampNum(c.rsiOversold, 1, 50, d.rsiOversold)),
+        rsiOverbought: Math.round(clampNum(c.rsiOverbought, 50, 99, d.rsiOverbought)),
+        mfiPeriod: Math.round(clampNum(c.mfiPeriod, 2, 100, d.mfiPeriod)),
+        mfiLower: Math.round(clampNum(c.mfiLower, 1, 50, d.mfiLower)),
+      };
+    }
+    function loadChartMyLines() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CHART_LINES_KEY) || "{}");
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+        const out = {};
+        for (const k of Object.keys(raw)) {
+          const arr = Array.isArray(raw[k]) ? raw[k] : [];
+          const clean = [];
+          for (const ln of arr) {
+            if (!ln) continue;
+            const price = Number(ln.price);
+            const label = String(ln.label || "").trim().slice(0, 20) || "가격선";
+            if (isFinite(price) && price > 0) clean.push({ label, price });
+          }
+          if (clean.length) out[k] = clean;
+        }
+        return out;
+      } catch (_) { return {}; }
+    }
+    function saveChartMyLines() {
+      localStorage.setItem(CHART_LINES_KEY, JSON.stringify(chartMyLines));
+    }
+    function resolveColor(c) {
+      const s = String(c == null ? "" : c).trim();
+      const m = /^var\((--[^)]+)\)$/.exec(s);
+      if (m) return getCss(m[1]) || getCss("--sma-line");
+      return s || getCss("--sma-line");
+    }
+    function computeSMA(values, period) {
+      const n = values.length;
+      const out = new Array(n).fill(null);
+      const p = Math.max(1, Math.round(period));
+      if (n < p) return out;
+      let sum = 0;
+      for (let i = 0; i < n; i++) {
+        sum += values[i];
+        if (i >= p) sum -= values[i - p];
+        if (i >= p - 1) out[i] = sum / p;
+      }
+      return out;
+    }
+    function computeEMA(values, period) {
+      const n = values.length;
+      const out = new Array(n).fill(null);
+      const p = Math.max(1, Math.round(period));
+      if (n < p) return out;
+      let sum = 0;
+      for (let i = 0; i < p; i++) sum += values[i];
+      out[p - 1] = sum / p;
+      const k = 2 / (p + 1);
+      for (let i = p; i < n; i++) out[i] = values[i] * k + out[i - 1] * (1 - k);
+      return out;
+    }
+    function computeBollinger(closes, period, mult) {
+      const n = closes.length;
+      const mid = new Array(n).fill(null);
+      const up = new Array(n).fill(null);
+      const low = new Array(n).fill(null);
+      const p = Math.max(1, Math.round(period));
+      for (let i = p - 1; i < n; i++) {
+        let sum = 0;
+        for (let j = i - p + 1; j <= i; j++) sum += closes[j];
+        const m = sum / p;
+        let v = 0;
+        for (let j = i - p + 1; j <= i; j++) { const d = closes[j] - m; v += d * d; }
+        const sd = Math.sqrt(v / p);
+        mid[i] = m;
+        up[i] = m + mult * sd;
+        low[i] = m - mult * sd;
+      }
+      return { mid, up, low };
+    }
+    function computeEnvelope(closes, period, pct) {
+      const n = closes.length;
+      const up = new Array(n).fill(null);
+      const low = new Array(n).fill(null);
+      const p = Math.max(1, Math.round(period));
+      const k = pct / 100;
+      for (let i = p - 1; i < n; i++) {
+        let sum = 0;
+        for (let j = i - p + 1; j <= i; j++) sum += closes[j];
+        const m = sum / p;
+        up[i] = m * (1 + k);
+        low[i] = m * (1 - k);
+      }
+      return { up, low };
+    }
+    function computeRSI(closes, period) {
+      const n = closes.length;
+      const out = new Array(n).fill(null);
+      const p = Math.max(1, Math.round(period));
+      if (n < p + 1) return out;
+      let gainSum = 0, lossSum = 0;
+      for (let i = 1; i <= p; i++) {
+        const diff = closes[i] - closes[i - 1];
+        if (diff > 0) gainSum += diff; else lossSum += -diff;
+      }
+      let avgG = gainSum / p, avgL = lossSum / p;
+      out[p] = avgL === 0 ? 100 : 100 - 100 / (1 + avgG / avgL);
+      for (let i = p + 1; i < n; i++) {
+        const diff = closes[i] - closes[i - 1];
+        avgG = (avgG * (p - 1) + Math.max(diff, 0)) / p;
+        avgL = (avgL * (p - 1) + Math.max(-diff, 0)) / p;
+        out[i] = avgL === 0 ? 100 : 100 - 100 / (1 + avgG / avgL);
+      }
+      return out;
+    }
+    function computeMFI(bars, period) {
+      const n = bars.length;
+      const out = new Array(n).fill(null);
+      const p = Math.max(1, Math.round(period));
+      if (n < p + 1) return out;
+      const tps = bars.map(b => (b.h + b.l + b.c) / 3);
+      const pos = new Array(n).fill(0);
+      const neg = new Array(n).fill(0);
+      for (let i = 1; i < n; i++) {
+        const rmf = tps[i] * Math.max(bars[i].v || 0, 0);
+        if (tps[i] > tps[i - 1]) pos[i] = rmf;
+        else if (tps[i] < tps[i - 1]) neg[i] = rmf;
+      }
+      for (let i = p; i < n; i++) {
+        let ps = 0, ns = 0;
+        for (let j = i - p + 1; j <= i; j++) { ps += pos[j]; ns += neg[j]; }
+        if (ns === 0) out[i] = ps > 0 ? 100 : 50;
+        else out[i] = 100 - 100 / (1 + ps / ns);
+      }
+      return out;
+    }
+    function computeChartIndicators(bars, cfg) {
+      const closes = bars.map(b => b.c);
+      const bb = computeBollinger(closes, cfg.bbPeriod, cfg.bbMult);
+      const env = computeEnvelope(closes, cfg.envPeriod, cfg.envPct);
+      const mas = cfg.mas.map(m => ({
+        type: m.type,
+        period: m.period,
+        color: m.color,
+        values: m.type === "EMA" ? computeEMA(closes, m.period) : computeSMA(closes, m.period),
+      }));
+      return {
+        bbMid: bb.mid, bbUp: bb.up, bbLow: bb.low,
+        envUp: env.up, envLow: env.low,
+        mas,
+        rsi: computeRSI(closes, cfg.rsiPeriod),
+        mfi: computeMFI(bars, cfg.mfiPeriod),
+      };
+    }
+    function recomputeChart() {
+      if (chartData && Array.isArray(chartData.bars) && chartData.bars.length) {
+        chartCalc = computeChartIndicators(chartData.bars, chartCfg);
+      } else {
+        chartCalc = null;
+      }
+    }
+    function maChipLabel() {
+      const mas = chartCfg.mas;
+      if (!mas.length) return "이평 없음";
+      if (mas.length === 1) return `${mas[0].type} ${mas[0].period}`;
+      return `이평 ${mas.length}개`;
+    }
+    function updateIndChipLabels() {
+      const set = (k, t) => { const el = document.querySelector(`[data-lbl="${k}"]`); if (el) el.textContent = t; };
+      set("bb", `볼밴(${chartCfg.bbPeriod},${chartCfg.bbMult})`);
+      set("env", `엔벨(±${chartCfg.envPct}%)`);
+      set("sma", maChipLabel());
+      set("osc", `RSI(${chartCfg.rsiPeriod})·MFI(${chartCfg.mfiPeriod})`);
+    }
+    function currentLineKey() {
+      if (chartData) return chartData.market + ":" + chartData.code;
+      return chartTarget.market + ":" + chartTarget.code;
+    }
+    function renderIndDrawer() {
+      const g = (id) => document.getElementById(id);
+      if (!g("indDrawer")) return;
+      g("cfgBbPeriod").value = chartCfg.bbPeriod;
+      g("cfgBbMult").value = chartCfg.bbMult;
+      g("cfgEnvPeriod").value = chartCfg.envPeriod;
+      g("cfgEnvPct").value = chartCfg.envPct;
+      g("cfgRsiPeriod").value = chartCfg.rsiPeriod;
+      g("cfgRsiOversold").value = chartCfg.rsiOversold;
+      g("cfgRsiOverbought").value = chartCfg.rsiOverbought;
+      g("cfgMfiPeriod").value = chartCfg.mfiPeriod;
+      g("cfgMfiLower").value = chartCfg.mfiLower;
+
+      g("maChips").innerHTML = chartCfg.mas.length
+        ? chartCfg.mas.map((m, i) => `<span class="ma-chip"><span class="ind-dot" style="background:${m.color}"></span>${m.type} ${m.period}<button class="x-btn" type="button" data-ma-remove="${i}" aria-label="${m.type} ${m.period} 삭제">×</button></span>`).join("")
+        : `<span class="empty-hint">표시 중인 이동평균이 없어요. 아래에서 추가해 보세요.</span>`;
+      document.querySelectorAll("#maQuickRow [data-ma-quick]").forEach(btn => {
+        const parts = btn.dataset.maQuick.split(":");
+        const used = chartCfg.mas.some(m => m.type === parts[0] && m.period === Number(parts[1]));
+        btn.disabled = used;
+        btn.style.opacity = used ? ".4" : "";
+      });
+
+      const key = currentLineKey();
+      const mkt = chartData ? chartData.market : chartTarget.market;
+      const lines = chartMyLines[key] || [];
+      g("cfgLineStock").textContent = `(${chartData ? chartData.name : chartTarget.name} · ${key})`;
+      g("customLineChips").innerHTML = lines.length
+        ? lines.map((ln, i) => `<span class="line-chip"><span class="ind-dot" style="background:var(--purple)"></span>${escapeHtml(ln.label)} ${fmtPrice(ln.price, mkt)}<button class="x-btn" type="button" data-line-remove="${i}" aria-label="${escapeHtml(ln.label)} 삭제">×</button></span>`).join("")
+        : `<span class="empty-hint">아직 이 종목에 추가한 가격선이 없어요.</span>`;
+    }
+    const CHART_CFG_FIELDS = [
+      ["cfgBbPeriod", "bbPeriod", 2, 200, true],
+      ["cfgBbMult", "bbMult", 0.5, 5, false],
+      ["cfgEnvPeriod", "envPeriod", 2, 200, true],
+      ["cfgEnvPct", "envPct", 0.5, 50, false],
+      ["cfgRsiPeriod", "rsiPeriod", 2, 100, true],
+      ["cfgRsiOversold", "rsiOversold", 1, 50, true],
+      ["cfgRsiOverbought", "rsiOverbought", 50, 99, true],
+      ["cfgMfiPeriod", "mfiPeriod", 2, 100, true],
+      ["cfgMfiLower", "mfiLower", 1, 50, true],
+    ];
+    function onChartCfgChanged() {
+      saveChartCfg();
+      recomputeChart();
+      updateIndChipLabels();
+      renderIndDrawer();
+      if (chartData) {
+        updateChartHeader();
+        drawChart();
+      }
+    }
+    function addChartMa(type, period) {
+      const t = String(type || "SMA").toUpperCase() === "EMA" ? "EMA" : "SMA";
+      const p = Math.round(Number(period));
+      if (!isFinite(p) || p < 2 || p > 250) return false;
+      if (chartCfg.mas.length >= 8) return false;
+      if (chartCfg.mas.some(m => m.type === t && m.period === p)) return false;
+      const used = new Set(chartCfg.mas.map(m => m.color));
+      const color = MA_COLORS.find(c => !used.has(c)) || MA_COLORS[chartCfg.mas.length % MA_COLORS.length];
+      chartCfg.mas.push({ type: t, period: p, color });
+      onChartCfgChanged();
+      return true;
+    }
+    function removeChartMa(index) {
+      if (index < 0 || index >= chartCfg.mas.length) return;
+      chartCfg.mas.splice(index, 1);
+      onChartCfgChanged();
+    }
+    function addChartCustomLine() {
+      const labelEl = document.getElementById("lineLabelInput");
+      const priceEl = document.getElementById("linePriceInput");
+      const price = Number(priceEl.value);
+      if (!isFinite(price) || price <= 0) { priceEl.focus(); return; }
+      const label = (labelEl.value || "").trim().slice(0, 20) || "가격선";
+      const key = currentLineKey();
+      if (!chartMyLines[key]) chartMyLines[key] = [];
+      if (chartMyLines[key].length >= 12) chartMyLines[key].shift();
+      chartMyLines[key].push({ label, price: Math.round(price * 10000) / 10000 });
+      saveChartMyLines();
+      labelEl.value = "";
+      priceEl.value = "";
+      renderIndDrawer();
+      drawChart();
+    }
+    function removeChartCustomLine(index) {
+      const key = currentLineKey();
+      const arr = chartMyLines[key];
+      if (!arr || index < 0 || index >= arr.length) return;
+      arr.splice(index, 1);
+      if (!arr.length) delete chartMyLines[key];
+      saveChartMyLines();
+      renderIndDrawer();
+      drawChart();
+    }
+    function resetChartCfg() {
+      chartCfg = normalizeChartCfg(null);
+      onChartCfgChanged();
+    }
+
     function drawChart() {
       const canvas = document.getElementById("chartCanvas");
       if (!canvas || !chartData || !chartData.bars.length) return;
+      if (!chartCalc) recomputeChart();
+      const calc = chartCalc;
+      if (!calc) return;
       const dpr = Math.max(window.devicePixelRatio || 1, 1);
       const cssW = canvas.parentElement.clientWidth || 340;
       const hasVol = chartInd.vol;
@@ -1370,7 +2432,6 @@
       ctx.clearRect(0, 0, cssW, cssH);
 
       const bars = chartData.bars;
-      const ind = chartData.ind;
       const total = bars.length;
       const count = Math.max(20, Math.min(total, chartViewCount));
       const maxOffset = Math.max(0, total - count);
@@ -1419,6 +2480,12 @@
       const cMfi = getCss("--mfi-line");
       const cAmber = getCss("--amber");
       const cCard = getCss("--card");
+      const cPurple = getCss("--purple");
+
+      const myLines = (chartMyLines[chartData.market + ":" + chartData.code] || [])
+        .map(ln => ({ label: ln.label, price: Number(ln.price), kind: "user" }))
+        .filter(ln => isFinite(ln.price) && ln.price > 0);
+      const allLines = [...(chartData.lines || []), ...myLines];
 
       // Price bounds
       let minP = Infinity, maxP = -Infinity, maxV = 0;
@@ -1427,16 +2494,24 @@
         if (b.l < minP) minP = b.l;
         if (b.h > maxP) maxP = b.h;
         if (b.v > maxV) maxV = b.v;
-        if (chartInd.bb && ind.bb_low[i] != null) {
-          if (ind.bb_low[i] < minP) minP = ind.bb_low[i];
-          if (ind.bb_up[i] > maxP) maxP = ind.bb_up[i];
+        if (chartInd.bb && calc.bbLow[i] != null) {
+          if (calc.bbLow[i] < minP) minP = calc.bbLow[i];
+          if (calc.bbUp[i] > maxP) maxP = calc.bbUp[i];
         }
-        if (chartInd.env && ind.env_low[i] != null) {
-          if (ind.env_low[i] < minP) minP = ind.env_low[i];
-          if (ind.env_up[i] > maxP) maxP = ind.env_up[i];
+        if (chartInd.env && calc.envLow[i] != null) {
+          if (calc.envLow[i] < minP) minP = calc.envLow[i];
+          if (calc.envUp[i] > maxP) maxP = calc.envUp[i];
+        }
+        if (chartInd.sma) {
+          for (const ma of calc.mas) {
+            const v = ma.values[i];
+            if (v == null) continue;
+            if (v < minP) minP = v;
+            if (v > maxP) maxP = v;
+          }
         }
       }
-      for (const ln of (chartData.lines || [])) {
+      for (const ln of allLines) {
         if (ln.price >= minP * 0.85 && ln.price <= maxP * 1.15) {
           if (ln.price < minP) minP = ln.price;
           if (ln.price > maxP) maxP = ln.price;
@@ -1492,10 +2567,10 @@
       if (chartInd.bb) {
         const ptsU = [], ptsL = [];
         for (let i = startIdx; i < endIdx; i++) {
-          if (ind.bb_up[i] != null && ind.bb_low[i] != null) {
+          if (calc.bbUp[i] != null && calc.bbLow[i] != null) {
             const x = xFor(i - startIdx);
-            ptsU.push([x, yPrice(ind.bb_up[i])]);
-            ptsL.push([x, yPrice(ind.bb_low[i])]);
+            ptsU.push([x, yPrice(calc.bbUp[i])]);
+            ptsL.push([x, yPrice(calc.bbLow[i])]);
           }
         }
         if (ptsU.length > 1) {
@@ -1507,40 +2582,42 @@
           ctx.closePath();
           ctx.fill();
         }
-        drawLineSeries(ind.bb_up, cBB, 1.2);
-        drawLineSeries(ind.bb_low, cBB, 1.2);
+        drawLineSeries(calc.bbUp, cBB, 1.2);
+        drawLineSeries(calc.bbLow, cBB, 1.2);
       }
 
       // Envelope dashed lines
       if (chartInd.env) {
-        drawLineSeries(ind.env_up, cEnv, 1.2, [4, 3]);
-        drawLineSeries(ind.env_low, cEnv, 1.2, [4, 3]);
+        drawLineSeries(calc.envUp, cEnv, 1.2, [4, 3]);
+        drawLineSeries(calc.envLow, cEnv, 1.2, [4, 3]);
       }
 
-      // SMA 20
+      // Moving averages (custom SMA/EMA list)
       if (chartInd.sma) {
-        drawLineSeries(ind.sma20, cSma, 1.5);
+        for (const ma of calc.mas) {
+          drawLineSeries(ma.values, resolveColor(ma.color), 1.4);
+        }
       }
 
-      // Custom horizontal lines (내 평단, 손절선)
-      for (const ln of (chartData.lines || [])) {
-        if (ln.price < minP || ln.price > maxP) continue;
+      // Horizontal lines (내 평단, 손절선 + 사용자 커스텀 가격선)
+      for (const ln of allLines) {
+        if (!isFinite(ln.price) || ln.price < minP || ln.price > maxP) continue;
+        const lnCol = ln.kind === "stop" ? cRed : (ln.kind === "user" ? cPurple : cAmber);
         const y = Math.round(yPrice(ln.price)) + 0.5;
         ctx.save();
-        ctx.strokeStyle = ln.kind === "stop" ? cRed : cAmber;
+        ctx.strokeStyle = lnCol;
         ctx.lineWidth = 1.2;
-        ctx.setLineDash([5, 3]);
+        ctx.setLineDash(ln.kind === "user" ? [2, 3] : [5, 3]);
         ctx.beginPath();
         ctx.moveTo(padL, y);
         ctx.lineTo(cssW - padR, y);
         ctx.stroke();
         ctx.restore();
 
-        // Tag pill on right
+        // Tag pill
         const tagText = `${ln.label} ${fmtPriceShort(ln.price, chartData.market)}`;
         ctx.font = "bold 9px Pretendard, system-ui, sans-serif";
-        const tw = Math.min(padR - 4, ctx.measureText(ln.label).width + 8);
-        ctx.fillStyle = ln.kind === "stop" ? cRed : cAmber;
+        ctx.fillStyle = lnCol;
         ctx.fillRect(padL + 4, y - 14, ctx.measureText(tagText).width + 8, 13);
         ctx.fillStyle = "#FFFFFF";
         ctx.textAlign = "left";
@@ -1609,11 +2686,11 @@
         ctx.strokeStyle = cGrid;
         ctx.strokeRect(padL, oscTop, plotW, oscBot - oscTop);
 
-        // Reference lines: 70, 30, 10
-        [70, 30, 10].forEach(lvl => {
+        // Reference lines: RSI overbought/oversold, MFI lower
+        [chartCfg.rsiOverbought, chartCfg.rsiOversold, chartCfg.mfiLower].forEach(lvl => {
           const y = yOsc(lvl);
           ctx.save();
-          ctx.strokeStyle = lvl === 10 ? cRed + "77" : cGrid;
+          ctx.strokeStyle = lvl === chartCfg.mfiLower ? cRed + "77" : cGrid;
           ctx.setLineDash([3, 3]);
           ctx.beginPath();
           ctx.moveTo(padL, y);
@@ -1641,15 +2718,15 @@
           }
           ctx.stroke();
         }
-        drawOsc(ind.rsi14, cRsi);
-        drawOsc(ind.mfi14, cMfi);
+        drawOsc(calc.rsi, cRsi);
+        drawOsc(calc.mfi, cMfi);
 
         ctx.font = "bold 9px Pretendard, system-ui, sans-serif";
         ctx.textAlign = "left";
         ctx.fillStyle = cRsi;
-        ctx.fillText("RSI(14)", padL + 4, oscTop + 11);
+        ctx.fillText(`RSI(${chartCfg.rsiPeriod})`, padL + 4, oscTop + 11);
         ctx.fillStyle = cMfi;
-        ctx.fillText("MFI(14)", padL + 48, oscTop + 11);
+        ctx.fillText(`MFI(${chartCfg.mfiPeriod})`, padL + 48, oscTop + 11);
       }
 
       // X-axis date ticks
@@ -1885,19 +2962,90 @@
 
     const maxInput = document.getElementById("ruleMaxWeight");
     const stopInput = document.getElementById("ruleStopLoss");
+    syncRuleStateFromCustomRules();
     maxInput.value = maxWeightRule;
     stopInput.value = stopLossRule;
+    renderRuleChips();
     maxInput.addEventListener("change", () => {
-      maxWeightRule = Math.max(1, Math.min(100, Number(maxInput.value) || 15));
+      maxWeightRule = Math.max(1, Math.min(100, Number(maxInput.value) || RULE_DEFAULT_MAX_WEIGHT));
       maxInput.value = maxWeightRule;
-      localStorage.setItem("rule_max_weight", String(maxWeightRule));
+      upsertRuleFromInput("max_weight", maxWeightRule);
       render();
     });
     stopInput.addEventListener("change", () => {
-      stopLossRule = Math.max(1, Math.min(90, Number(stopInput.value) || 7));
+      stopLossRule = Math.max(1, Math.min(90, Number(stopInput.value) || RULE_DEFAULT_STOP_LOSS));
       stopInput.value = stopLossRule;
-      localStorage.setItem("rule_stop_loss", String(stopLossRule));
+      upsertRuleFromInput("stop_loss", stopLossRule);
       render();
+    });
+
+    // Prompt rules events
+    const promptInput = document.getElementById("rulePromptInput");
+    document.getElementById("rulePromptApply").addEventListener("click", () => applyRulePrompt());
+    promptInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); applyRulePrompt(); }
+    });
+    document.getElementById("rulePromptExamples").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-example]");
+      if (!btn) return;
+      promptInput.value = btn.dataset.example;
+      applyRulePrompt(btn.dataset.example);
+    });
+    document.getElementById("ruleChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-rule-remove]");
+      if (!btn) return;
+      removeRuleById(btn.dataset.ruleRemove);
+    });
+
+    // Custom indicator drawer events
+    const indGearBtn = document.getElementById("indGearBtn");
+    const indDrawer = document.getElementById("indDrawer");
+    indGearBtn.addEventListener("click", () => {
+      indDrawerOpen = !indDrawerOpen;
+      indDrawer.classList.toggle("hidden", !indDrawerOpen);
+      indGearBtn.setAttribute("aria-expanded", indDrawerOpen ? "true" : "false");
+      if (indDrawerOpen) renderIndDrawer();
+    });
+    document.getElementById("indResetBtn").addEventListener("click", resetChartCfg);
+    CHART_CFG_FIELDS.forEach(([id, prop, lo, hi, isInt]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("change", () => {
+        const n = clampNum(el.value, lo, hi, chartCfg[prop]);
+        chartCfg[prop] = isInt ? Math.round(n) : Math.round(n * 100) / 100;
+        onChartCfgChanged();
+      });
+    });
+    document.getElementById("maAddBtn").addEventListener("click", () => {
+      const type = document.getElementById("maAddType").value;
+      const perEl = document.getElementById("maAddPeriod");
+      if (!addChartMa(type, perEl.value)) { perEl.focus(); return; }
+      perEl.value = "";
+    });
+    document.getElementById("maAddPeriod").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); document.getElementById("maAddBtn").click(); }
+    });
+    document.getElementById("maQuickRow").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ma-quick]");
+      if (!btn || btn.disabled) return;
+      const parts = btn.dataset.maQuick.split(":");
+      addChartMa(parts[0], Number(parts[1]));
+    });
+    document.getElementById("maChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ma-remove]");
+      if (!btn) return;
+      removeChartMa(Number(btn.dataset.maRemove));
+    });
+    document.getElementById("lineAddBtn").addEventListener("click", addChartCustomLine);
+    ["lineLabelInput", "linePriceInput"].forEach(id => {
+      document.getElementById(id).addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); addChartCustomLine(); }
+      });
+    });
+    document.getElementById("customLineChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-line-remove]");
+      if (!btn) return;
+      removeChartCustomLine(Number(btn.dataset.lineRemove));
     });
 
     document.getElementById("refreshBtn").addEventListener("click", () => refreshPrices(true));
@@ -1913,6 +3061,8 @@
     document.querySelectorAll("#sortRow .sort-chip").forEach(b => b.classList.toggle("active", b.dataset.sort === sortMode));
     document.querySelectorAll("#tfGroup .tf-btn").forEach(b => b.classList.toggle("active", b.dataset.tf === chartTf));
     document.querySelectorAll("#indRow .ind-chip").forEach(b => b.classList.toggle("active", !!chartInd[b.dataset.ind]));
+    updateIndChipLabels();
+    renderIndDrawer();
 
     async function bootstrapLoad() {
       if (!window.initialData) {
